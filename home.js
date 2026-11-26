@@ -260,18 +260,6 @@
     if (nm && sel.value) nm.textContent = sel.options[sel.selectedIndex].text;
   });
 
-  // Parceiros: um depoimento por vez, escolhido pela célula do logo.
-  const pqTabs = $$('.pq-tabs button'), pqQuotes = $$('.pq-quote'), pqBox = $('.pw-box');
-  const pq = i => {
-    pqTabs.forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
-    pqQuotes.forEach((p, k) => { p.hidden = k !== i; });
-    if (pqBox) pqBox.dataset.sel = i;
-  };
-  pqTabs.forEach((b, i) => {
-    b.addEventListener('click', () => pq(i));
-    b.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0; if (d) { const k = (i + d + pqTabs.length) % pqTabs.length; pq(k); pqTabs[k].focus(); e.preventDefault(); } });
-  });
-
   // 6. O pedido em uma frase: a frase vira a primeira mensagem.
   const cm = ['#cm-ramo', '#cm-uf', '#cm-fazer'].map(s => $(s)), wa = $('#cm-wa');
   if (cm.every(Boolean) && wa) {
