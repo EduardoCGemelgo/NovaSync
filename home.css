@@ -622,19 +622,18 @@ html.still .hm .wow-curtain { box-shadow:none; } /* parado, o wow.css tira o rec
 .pw-marquee .pw-logos li:nth-child(n) { width:clamp(180px,17vw,270px); height:clamp(100px,15svh,140px); }
 @media (max-width:560px) { .pw-marquee .pw-logos { --u:1px; } .pw-marquee .pw-logos li:nth-child(n) { width:150px; height:88px; } }
 
-/* ===== Preços: calculadora do plano aberto (máquinas de 1 a 10, mensal ou anual). ===== */
+/* ===== Preços: calculadora do plano aberto (máquinas de 1 a 20, mensal ou anual). ===== */
 .pc-calc { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:clamp(20px,4svh,40px) clamp(32px,5vw,96px); align-items:end; margin-top:clamp(14px,2.6svh,28px); }
-.pc-in { display:grid; gap:clamp(16px,3svh,28px); }
+.pc-in { display:grid; gap:clamp(12px,2.2svh,28px); }
 .pc-calc fieldset { min-width:0; margin:0; padding:0; border:0; }
 .pc-calc legend { padding:0; margin-bottom:10px; color:var(--mut2); font:11px ui-monospace,monospace; letter-spacing:.1em; text-transform:uppercase; }
-.pc-calc fieldset > div { display:flex; flex-wrap:wrap; gap:6px; }
-.pc-calc label { position:relative; display:block; }
-.pc-calc input { position:absolute; inset:0; opacity:0; margin:0; cursor:pointer; }
-.pc-calc label span, .pc-nums a { display:grid; place-items:center; min-width:44px; height:44px; padding:0 12px; box-sizing:border-box; border:1px solid var(--hl2); color:var(--ink); font-size:15px; font-variant-numeric:tabular-nums; text-decoration:none; transition:background .15s, color .15s, border-color .15s; }
-.pc-nums a { color:var(--mut2); }
-.pc-calc label:hover span, .pc-nums a:hover { border-color:var(--acc); }
-.pc-calc input:checked + span { border-color:var(--acc); background:var(--acc); color:#07080e; font-weight:600; }
-.pc-calc input:focus-visible + span { outline:2px solid #c0d1f5; outline-offset:3px; }
+.pc-per > div { display:flex; flex-wrap:wrap; gap:6px; }
+.pc-per label { position:relative; display:block; }
+.pc-per input { position:absolute; inset:0; opacity:0; margin:0; cursor:pointer; }
+.pc-per label span { display:grid; place-items:center; min-width:44px; height:44px; padding:0 12px; box-sizing:border-box; border:1px solid var(--hl2); color:var(--ink); font-size:15px; font-variant-numeric:tabular-nums; text-decoration:none; transition:background .15s, color .15s, border-color .15s; }
+.pc-per label:hover span { border-color:var(--acc); }
+.pc-per input:checked + span { border-color:var(--acc); background:var(--acc); color:#07080e; font-weight:600; }
+.pc-per input:focus-visible + span { outline:2px solid #c0d1f5; outline-offset:3px; }
 .pc-out { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr); margin:0; align-items:end; }
 .pc-out > div { min-width:0; padding:0 clamp(14px,1.6vw,28px); border-left:1px solid var(--hl); }
 .pc-out > :first-child { padding-left:0; border-left:0; }
@@ -648,7 +647,7 @@ html.still .hm .wow-curtain { box-shadow:none; } /* parado, o wow.css tira o rec
   .pc-out .pc-big { grid-column:1 / -1; }
   .pc-out > :nth-child(2) { padding-left:0; border-left:0; }
   .pc-out .pc-big dd { font-size:clamp(52px,17vw,76px); }
-  .pc-calc label span, .pc-nums a { min-width:40px; height:40px; padding:0 10px; }
+  .pc-per label span { min-width:40px; height:40px; padding:0 10px; }
 }
 
 /* Calculadora do plano: centavos pequenos e colunas que não se sobrepõem. */
@@ -660,3 +659,21 @@ html.still .hm .wow-curtain { box-shadow:none; } /* parado, o wow.css tira o rec
 .pc-out dd { white-space:normal; }
 .pc-out .pc-big dd, #pc-total { white-space:nowrap; }
 @media (max-width:900px) { .pc-out { grid-template-columns:1fr 1fr; } .pc-calc { grid-template-columns:1fr; } }
+
+/* Quantidade de máquinas (1 a 20): número, − e +, régua. */
+.pc-qty { display:grid; grid-template-columns:44px minmax(0,1fr) 44px; align-items:center; column-gap:10px; }
+.pc-qty { margin-top:-4px; }
+.pc-top { grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 16px; margin-bottom:4px; }
+.pc-qty output { color:var(--mut2); font-size:15px; font-variant-numeric:tabular-nums; }
+.pc-qty output b { margin-right:2px; color:#fff; font-size:clamp(28px,min(3vw,5svh),38px); font-weight:500; letter-spacing:-.045em; line-height:1; }
+.pc-mais { color:var(--mut2); font-size:13.5px; text-decoration:underline; text-underline-offset:3px; }
+.pc-mais:hover { color:var(--acc); }
+.pc-qty button { width:44px; height:44px; padding:0; border:1px solid var(--hl2); border-radius:0; background:none; box-shadow:none; color:var(--ink); font:400 22px/1 Manrope,system-ui,sans-serif; cursor:pointer; transition:border-color .15s, color .15s; }
+.pc-qty button:hover:not(:disabled) { border-color:var(--acc); }
+.pc-qty button:disabled { color:var(--hl2); cursor:default; }
+.pc-qty button:focus-visible, .pc-qty input:focus-visible { outline:2px solid #c0d1f5; outline-offset:3px; }
+.pc-qty input[type=range] { -webkit-appearance:none; appearance:none; width:100%; height:44px; margin:0; padding:0; border:0; border-radius:0; background:none; box-shadow:none; cursor:pointer; }
+.pc-qty input[type=range]::-webkit-slider-runnable-track { height:1px; background:var(--hl2); }
+.pc-qty input[type=range]::-moz-range-track { height:1px; background:var(--hl2); }
+.pc-qty input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:14px; height:26px; margin-top:-13px; border:0; border-radius:0; background:var(--acc); }
+.pc-qty input[type=range]::-moz-range-thumb { width:14px; height:26px; border:0; border-radius:0; background:var(--acc); }

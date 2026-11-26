@@ -155,7 +155,7 @@
 
   // Planos: preço por máquina pela faixa (todas pagam o valor da faixa); anual = 12 meses com 10% a menos.
   // Os mesmos números estão na tabela de konso.html#planos e nos termos (seção 3).
-  const PRECO = [59, 57, 54, 52, 50, 48, 46, 43, 41, 39];
+  const PRECO = [59, 58, 57, 56, 55, 54, 53, 52, 51, 50, 48, 47, 46, 45, 44, 43, 42, 41, 40, 39];
   const plSlider = $('#pl-slider');
   const brl = (v, cent) => v.toLocaleString('pt-BR', { minimumFractionDigits: cent ? 2 : 0, maximumFractionDigits: 2 });
   const WA = 'https://wa.me/5511993287070?text=';

@@ -184,7 +184,9 @@ body.kx { background:#050609; overflow-x:clip; --moon:#d7c5ff; --vio:#9b83ee; --
 .kx-planos small { font-size:14px; }
 .kx-planos + .kx-note { margin:22px auto 0; text-align:center; color:#aab2c8; font-size:14px; }
 /* Planos do Konso: seletor de quantidade (reusa .kx-range e .kx-lane) e tabela por faixa */
-.kx-ticks-10 { grid-template-columns:repeat(10,1fr); text-align:center; }
+.kx-ticks-20 { grid-template-columns:repeat(20,1fr); text-align:center; }
+.kx-ticks-20 i { font-style:normal; }
+.kx-ticks-20 i:not(:first-child):not(:nth-child(5n)) { visibility:hidden; } /* 20 números não cabem em 375 px: mostra 1, 5, 10, 15 e 20 */
 .kx-lane-anual { border-color:#5b4aa8; background:linear-gradient(#171229,#0b0a14); }
 .kx-lane-anual strong { color:#d7c5ff; }
 .kx-preco .kx-lane .kx-link { margin-top:6px; }

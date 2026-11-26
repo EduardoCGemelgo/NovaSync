@@ -18,7 +18,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="stylesheet" href="novasync.css?v=a7be9648" />
 <link rel="stylesheet" href="horus.css?v=c1dbd98a" />
-<link rel="stylesheet" href="home.css?v=r5calc2" />
+<link rel="stylesheet" href="home.css?v=r6est22" />
 <link rel="stylesheet" href="wow.css?v=c6e85c91" />
     <script src="novasync.js?v=44081943" defer></script>
     <link rel="stylesheet" href="technician-form.css?v=c483b78a" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="technician-form.css?v=c483b78a"></noscript>
@@ -29,7 +29,7 @@
 <script src="trava.js?v=26945afe" defer></script>
 <script src="mapa-ufs.js?v=0f879bdd" defer></script>
 <script src="despacho.js?v=f9bd3a47" defer></script>
-<script src="home.js?v=r5calc2" defer></script>
+<script src="home.js?v=r6est22" defer></script>
 <script src="sidenav.js?v=24dd4a93" defer></script>
 <script src="wow.js?v=b83bf844" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -342,12 +342,12 @@
             <div class="hm-paths">
               <div class="hm-path">
                 <small>Loja, clínica, farmácia, escritório</small>
-                <h2>Até 10 máquinas</h2>
+                <h2>Até 20 máquinas</h2>
                 <a class="button primary" href="#precos">Ver os planos</a>
               </div>
               <div class="hm-path">
                 <small>Fabricantes, integradores e redes</small>
-                <h2>11 máquinas ou mais</h2>
+                <h2>21 máquinas ou mais</h2>
                 <a class="button ghost" href="/pos-venda">Montar o meu pós-venda</a>
               </div>
             </div>
@@ -421,7 +421,7 @@
               <p class="hm-err" id="calc-horas-err"></p>
             </div>
             <div class="hm-field">
-              <label for="calc-maq">Máquinas, de 1 a 10</label>
+              <label for="calc-maq">Máquinas, de 1 a 20</label>
               <div class="hm-input"><input id="calc-maq" name="maquinas" type="text" inputmode="numeric" autocomplete="off" value="3" aria-describedby="calc-maq-ex calc-maq-err" /><i aria-hidden="true">máq.</i><small id="calc-maq-ex" data-ex>exemplo</small></div>
               <p class="hm-err" id="calc-maq-err"></p>
             </div>
@@ -429,9 +429,9 @@
           <output class="hm-calc-out" for="calc-hora calc-horas calc-maq" aria-live="polite">
             <div class="hm-calc-res" data-calc-res>
               <div><span>Prejuízo por mês</span><strong data-calc-perda>R$ 1.200,00</strong><small data-calc-perda-conta>R$ 200,00 × 6 h</small></div>
-              <div><span>Konso por mês</span><strong data-calc-konso>R$ 162,00</strong><small data-calc-konso-conta>3 máquinas × R$ 54,00 · no anual, R$ 145,80</small></div>
+              <div><span>Konso por mês</span><strong data-calc-konso>R$ 171,00</strong><small data-calc-konso-conta>3 máquinas × R$ 57,00 · no anual, R$ 153,90</small></div>
             </div>
-            <p class="hm-calc-grande" data-calc-grande hidden>Com 11 máquinas ou mais, o preço é um total mensal fechado. <a class="button ghost" href="/pos-venda">Montar o meu pós-venda</a></p>
+            <p class="hm-calc-grande" data-calc-grande hidden>Com 21 máquinas ou mais, o preço é um total mensal fechado. <a class="button ghost" href="/pos-venda">Montar o meu pós-venda</a></p>
             <p class="hm-calc-nota" data-calc-nota>Estimativa feita com os valores de exemplo. Troque pelos seus.</p>
           </output>
         </form>
@@ -542,26 +542,26 @@
       </section>
       <section id="precos" class="hm-preco" aria-labelledby="precos-title">
         <div class="pc-head">
-          <h2 id="precos-title">Preço aberto até 10 máquinas.</h2>
+          <h2 id="precos-title">Preço aberto até 20 máquinas.</h2>
           <div class="pc-cta"><p>Escolha a quantidade. O preço por máquina cai conforme o número de máquinas.</p><a id="pc-cta" class="button primary" href="https://wa.me/5511993287070?text=Ol%C3%A1.%20Quero%20o%20Konso%20para%203%20m%C3%A1quinas%2C%20no%20plano%20mensal.">Quero este plano</a></div>
         </div>
         <article class="pc-plano" aria-labelledby="plano-aberto">
-          <header class="pc-h"><h3 id="plano-aberto">Plano aberto</h3><small>1 a 10 máquinas</small></header>
+          <header class="pc-h"><h3 id="plano-aberto">Plano aberto</h3><small>1 a 20 máquinas</small></header>
           <div class="pc-calc" id="plano-calc">
             <div class="pc-in">
-              <fieldset class="pc-nums"><legend>Quantas máquinas?</legend><div><label><input type="radio" name="pc-n" value="1" /><span>1</span></label><label><input type="radio" name="pc-n" value="2" /><span>2</span></label><label><input type="radio" name="pc-n" value="3" checked /><span>3</span></label><label><input type="radio" name="pc-n" value="4" /><span>4</span></label><label><input type="radio" name="pc-n" value="5" /><span>5</span></label><label><input type="radio" name="pc-n" value="6" /><span>6</span></label><label><input type="radio" name="pc-n" value="7" /><span>7</span></label><label><input type="radio" name="pc-n" value="8" /><span>8</span></label><label><input type="radio" name="pc-n" value="9" /><span>9</span></label><label><input type="radio" name="pc-n" value="10" /><span>10</span></label><a href="/pos-venda" aria-label="11 máquinas ou mais: plano sob medida">11+</a></div></fieldset>
+              <fieldset class="pc-nums"><legend>Quantas máquinas?</legend><div class="pc-qty"><div class="pc-top"><output id="pc-n-out" for="pc-n"><b>3</b> máquinas</output><a class="pc-mais" href="/pos-venda">21+ máquinas: sob medida</a></div><button type="button" id="pc-minus" aria-label="Menos uma máquina">−</button><input type="range" id="pc-n" name="pc-n" min="1" max="20" step="1" value="3" aria-label="Quantidade de máquinas" /><button type="button" id="pc-plus" aria-label="Mais uma máquina">+</button></div></fieldset>
               <fieldset class="pc-per"><legend>Cobrança</legend><div><label><input type="radio" name="pc-p" value="m" checked /><span>Mensal</span></label><label><input type="radio" name="pc-p" value="a" /><span>Anual · 10% a menos</span></label></div></fieldset>
             </div>
             <dl class="pc-out" aria-live="polite">
-              <div class="pc-big"><dt>Por máquina, por mês</dt><dd id="pc-unit">R$&nbsp;54</dd></div>
-              <div><dt id="pc-total-l">Total por mês</dt><dd id="pc-total">R$&nbsp;162,00</dd><small id="pc-total-s">3 máquinas × R$&nbsp;54</small></div>
+              <div class="pc-big"><dt>Por máquina, por mês</dt><dd id="pc-unit">R$&nbsp;57</dd></div>
+              <div><dt id="pc-total-l">Total por mês</dt><dd id="pc-total">R$&nbsp;171,00</dd><small id="pc-total-s">3 máquinas × R$&nbsp;57</small></div>
               <div><dt>Créditos inclusos</dt><dd id="pc-cred">30 por mês</dd><small>10 por máquina</small></div>
             </dl>
           </div>
         </article>
         <div class="pc-pe">
           <article class="pc-medida" aria-labelledby="plano-medida">
-            <header class="pc-h"><h3 id="plano-medida">Sob medida</h3><small>11 máquinas ou mais</small></header>
+            <header class="pc-h"><h3 id="plano-medida">Sob medida</h3><small>21 máquinas ou mais</small></header>
             <p>Total mensal fechado, chamados inclusos.</p>
             <a class="button ghost" href="/pos-venda">Montar o meu pós-venda</a>
           </article>

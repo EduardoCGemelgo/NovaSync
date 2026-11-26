@@ -120,7 +120,7 @@
   // 3. Calculadora: prejuízo do mês ao lado do preço do Konso para a mesma quantidade de máquinas.
   const calc = $('#calc');
   if (calc) {
-    const PRECO = [59, 57, 54, 52, 50, 48, 46, 43, 41, 39]; // por máquina, por mês; todas pagam o valor da faixa
+    const PRECO = [59, 58, 57, 56, 55, 54, 53, 52, 51, 50, 48, 47, 46, 45, 44, 43, 42, 41, 40, 39]; // por máquina, por mês; todas pagam o valor da faixa
     const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
     const nf = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 });
     const f = { hora: $('#calc-hora'), horas: $('#calc-horas'), maq: $('#calc-maq') };
@@ -135,7 +135,7 @@
     const MSG = {
       hora: 'Informe quanto custa uma hora parada, em reais: um número maior que zero, como 200.',
       horas: 'Informe as horas paradas no mês: um número maior que zero, como 6.',
-      maq: 'Informe um número inteiro de máquinas, de 1 a 10.',
+      maq: 'Informe um número inteiro de máquinas, de 1 a 20.',
     };
     const res = $('[data-calc-res]', calc), grande = $('[data-calc-grande]', calc), nota = $('[data-calc-nota]', calc);
     function run() {
@@ -146,7 +146,7 @@
         f[k].setAttribute('aria-invalid', String(bad));
         $(`#${f[k].id}-err`).textContent = bad ? MSG[k] : '';
       }
-      const big = ok.maq && v.maq > 10;
+      const big = ok.maq && v.maq > 20;
       grande.hidden = !big;
       res.hidden = big;
       if (big) { nota.textContent = ''; return; }
@@ -315,18 +315,22 @@
 (() => {
   const box = document.getElementById('plano-calc');
   if (!box) return;
-  const PRECO = [59, 57, 54, 52, 50, 48, 46, 43, 41, 39]; // por máquina, por mês; todas pagam o valor da faixa
+  const PRECO = [59, 58, 57, 56, 55, 54, 53, 52, 51, 50, 48, 47, 46, 45, 44, 43, 42, 41, 40, 39]; // por máquina, por mês; todas pagam o valor da faixa
   const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
   const curto = (v) => (Number.isInteger(v) ? 'R$ ' + v : brl.format(v));
   const $ = (id) => document.getElementById(id);
   const calc = () => {
-    const n = +(box.querySelector('input[name="pc-n"]:checked') || {}).value || 1;
+    const n = Math.min(20, Math.max(1, +$('pc-n').value || 1));
     const anual = (box.querySelector('input[name="pc-p"]:checked') || {}).value === 'a';
     const base = PRECO[n - 1];
     const unit = anual ? Math.round(base * 90) / 100 : base;
     const mes = Math.round(unit * n * 100) / 100;
     const maq = n === 1 ? '1 máquina' : n + ' máquinas';
     const [int, cent] = unit.toFixed(2).split('.'); // centavos menores, para o número grande não invadir o total
+    $('pc-n-out').innerHTML = '<b>' + n + '</b> ' + (n === 1 ? 'máquina' : 'máquinas');
+    $('pc-n').setAttribute('aria-valuetext', maq);
+    $('pc-minus').disabled = n <= 1;
+    $('pc-plus').disabled = n >= 20;
     $('pc-unit').innerHTML = 'R$ ' + int + (cent === '00' ? '' : '<span>,' + cent + '</span>');
     $('pc-total-l').textContent = anual ? 'Total por ano' : 'Total por mês';
     $('pc-total').textContent = brl.format(anual ? mes * 12 : mes);
@@ -336,5 +340,7 @@
     if (cta) cta.href = 'https://wa.me/5511993287070?text=' + encodeURIComponent('Olá. Quero o Konso para ' + maq + ', no plano ' + (anual ? 'anual' : 'mensal') + '.');
   };
   box.addEventListener('change', calc);
+  box.addEventListener('input', calc);
+  for (const [id, d] of [['pc-minus', -1], ['pc-plus', 1]]) $(id).addEventListener('click', () => { $('pc-n').value = +$('pc-n').value + d; calc(); });
   calc();
 })();
