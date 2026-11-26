@@ -299,3 +299,14 @@
   new MutationObserver(mode).observe(root, { attributes: true, attributeFilter: ['data-motion'] });
   mode();
 })();
+
+// Marcas: clona a lista de logos para a faixa rolar sem emenda (a cópia fica fora da leitura de tela).
+(() => {
+  const list = document.querySelector('.pw-marquee .pw-logos');
+  if (!list) return;
+  const copy = list.cloneNode(true);
+  copy.setAttribute('aria-hidden', 'true');
+  copy.removeAttribute('aria-label');
+  copy.querySelectorAll('img').forEach((img) => { img.alt = ''; });
+  list.after(copy);
+})();

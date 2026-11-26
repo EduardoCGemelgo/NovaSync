@@ -593,3 +593,23 @@ html.still .hm .wow-curtain { box-shadow:none; } /* parado, o wow.css tira o rec
   .pw-logos li:nth-child(2n + 1) { border-left:0; }
   .landing-art .contact .hm-fim .cm-sentence { font-size:clamp(28px,8vw,40px); }
 }
+
+/* ===== Marcas (rodada 5): título no centro e os logos numa faixa só, lado a lado, rolando sem fim.
+   A faixa são duas listas iguais (a segunda é clonada no home.js); cada uma anda a própria largura. ===== */
+.pw { display:flex; flex-direction:column; justify-content:center; gap:clamp(40px,9svh,96px); min-height:0; padding:clamp(88px,16svh,160px) 0 clamp(72px,13svh,140px); }
+.pw > .wrap { display:block; flex:none; }
+.pw-head { align-items:center; text-align:center; }
+.hm .pw-head h2 { max-width:none; }
+.pw-marquee { display:flex; overflow:hidden; border-block:1px solid #ffffff1f; -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
+.pw-marquee .pw-logos { display:flex; flex:none; border:0; animation:pw-roll 56s linear infinite; }
+.pw-marquee .pw-logos li:nth-child(n) { flex:none; width:clamp(150px,15vw,230px); height:clamp(84px,13svh,120px); aspect-ratio:auto; padding:14px 22px; border:0; border-left:1px solid #ffffff1f; }
+.pw-marquee:hover .pw-logos, .pw-marquee:focus-within .pw-logos { animation-play-state:paused; }
+@keyframes pw-roll { to { transform:translateX(-100%); } }
+.still .pw-marquee { -webkit-mask-image:none; mask-image:none; }
+.still .pw-marquee .pw-logos { flex:1; flex-wrap:wrap; justify-content:center; animation:none; }
+.still .pw-marquee .pw-logos[aria-hidden] { display:none; }
+@media (prefers-reduced-motion:reduce) {
+  .pw-marquee { -webkit-mask-image:none; mask-image:none; }
+  .pw-marquee .pw-logos { flex:1; flex-wrap:wrap; justify-content:center; animation:none; }
+  .pw-marquee .pw-logos[aria-hidden] { display:none; }
+}
