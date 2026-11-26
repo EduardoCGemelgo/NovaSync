@@ -1,6 +1,6 @@
 /* Home: a página anda de parada em parada (trava.js). A abertura (trailer) escolhe a cena e toca o corte; a mesa de despacho
-   (despacho.js) conta a rede pelo progresso da rolagem; depois vêm o custo em uma frase, os serviços, o "como funciona",
-   o seletor de ramo e o pedido em uma frase. html.still = movimento reduzido ou "Pausar animações": sem trava. */
+   (despacho.js) desenha o mapa pelo progresso da rolagem; a home segue com o custo em uma frase, o "como funciona",
+   os preços, a cobertura e o pedido em uma frase. html.still = movimento reduzido ou "Pausar animações": sem trava. */
 (() => {
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -70,7 +70,7 @@
   const status = $('[data-flow-status]');
   const device = $('.hm-flow-device');
   const stacked = matchMedia('(max-width: 900px)'); // mesmo corte do home.css
-  const STATUS = ['Escopo recebido', 'Técnico designado', 'Em execução', 'Relatório disponível'];
+  const STATUS = ['Problema identificado', 'Chamado acompanhado', 'Resolvido'];
   function setStage(n) {
     steps.forEach((s, i) => s.classList.toggle('is-on', i === n));
     panels.forEach((p, i) => p.classList.toggle('is-on', i === n));
@@ -82,7 +82,7 @@
   // o início de cada seção, cada etapa do "como funciona" e o fim; um trecho mais alto que a tela ganha paradas
   // intermediárias, para nada ficar sem ser visto. O corte do trailer começa no mesmo instante do deslize.
   const blocks = [...document.querySelectorAll('main > section:not([data-scene])')];
-  const strip = $('.service-strip');
+  const strip = $('#custo');
   function stops() {
     const h = innerHeight, end = root.scrollHeight - h;
     const fitY = y => Math.round(Math.min(end, Math.max(0, y)));
@@ -98,7 +98,7 @@
     // senão o link cai fora da parada e a trava leva para outro lugar. O topo de uma cena presa não conta:
     // a 1ª parada dela já mostra a cena (o link do menu para a cena cai na parada mais próxima).
     const pins = new Set([0, end, ...blocks.map(s => fitY(top(s) - parseFloat(getComputedStyle(s).scrollMarginTop)))]);
-    const held = [beats[0], fitY(top(strip.nextElementSibling))]; // o trailer vai direto à próxima cena, a faixa só passa
+    const held = [beats[0], fitY(top(strip))]; // o trailer vai direto à frase do custo
     const a = [0];
     for (const y of [...pins, ...beats, ...sbeats, ...marks].sort((p, q) => p - q)) {
       if (y - a.at(-1) < h * .3) { // quase iguais: fica a de cima, salvo início de seção e fim

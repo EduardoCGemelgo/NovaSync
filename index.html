@@ -144,8 +144,7 @@
       "speakable": {
         "@type": "SpeakableSpecification",
         "cssSelector": [
-          "#hero-title",
-          "#sobre .section-head p"
+          "#hero-title"
         ]
       }
     },
@@ -211,6 +210,22 @@
             "@type": "Answer",
             "text": "A necessidade de retorno é registrada junto ao motivo e às pendências, como o recebimento de uma peça. A próxima visita é alinhada com os responsáveis."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Como funcionam os créditos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1 crédito vale R$ 1; no pacote, 1.000 créditos saem por R$ 950. O atendimento à distância custa 50 créditos e a visita no local, 460, com deslocamento incluso. Caso não resolvido: R$ 0. Desde a primeira máquina, o plano dá 10 créditos por máquina, por mês. O crédito do plano vale 6 meses; o comprado, 12."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Os dados das minhas máquinas ficam seguros?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O Konso lê o estado da máquina: rede, disco, impressora, temperatura e aparelhos USB."
+          }
         }
       ]
     },
@@ -223,29 +238,22 @@
         {
           "@type": "HowToStep",
           "position": 1,
-          "name": "Primeiro, entendemos a demanda.",
-          "text": "Alinhamos o escopo, o local, o prazo e os critérios que vão orientar o atendimento.",
+          "name": "Konso identifica",
+          "text": "Instalado na máquina, lê rede, disco, impressora e aparelhos USB a cada 10 minutos. Quando algo se repete, aponta o suspeito.",
           "url": "https://nova-sync.net/#como-funciona"
         },
         {
           "@type": "HowToStep",
           "position": 2,
-          "name": "Conectamos o técnico à operação.",
-          "text": "A designação considera a região, a disponibilidade e a necessidade técnica da visita.",
+          "name": "Horus acompanha",
+          "text": "O chamado abre com o diagnóstico pronto. Você vê o técnico designado, o status e as evidências.",
           "url": "https://nova-sync.net/#como-funciona"
         },
         {
           "@type": "HowToStep",
           "position": 3,
-          "name": "Acompanhamos a execução.",
-          "text": "O atendimento avança com registro de status, evidências e eventual necessidade de retorno.",
-          "url": "https://nova-sync.net/#como-funciona"
-        },
-        {
-          "@type": "HowToStep",
-          "position": 4,
-          "name": "Fechamos com informação.",
-          "text": "O relatório do atendimento reúne o que foi feito, o resultado da visita e os próximos encaminhamentos.",
+          "name": "Técnico resolve",
+          "text": "O que tem solução conhecida é resolvido à distância. O resto vai para um técnico da região, que já sai sabendo o que olhar.",
           "url": "https://nova-sync.net/#como-funciona"
         }
       ]
@@ -263,13 +271,13 @@
         >
         <nav class="nav-links" aria-label="Navegação principal">
           <a href="/cobertura">Cobertura</a
-          ><a href="/servicos">O que fazemos</a
           ><a href="/como-funciona">Como funciona</a
           ><a href="#horus">Horus</a
+          ><a href="#precos">Preços</a
           ><a href="/konso">Konso</a
           ><a href="/pos-venda">Pós-venda</a
           ><details class="nav-sectors"><summary>Setores</summary><ul><li><a href="/field-service-varejo">Varejo</a></li><li><a href="/field-service-bancos">Bancos</a></li><li><a href="/field-service-saude">Saúde</a></li><li><a href="/field-service-industria">Indústria</a></li><li><a href="/field-service-telecom">Telecom</a></li><li><a href="/field-service-transporte">Transporte</a></li><li><a href="/field-service-eventos">Eventos</a></li></ul></details><a href="/faq">FAQ</a
-          ><a href="/cadastro-tecnico">Cadastro técnico</a>
+          ><a href="#cadastro" data-technician>Cadastro técnico</a>
         </nav>
         <div class="nav-actions">
           <a href="https://app.nova-sync.net">Área do cliente </a
@@ -291,13 +299,14 @@
         aria-label="Navegação mobile"
         hidden
       >
-        <a href="/cobertura">Cobertura</a><a href="/servicos">O que fazemos</a
+        <a href="/cobertura">Cobertura</a
         ><a href="/como-funciona">Como funciona</a
         ><a href="#horus">Horus</a
+        ><a href="#precos">Preços</a
         ><a href="/konso">Konso</a
         ><a href="/pos-venda">Pós-venda</a
         ><details class="nav-sectors"><summary>Setores</summary><ul><li><a href="/field-service-varejo">Varejo</a></li><li><a href="/field-service-bancos">Bancos</a></li><li><a href="/field-service-saude">Saúde</a></li><li><a href="/field-service-industria">Indústria</a></li><li><a href="/field-service-telecom">Telecom</a></li><li><a href="/field-service-transporte">Transporte</a></li><li><a href="/field-service-eventos">Eventos</a></li></ul></details><a href="/faq">FAQ</a
-        ><a href="/cadastro-tecnico">Cadastro técnico</a
+        ><a href="#cadastro" data-technician>Cadastro técnico</a
         ><a href="https://app.nova-sync.net">Área do cliente </a
         ><a href="/diagnostico">Fazer o diagnóstico </a>
       </nav>
@@ -306,13 +315,23 @@
       <section id="inicio" class="hm-hero" aria-labelledby="hero-title">
         <div class="hero hero-centered hm-hero-copy">
           <div class="hero-inner">
-            <h1 id="hero-title"><span class="eyebrow">Assistência técnica de TI · Cobertura nacional</span>Assistência técnica.<br /><em>Para todo negócio.</em></h1>
-            <p class="hero-copy">Do caixa da loja ao rack do hospital. O Konso identifica o problema, a NovaSync resolve.</p>
-            <div class="hero-actions">
-              <a class="button primary" href="/pos-venda">Pós-venda para empresas</a
-              ><a class="button ghost" href="/konso">Plano aberto, a partir de R$ 39</a>
+            <h1 id="hero-title"><span class="eyebrow">Konso · diagnóstico e atendimento</span>Máquina parada custa caro.<br /><em>A gente não deixa parar.</em></h1>
+            <p class="hero-copy">O Konso vigia cada máquina de dia e de noite. Quando precisa de mão, um técnico da região vai até lá.</p>
+            <div class="hm-paths">
+              <div class="hm-path">
+                <small>Loja, clínica, farmácia, escritório</small>
+                <h2>Até 10 máquinas</h2>
+                <p>De R$&nbsp;59 a R$&nbsp;39 por máquina, por mês. Preço aberto, sem proposta.</p>
+                <a class="button primary" href="#precos">Ver os planos</a>
+              </div>
+              <div class="hm-path">
+                <small>Fabricantes, integradores e redes</small>
+                <h2>11 máquinas ou mais</h2>
+                <p>Um total mensal fechado, com chamados inclusos.</p>
+                <a class="button ghost" href="/pos-venda">Montar o meu pós-venda</a>
+              </div>
             </div>
-            <div class="hero-foot">Da loja de bairro ao parque nacional.</div><div class="hero-motion"><button type="button" id="motion-toggle" aria-pressed="false">Pausar animações</button></div>
+            <div class="hero-motion"><button type="button" id="motion-toggle" aria-pressed="false">Pausar animações</button></div>
           </div>
         </div>
         <!-- Trailer: cada cena fica travada na tela; um pouco de rolagem dispara o corte para a próxima (home.js).
@@ -337,172 +356,51 @@
             <div class="hm-beat hm-here" style="--fx:64%">
               <img src="midia/home-campo.webp" width="2400" height="1340" alt="Técnico de campo conectando o cabo de rede no switch" />
               <p><span class="hm-when"><i></i>Técnico no local · Chamado acompanhado</span>Nós estamos.</p>
-              <small>350 técnicos nos 27 estados. E você acompanha cada passo, do problema identificado ao relatório.</small>
+              <small>E você acompanha cada passo, do problema identificado ao relatório.</small>
               <a class="button ghost" href="/cobertura">Ver onde estamos</a>
             </div>
             <div class="hm-wall" aria-hidden="true"></div>
           </div>
         </div>
       </section>
-      <div class="service-strip">
-        <div class="wrap">
-          <span>Tecnologia onde ela acontece</span><span>Microinformática</span
-          ><b>/</b><span>Redes & telecom</span><b>/</b
-          ><span>Infraestrutura</span><b>/</b
-          ><span>Terminais & periféricos</span>
-        </div>
-      </div>
 
-      
-      <section id="caminhos" class="section wrap reveal hm-cam" aria-labelledby="cam-title">
-        <div class="section-head">
-          <div><div class="eyebrow">Dois caminhos</div><h2 id="cam-title">Do tamanho<br />da sua operação.</h2></div>
-          <p>O cuidado é o mesmo. Muda a forma de contratar.</p>
-        </div>
-        <div class="hm-cam-grid">
-          <a class="hm-cam-card" href="/pos-venda">
-            <img src="midia/bancada-2048.webp" alt="" width="2048" height="1152" loading="lazy" />
-            <small>Para empresas</small>
-            <h3>Um pós-venda só.<br /><em>E o cliente continua seu.</em></h3>
-            <p>Fabricantes, integradores e redes com parque espalhado. Total mensal fechado, com chamados inclusos.</p>
-            <span>Ver o pós-venda <i aria-hidden="true">→</i></span>
-          </a>
-          <a class="hm-cam-card" href="/konso">
-            <img src="midia/drama-loja.webp" alt="" width="2200" height="1237" loading="lazy" />
-            <small>Plano aberto · a partir de</small>
-            <h3>R$&nbsp;37 por máquina.<br /><em>Só o caso resolvido é cobrado.</em></h3>
-            <p>Loja, farmácia, clínica, escritório. Cada crédito vale R$ 1 e paga o atendimento.</p>
-            <span>Ver o plano aberto <i aria-hidden="true">→</i></span>
-          </a>
-        </div>
-        <dl class="hm-cam-fatos">
-          <div><dd>62%</dd><dt>das empresas do comércio com 10 ou mais pessoas não têm área de TI.</dt></div>
-          <div><dd>57%</dd><dt>pagam um fornecedor externo de tecnologia.</dt></div>
-          <div><dd>2,75 mi</dd><dt>de lojas e restaurantes no Brasil.</dt></div>
-        </dl>
-        <p class="hm-cam-fonte">Fontes: Cetic.br, TIC Empresas 2025; IBGE, Cadastro Central de Empresas 2024.</p>
-      </section>
-
-      <section id="cobertura" class="dp" data-scene data-stops=".08 .3 .52 .74 1" aria-labelledby="dp-title">
-        <div class="dp-stick">
-          <canvas aria-hidden="true"></canvas>
-          <p class="dp-tag">Mesa de despacho · exemplo ilustrativo</p>
-          <div class="dp-copy">
-            <div data-s="0"><p class="eyebrow">Presença local. Coordenação nacional.</p><h2 id="dp-title">350 pessoas.<br /><em>27 estados.</em></h2><p>Cada ponto é um técnico da rede de referência. Eles já estão onde o chamado vai acontecer.</p></div>
-            <div data-s="1"><p class="eyebrow">Três chamados abrem</p><h2>Ao mesmo tempo,<br /><em>em três estados.</em></h2><p>Manaus, Recife e Curitiba. Nenhum esperou o expediente.</p><p class="dp-count"><b>3</b><span>chamados abertos</span></p></div>
-            <div data-s="2"><p class="eyebrow">Quem está perto assume</p><h2>O técnico<br /><em>da região é designado.</em></h2><p>A designação considera a região, a disponibilidade e a necessidade técnica da visita.</p></div>
-            <div data-s="3"><p class="eyebrow">Visita e relatório</p><h2>Cada atendimento<br /><em>fecha com relatório.</em></h2><p>Status, evidências e relatório em PDF ficam no chamado, e você acompanha tudo no Horus.</p></div>
-            <div data-s="4"><p class="eyebrow">E a sua operação?</p><h2>Onde será<br /><em>o atendimento?</em></h2>
-              <div class="dp-card">
-                <div class="where"><strong id="coverage-count" aria-hidden="true">350</strong><span class="motion-sr" id="coverage-count-readable">350</span><div><span class="name" id="coverage-state-name">Brasil</span><small>técnicos na rede de referência</small></div></div>
-                <label for="state">Escolha o estado, ou clique no mapa</label>
-                <select id="state"><option value="">Todo o Brasil</option>
-                    <option value="">Todo o Brasil</option>
-                    <option value="AC">Acre</option>
-                    <option value="AL">Alagoas</option>
-                    <option value="AP">Amapá</option>
-                    <option value="AM">Amazonas</option>
-                    <option value="BA">Bahia</option>
-                    <option value="CE">Ceará</option>
-                    <option value="DF">Distrito Federal</option>
-                    <option value="ES">Espírito Santo</option>
-                    <option value="GO">Goiás</option>
-                    <option value="MA">Maranhão</option>
-                    <option value="MT">Mato Grosso</option>
-                    <option value="MS">Mato Grosso do Sul</option>
-                    <option value="MG">Minas Gerais</option>
-                    <option value="PA">Pará</option>
-                    <option value="PB">Paraíba</option>
-                    <option value="PR">Paraná</option>
-                    <option value="PE">Pernambuco</option>
-                    <option value="PI">Piauí</option>
-                    <option value="RJ">Rio de Janeiro</option>
-                    <option value="RN">Rio Grande do Norte</option>
-                    <option value="RS">Rio Grande do Sul</option>
-                    <option value="RO">Rondônia</option>
-                    <option value="RR">Roraima</option>
-                    <option value="SC">Santa Catarina</option>
-                    <option value="SP">São Paulo</option>
-                    <option value="SE">Sergipe</option>
-                    <option value="TO">Tocantins</option></select>
-                <a id="coverage-link" class="button primary" href="https://wa.me/5511993287070?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20a%20cobertura%20de%20atendimento.">Consultar região</a>
-                <p class="coverage-data-note">Quantidades de referência, sem atualização em tempo real. A equipe confirma cobertura, prazo e condições pelo WhatsApp.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="servicos" class="section wrap reveal" aria-labelledby="serv-title">
-        <div class="section-head">
-          <div><div class="eyebrow">O que fazemos</div><h2 id="serv-title">Apoio técnico.<br />Do plano à ponta.</h2></div>
-          <p>Organizamos pessoas, escopo e acompanhamento para que você saiba o que acontece em cada local de atendimento.</p>
-        </div>
-        <ul class="sv-list">
-          <li class="sv">
-            <button class="sv-row" type="button" aria-expanded="false" aria-controls="sv-ativar"><span class="sv-n">01</span><span class="sv-t">Ativar</span><span class="sv-d">Coloque a operação de pé.</span></button>
-            <div class="sv-body" id="sv-ativar" role="region" aria-label="Ativar"><div><figure><img src="midia/servico-ativar.webp" alt="Mãos de técnico conectando cabos de rede em um rack recém-instalado" width="1024" height="768" loading="lazy" /></figure><div><p style="color:#afb8cc;max-width:38ch;margin:0 0 22px">Instalação e ativação de ambientes de tecnologia, dentro da sua janela operacional.</p><ul><li>Instalação de equipamentos</li><li>Ativação de pontos de rede</li><li>Implantações e expansões</li></ul></div></div></div>
-          </li>
-          <li class="sv">
-            <button class="sv-row" type="button" aria-expanded="false" aria-controls="sv-sustentar"><span class="sv-n">02</span><span class="sv-t">Sustentar</span><span class="sv-d">Mantenha tudo em movimento.</span></button>
-            <div class="sv-body" id="sv-sustentar" role="region" aria-label="Sustentar"><div><figure><img src="midia/servico-sustentar.webp" alt="Mãos de técnico trocando um componente dentro de um terminal de autoatendimento" width="924" height="768" loading="lazy" /></figure><div><p style="color:#afb8cc;max-width:38ch;margin:0 0 22px">Suporte presencial para diagnosticar, corrigir e registrar o resultado de cada visita.</p><ul><li>Atendimentos corretivos</li><li>Manutenção planejada</li><li>Substituição de componentes</li></ul></div></div></div>
-          </li>
-          <li class="sv">
-            <button class="sv-row" type="button" aria-expanded="false" aria-controls="sv-transformar"><span class="sv-n">03</span><span class="sv-t">Transformar</span><span class="sv-d">Prepare a próxima etapa.</span></button>
-            <div class="sv-body" id="sv-transformar" role="region" aria-label="Transformar"><div><figure><img src="midia/servico-transformar.webp" alt="Escritório em mudança, com computadores embalados em carrinhos e um rack de rede aberto" width="1024" height="768" loading="lazy" /></figure><div><p style="color:#afb8cc;max-width:38ch;margin:0 0 22px">Mudanças, operações temporárias e desmobilização, com escopo e destino definidos.</p><ul><li>Mudanças de infraestrutura</li><li>Suporte a eventos</li><li>Retirada e logística reversa</li></ul></div></div></div>
-          </li>
-        </ul>
-      </section>
-
-      <section class="wow-band" id="virada" data-scene data-stops="1" aria-labelledby="virada-title">
-        <div class="wow-band-in">
-          <div class="wow-band-media"><img src="midia/home-van-amanhecer.webp" alt="Técnico caminhando em direção a uma van de serviço numa estrada ao amanhecer" width="2048" height="1152" loading="lazy" /></div>
-          <div class="wow-band-copy">
-            <p class="eyebrow">Do outro lado do chamado</p>
-            <h2 id="virada-title">Um técnico perto de você.<br /><em>Um relatório na sua mão.</em></h2>
-            <ul class="wow-nums" aria-label="Rede NovaSync"><li><b data-count="350">350</b><span>técnicos parceiros</span></li><li><b data-count="27">27</b><span>estados</span></li><li><b data-count="2">2</b><span>dias úteis, prazo padrão</span></li></ul>
-          </div>
-        </div>
+      <section id="custo" class="section wrap reveal hm-custo" aria-labelledby="custo-frase">
+        <!-- VALIDAR número -->
+        <p id="custo-frase">Uma hora de caixa parado pode custar mais que um ano de Konso.</p>
       </section>
 
       <section id="como-funciona" class="section night hm-flow" aria-labelledby="flow-title">
         <div class="wrap">
           <div class="hm-flow-head">
-            <div class="eyebrow">03 / Como funciona</div>
-            <h2 id="flow-title">Você acompanha.<br />A gente coordena.</h2>
-            <p>Da solicitação ao relatório, cada etapa fica registrada. Role para acompanhar um atendimento.</p>
+            <div class="eyebrow">Como funciona</div>
+            <h2 id="flow-title">Identifica.<br />Acompanha.<br />Resolve.</h2>
+            <p>Do primeiro sinal ao relatório, tudo fica registrado. Você vê cada passo.</p>
           </div>
           <div class="hm-flow-grid">
             <ol class="hm-steps">
-              <li class="hm-step is-on"><span>01 · Escopo</span><h3>Primeiro, entendemos a demanda.</h3><p>Alinhamos o escopo, o local, o prazo e os critérios que vão orientar o atendimento.</p></li>
-              <li class="hm-step"><span>02 · Técnico designado</span><h3>Conectamos o técnico à operação.</h3><p>A designação considera a região, a disponibilidade e a necessidade técnica da visita.</p></li>
-              <li class="hm-step"><span>03 · Execução</span><h3>Acompanhamos a execução.</h3><p>O atendimento avança com registro de status, evidências e eventual necessidade de retorno.</p></li>
-              <li class="hm-step"><span>04 · Relatório</span><h3>Fechamos com informação.</h3><p>O relatório do atendimento reúne o que foi feito, o resultado da visita e os próximos encaminhamentos.</p></li>
+              <li class="hm-step is-on"><span>01 · Konso</span><h3>Konso identifica</h3><p>Instalado na máquina, lê rede, disco, impressora e aparelhos USB a cada 10 minutos. Quando algo se repete, aponta o suspeito.</p></li>
+              <li class="hm-step"><span>02 · Horus</span><h3>Horus acompanha</h3><p>O chamado abre com o diagnóstico pronto. Você vê o técnico designado, o status e as evidências.</p></li>
+              <li class="hm-step"><span>03 · Técnico</span><h3>Técnico resolve</h3><p>O que tem solução conhecida é resolvido à distância. O resto vai para um técnico da região, que já sai sabendo o que olhar.</p></li>
             </ol>
-            <figure class="hm-flow-device" aria-label="Exemplo ilustrativo de acompanhamento de um atendimento">
+            <figure class="hm-flow-device" aria-label="Exemplo ilustrativo de um chamado, do Konso ao relatório">
               <div class="operation-art hero-console demo-console hm-console">
                 <div class="console-heading"><img src="logo-star.png" width="28" height="28" alt="" /><span>NOVASYNC <small>OPERAÇÃO CONECTADA</small></span><span class="console-example">Exemplo ilustrativo</span></div>
-                <ol class="hm-line"><li class="done">Escopo</li><li>Técnico</li><li>Execução</li><li>Relatório</li></ol>
+                <ol class="hm-line"><li class="done">Konso</li><li>Horus</li><li>Técnico</li></ol>
                 <div class="console-ticket">
-                  <div class="console-meta"><span>ATENDIMENTO / NS-02418</span><span data-flow-status>Escopo recebido</span></div>
+                  <div class="console-meta"><span>ATENDIMENTO / NS-02418</span><span data-flow-status>Problema identificado</span></div>
                   <div class="hm-panels">
                     <div class="hm-panel is-on" data-panel>
-                      <h4>A demanda chega completa.</h4>
-                      <div class="console-facts"><div><span>LOCAL</span><strong>Unidade Centro · Campinas</strong></div><div><span>EQUIPAMENTO</span><strong>Terminal de autoatendimento</strong></div><div><span>JANELA</span><strong>Amanhã, 8h às 12h</strong></div><div><span>SERVIÇO</span><strong>Corretiva</strong></div></div>
-                      <p class="hm-next">Próximo passo: designação técnica</p>
+                      <h4>A máquina avisa antes de você.</h4>
+                      <div class="console-facts"><div><span>HORA</span><strong>02:14</strong></div><div><span>MÁQUINA</span><strong>Totem 2</strong></div><div><span>OCORRÊNCIA</span><strong>Leitor de cartão caiu</strong></div><div><span>PADRÃO</span><strong>4ª queda em 7 dias</strong></div></div>
+                      <p class="hm-next">Suspeito: cabo USB</p>
                     </div>
                     <div class="hm-panel" data-panel>
-                      <h4>O técnico certo, com o escopo em mãos.</h4>
-                      <div class="console-facts"><div><span>TÉCNICO</span><strong>Parceiro da região</strong></div><div><span>CHEGADA PREVISTA</span><strong>9h10</strong></div><div><span>ESCOPO</span><strong>Enviado ao técnico</strong></div><div><span>JANELA</span><strong>Confirmada</strong></div></div>
-                      <p class="hm-next">Próximo passo: execução em campo</p>
+                      <h4>O chamado abre com o diagnóstico.</h4>
+                      <div class="console-facts"><div><span>08:00</span><strong>Técnico designado · Rafael M.</strong></div><div><span>DIAGNÓSTICO</span><strong>Suspeito: cabo USB</strong></div><div><span>10:12</span><strong>Visita em execução</strong></div><div><span>EVIDÊNCIAS</span><strong>Fotos e peças registradas</strong></div></div>
+                      <p class="hm-next">Próximo passo: resolver</p>
                     </div>
                     <div class="hm-panel" data-panel>
-                      <h4>Cada passo da visita registrado.</h4>
-                      <div class="console-facts"><div><span>CHECK-IN</span><strong>09:08 no local</strong></div><div><span>DIAGNÓSTICO</span><strong>Fonte com defeito</strong></div><div><span>AÇÃO</span><strong>Troca da fonte</strong></div><div><span>TESTES</span><strong>Concluídos</strong></div></div>
-                      <p class="hm-next">Próximo passo: relatório do atendimento</p>
-                    </div>
-                    <div class="hm-panel" data-panel>
-                      <h4>Relatório pronto para consultar.</h4>
+                      <h4>Resolvido, com relatório.</h4>
                       <div class="console-facts"><div><span>RESULTADO</span><strong>Equipamento operando</strong></div><div><span>EVIDÊNCIAS</span><strong>6 fotos anexadas</strong></div><div><span>RETORNO</span><strong>Não necessário</strong></div><div><span>DOCUMENTO</span><strong>Relatório em PDF</strong></div></div>
                       <p class="hm-next">Histórico salvo no atendimento</p>
                     </div>
@@ -556,7 +454,7 @@
             <img class="hk-bg" src="midia/konso-noite.webp" alt="" width="2048" height="1143" loading="lazy" />
             <div class="hk-copy">
               <svg class="hk-wm" viewBox="-3 -3 418 66" role="img" aria-label="Konso"><use href="#konso-mark"/></svg>
-              <div class="eyebrow">Assistência técnica para todo negócio / Em piloto</div>
+              <div class="eyebrow">Assistência técnica para todo negócio</div>
               <h2>Deu problema.<br /><em>O Konso já sabe o porquê.</em></h2>
               <p>Instalado na máquina, o Konso diagnostica antes da visita e resolve à distância o que tem solução conhecida.</p>
               <div class="horus-actions"><a class="button primary" href="/konso">Conhecer o Konso</a></div>
@@ -572,91 +470,105 @@
       </section>
 
 
-      <section id="setores" class="section wrap reveal" aria-labelledby="setores-title">
+      <section id="precos" class="section wrap reveal hm-preco" aria-labelledby="precos-title">
         <div class="section-head">
-          <div><div class="eyebrow">Sua realidade</div><h2 id="setores-title">Qual é o<br />seu ramo?</h2></div>
-          <p>Da loja ao centro de distribuição, o atendimento precisa respeitar a rotina de cada operação. Escolha o seu e veja como fica.</p>
+          <div><div class="eyebrow">Planos e preços</div><h2 id="precos-title">Você sabe<br />quanto paga.</h2></div>
+          <p>Preço aberto para quem tem até 10 máquinas. Para parques maiores, um total mensal fechado.</p>
         </div>
-        <ul class="rm-tabs" role="tablist" aria-label="Ramo de atividade"><li role="presentation"><button type="button" role="tab" id="rm-t0" aria-controls="rm-p0" aria-selected="true" tabindex="0">Varejo</button></li><li role="presentation"><button type="button" role="tab" id="rm-t1" aria-controls="rm-p1" aria-selected="false" tabindex="-1">Bancos</button></li><li role="presentation"><button type="button" role="tab" id="rm-t2" aria-controls="rm-p2" aria-selected="false" tabindex="-1">Saúde</button></li><li role="presentation"><button type="button" role="tab" id="rm-t3" aria-controls="rm-p3" aria-selected="false" tabindex="-1">Indústria</button></li><li role="presentation"><button type="button" role="tab" id="rm-t4" aria-controls="rm-p4" aria-selected="false" tabindex="-1">Telecom</button></li><li role="presentation"><button type="button" role="tab" id="rm-t5" aria-controls="rm-p5" aria-selected="false" tabindex="-1">Transporte</button></li><li role="presentation"><button type="button" role="tab" id="rm-t6" aria-controls="rm-p6" aria-selected="false" tabindex="-1">Eventos</button></li></ul>
-        <div class="rm-panel" role="tabpanel" id="rm-p0" aria-labelledby="rm-t0">
-          <figure><img src="midia/setor-varejo.webp" alt="" width="660" height="880" loading="lazy" /></figure>
-          <div>
-            <p class="eyebrow">Varejo</p>
-            <h3>Mais lojas operando. Menos tempo parado no ponto de venda.</h3>
-            <p class="lead">Atendimento técnico para lojas, centros de distribuição e quiosques, conectando chamados, técnicos e evidências em uma operação distribuída.</p>
-            <div class="rm-when"><small>Quando o equipamento para</small><strong>Loja sem PDV</strong><p>Com o caixa parado, a venda espera ou vai para o concorrente. Em loja de rua, quem desiste da fila costuma não voltar no mesmo dia.</p></div>
-            <ul class="rm-chips"><li>Microinformática</li><li>Coletores e quiosques</li><li>Infraestrutura local</li></ul>
-            <div class="rm-cta"><a class="button primary" href="/field-service-varejo">Ver field service para varejo</a><a class="button ghost" href="/field-service-varejo#chamado">Abrir um chamado de teste</a></div>
-          </div>
+        <div class="hm-plans">
+          <article class="hm-plan is-open" aria-labelledby="plano-aberto">
+            <small>Plano aberto · de 1 a 10 máquinas do próprio negócio</small>
+            <h3 id="plano-aberto">Quanto mais máquinas,<br /><em>menor o preço.</em></h3>
+            <p>O preço por máquina cai conforme a quantidade. Todas as máquinas da conta pagam o valor da faixa.</p>
+            <dl class="hm-faixas">
+              <div><dt>1 máquina</dt><dd>R$&nbsp;59</dd></div>
+              <div><dt>3 máquinas</dt><dd>R$&nbsp;54</dd></div>
+              <div><dt>5 máquinas</dt><dd>R$&nbsp;50</dd></div>
+              <div><dt>10 máquinas</dt><dd>R$&nbsp;39</dd></div>
+            </dl>
+            <p class="hm-nota">Por máquina, por mês. No plano anual, 10% a menos. Desde a primeira máquina, 10 créditos por máquina, por mês.</p>
+            <a class="button primary" href="/konso#planos">Calcular o meu plano</a>
+          </article>
+          <article class="hm-plan" aria-labelledby="plano-medida">
+            <small>11 máquinas ou mais</small>
+            <h3 id="plano-medida">Sob medida</h3>
+            <p>Total mensal fechado, chamados inclusos. Konso e atendimento em campo num contrato só.</p>
+            <a class="button ghost" href="/pos-venda">Pedir uma proposta</a>
+          </article>
         </div>
-        <div class="rm-panel" role="tabpanel" id="rm-p1" aria-labelledby="rm-t1" hidden>
-          <figure><img src="midia/setor-bancos.webp" alt="" width="660" height="880" loading="lazy" /></figure>
-          <div>
-            <p class="eyebrow">Bancos</p>
-            <h3>Disponibilidade para cada ponto da operação financeira.</h3>
-            <p class="lead">Suporte técnico em agências, terminais de autoatendimento e unidades distribuídas, com coordenação de chamados e evidências de campo.</p>
-            <div class="rm-when"><small>Quando o equipamento para</small><strong>Cliente sem atendimento</strong><p>Terminal ou posto parado transfere a fila para o caixa e o cliente para outro canal.</p></div>
-            <ul class="rm-chips"><li>Microinformática</li><li>Redes e infraestrutura</li><li>Rollouts e desmobilização</li></ul>
-            <div class="rm-cta"><a class="button primary" href="/field-service-bancos">Ver field service para bancos</a><a class="button ghost" href="/field-service-bancos#chamado">Abrir um chamado de teste</a></div>
-          </div>
+        <dl class="hm-faixas hm-regua" aria-label="Régua de créditos">
+          <div><dt>1 crédito vale</dt><dd>R$&nbsp;1<small>No pacote, 1.000 créditos por R$&nbsp;950.</small></dd></div>
+          <div><dt>Atendimento à distância</dt><dd>50 créditos</dd></div>
+          <div><dt>Visita no local</dt><dd>460 créditos<small>Com deslocamento incluso.</small></dd></div>
+          <div><dt>Caso não resolvido</dt><dd>R$&nbsp;0</dd></div>
+        </dl>
+        <p class="hm-fino">Cartão com cobrança automática, mensal ou anual. Cancele quando quiser, sem multa. O crédito do plano vale 6 meses; o comprado, 12. <a href="/termos-plano-aberto">Termos de uso</a></p>
+      </section>
+
+      <section id="depois" class="section wrap reveal hm-depois" aria-labelledby="depois-title">
+        <div class="section-head">
+          <div><div class="eyebrow">Depois de contratar</div><h2 id="depois-title">Comece com<br />uma máquina.</h2></div>
+          <p>Tem um parque grande? Comece por um piloto em uma loja ou linha crítica e amplie depois.</p>
         </div>
-        <div class="rm-panel" role="tabpanel" id="rm-p2" aria-labelledby="rm-t2" hidden>
-          <figure><img src="midia/setor-saude.webp" alt="" width="660" height="880" loading="lazy" /></figure>
-          <div>
-            <p class="eyebrow">Saúde</p>
-            <h3>Continuidade técnica para ambientes onde cada atendimento importa.</h3>
-            <p class="lead">Suporte em hospitais, clínicas e laboratórios, com atenção a infraestrutura, equipamentos de atendimento, rastreabilidade e janelas operacionais.</p>
-            <div class="rm-when"><small>Quando o equipamento para</small><strong>Recepção parada</strong><p>Sem computador ou impressora na recepção, a fila cresce, o paciente espera e a equipe volta ao papel.</p></div>
-            <ul class="rm-chips"><li>Estações e periféricos</li><li>Redes e telecom</li><li>Manutenção planejada</li></ul>
-            <div class="rm-cta"><a class="button primary" href="/field-service-saude">Ver field service para saúde</a><a class="button ghost" href="/field-service-saude#chamado">Abrir um chamado de teste</a></div>
-          </div>
-        </div>
-        <div class="rm-panel" role="tabpanel" id="rm-p3" aria-labelledby="rm-t3" hidden>
-          <figure><img src="midia/setor-industria.webp" alt="" width="660" height="880" loading="lazy" /></figure>
-          <div>
-            <p class="eyebrow">Indústria</p>
-            <h3>Execução técnica que respeita a janela da planta.</h3>
-            <p class="lead">Suporte em plantas, linhas de produção e ambientes industriais, com atenção a redes, infraestrutura, automação e segurança operacional.</p>
-            <div class="rm-when"><small>Quando o equipamento para</small><strong>Linha esperando</strong><p>Coletor, terminal ou rede fora do ar costuma parar quem depende dele: recebimento, expedição, produção.</p></div>
-            <ul class="rm-chips"><li>Infraestrutura e redes</li><li>Automação e ativos</li><li>Desmobilização</li></ul>
-            <div class="rm-cta"><a class="button primary" href="/field-service-industria">Ver field service para indústria</a><a class="button ghost" href="/field-service-industria#chamado">Abrir um chamado de teste</a></div>
-          </div>
-        </div>
-        <div class="rm-panel" role="tabpanel" id="rm-p4" aria-labelledby="rm-t4" hidden>
-          <figure><img src="midia/setor-telecom.webp" alt="" width="660" height="880" loading="lazy" /></figure>
-          <div>
-            <p class="eyebrow">Telecom</p>
-            <h3>Conectividade depende de execução no lugar certo.</h3>
-            <p class="lead">Ative, mantenha e sustente sites técnicos, redes e infraestrutura distribuída com coordenação de campo e evidências de execução.</p>
-            <div class="rm-when"><small>Quando o equipamento para</small><strong>Cliente sem conectividade</strong><p>Cada dia sem o serviço local é cliente insatisfeito e chamado aberto na sua operação.</p></div>
-            <ul class="rm-chips"><li>Telecom e redes</li><li>Rollout técnico</li><li>Desativação</li></ul>
-            <div class="rm-cta"><a class="button primary" href="/field-service-telecom">Ver field service para telecom</a><a class="button ghost" href="/field-service-telecom#chamado">Abrir um chamado de teste</a></div>
-          </div>
-        </div>
-        <div class="rm-panel" role="tabpanel" id="rm-p5" aria-labelledby="rm-t5" hidden>
-          <figure><img src="midia/setor-transporte.webp" alt="" width="660" height="880" loading="lazy" /></figure>
-          <div>
-            <p class="eyebrow">Transporte</p>
-            <h3>Conectividade e tecnologia em movimento, com execução coordenada.</h3>
-            <p class="lead">Suporte técnico para terminais, estações, garagens e pontos de atendimento que precisam manter passageiros, equipes e operação conectados.</p>
-            <div class="rm-when"><small>Quando o equipamento para</small><strong>Rota atrasada</strong><p>Base, terminal ou centro logístico sem sistema atrasa carga, motorista e cliente.</p></div>
-            <ul class="rm-chips"><li>Ativação de sites</li><li>Manutenção em campo</li><li>Desmobilização</li></ul>
-            <div class="rm-cta"><a class="button primary" href="/field-service-transporte">Ver field service para transporte</a><a class="button ghost" href="/field-service-transporte#chamado">Abrir um chamado de teste</a></div>
-          </div>
-        </div>
-        <div class="rm-panel" role="tabpanel" id="rm-p6" aria-labelledby="rm-t6" hidden>
-          <figure><img src="midia/setor-eventos.webp" alt="" width="660" height="880" loading="lazy" /></figure>
-          <div>
-            <p class="eyebrow">Eventos</p>
-            <h3>Uma operação temporária que começa pronta e termina organizada.</h3>
-            <p class="lead">Ativação, suporte e desmobilização de tecnologia para eventos, feiras e operações com prazo definido e múltiplos pontos de execução.</p>
-            <div class="rm-when"><small>Quando o equipamento para</small><strong>Evento que não espera</strong><p>Equipamento que falha na montagem ou durante o evento não tem segunda chance de horário.</p></div>
-            <ul class="rm-chips"><li>Ativação de infraestrutura</li><li>Suporte durante o evento</li><li>Desativação e retirada</li></ul>
-            <div class="rm-cta"><a class="button primary" href="/field-service-eventos">Ver field service para eventos</a><a class="button ghost" href="/field-service-eventos#chamado">Abrir um chamado de teste</a></div>
+        <ol class="hm-passos">
+          <li><span>01</span><h3>Contrata</h3><p>Escolhe a quantidade de máquinas e paga no cartão.</p></li>
+          <li><span>02</span><h3>Recebe o código</h3><p>O código da conta chega na hora.</p></li>
+          <li><span>03</span><h3>Instala</h3><p>Duplo clique no Windows que você já tem.</p></li>
+          <li><span>04</span><h3>Primeira leitura</h3><p>Em até 10 minutos a máquina aparece no Konso.</p></li>
+        </ol>
+      </section>
+
+
+      <section id="cobertura" class="dp" data-scene data-stops=".08 .3 .52 .74 1" aria-labelledby="dp-title">
+        <div class="dp-stick">
+          <canvas aria-hidden="true"></canvas>
+          <p class="dp-tag">Mesa de despacho · exemplo ilustrativo</p>
+          <div class="dp-copy">
+            <div data-s="0"><p class="eyebrow">Presença local. Coordenação nacional.</p><h2 id="dp-title">Atendemos onde<br /><em>a sua máquina está.</em></h2><p>Cada ponto é um técnico da região. Eles já estão onde o chamado vai acontecer.</p></div>
+            <div data-s="1"><p class="eyebrow">Três chamados abrem</p><h2>Ao mesmo tempo,<br /><em>em três estados.</em></h2><p>Manaus, Recife e Curitiba. Nenhum esperou o expediente.</p><p class="dp-count"><b>3</b><span>chamados abertos</span></p></div>
+            <div data-s="2"><p class="eyebrow">Quem está perto assume</p><h2>O técnico<br /><em>da região é designado.</em></h2><p>A designação considera a região, a disponibilidade e a necessidade técnica da visita.</p></div>
+            <div data-s="3"><p class="eyebrow">Visita e relatório</p><h2>Cada atendimento<br /><em>fecha com relatório.</em></h2><p>Status, evidências e relatório em PDF ficam no chamado, e você acompanha tudo no Horus.</p></div>
+            <div data-s="4"><p class="eyebrow">E a sua operação?</p><h2>Onde será<br /><em>o atendimento?</em></h2>
+              <div class="dp-card">
+                <div class="where"><strong id="coverage-count" aria-hidden="true">350</strong><span class="motion-sr" id="coverage-count-readable">350</span><div><span class="name" id="coverage-state-name">Brasil</span><small>Região de atendimento</small></div></div>
+                <label for="state">Escolha o estado, ou clique no mapa</label>
+                <select id="state"><option value="">Todo o Brasil</option>
+                    <option value="">Todo o Brasil</option>
+                    <option value="AC">Acre</option>
+                    <option value="AL">Alagoas</option>
+                    <option value="AP">Amapá</option>
+                    <option value="AM">Amazonas</option>
+                    <option value="BA">Bahia</option>
+                    <option value="CE">Ceará</option>
+                    <option value="DF">Distrito Federal</option>
+                    <option value="ES">Espírito Santo</option>
+                    <option value="GO">Goiás</option>
+                    <option value="MA">Maranhão</option>
+                    <option value="MT">Mato Grosso</option>
+                    <option value="MS">Mato Grosso do Sul</option>
+                    <option value="MG">Minas Gerais</option>
+                    <option value="PA">Pará</option>
+                    <option value="PB">Paraíba</option>
+                    <option value="PR">Paraná</option>
+                    <option value="PE">Pernambuco</option>
+                    <option value="PI">Piauí</option>
+                    <option value="RJ">Rio de Janeiro</option>
+                    <option value="RN">Rio Grande do Norte</option>
+                    <option value="RS">Rio Grande do Sul</option>
+                    <option value="RO">Rondônia</option>
+                    <option value="RR">Roraima</option>
+                    <option value="SC">Santa Catarina</option>
+                    <option value="SP">São Paulo</option>
+                    <option value="SE">Sergipe</option>
+                    <option value="TO">Tocantins</option></select>
+                <a id="coverage-link" class="button primary" href="https://wa.me/5511993287070?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20a%20cobertura%20de%20atendimento.">Consultar região</a>
+                <p class="coverage-data-note">A equipe confirma cobertura, prazo e condições pelo WhatsApp.</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
-      <div class="wow-mq" aria-hidden="true"><div class="wow-mq-track"><span>Varejo</span><span>Bancos</span><span>Saúde</span><span>Indústria</span><span>Telecom</span><span>Transporte</span><span>Eventos</span><span>Varejo</span><span>Bancos</span><span>Saúde</span><span>Indústria</span><span>Telecom</span><span>Transporte</span><span>Eventos</span></div></div>
+
       <section id="parceiros" class="section night partners pq reveal" aria-labelledby="parceiros-title">
         <div class="wrap">
           <div class="pq-side">
@@ -673,13 +585,22 @@
           </div>
         </div>
       </section>
+      <section id="prova" class="section wrap reveal hm-prova" aria-label="O mercado em números">
+        <dl class="hm-cam-fatos">
+          <div><dd>62%</dd><dt>das empresas do comércio com 10 ou mais pessoas não têm área de TI.</dt></div>
+          <div><dd>57%</dd><dt>pagam um fornecedor externo de tecnologia.</dt></div>
+          <div><dd>2,75 mi</dd><dt>de lojas e restaurantes no Brasil.</dt></div>
+        </dl>
+        <p class="hm-cam-fonte">Fontes: Cetic.br, TIC Empresas 2025; IBGE, Cadastro Central de Empresas 2024.</p>
+      </section>
+
       <section
         id="faq"
         class="section wrap faq reveal"
         style="border-top: 1px solid var(--line)"
       >
         <div>
-          <div class="eyebrow">06 / Antes de começar</div>
+          <div class="eyebrow">Antes de começar</div>
           <h2>Vamos esclarecer.</h2>
         </div>
         <div>
@@ -725,48 +646,41 @@
               alinhada com os responsáveis.
             </p>
           </details>
-        </div>
-      </section>
-      <section id="cadastro-tecnico" class="technician">
-        <div class="wrap">
-          <div>
-            <div class="eyebrow" style="margin-bottom: 14px">
-              Para quem faz acontecer
-            </div>
-            <h2>Seu conhecimento tem lugar aqui.</h2>
+          <details>
+            <summary><h3 class="faq-q">Como funcionam os créditos?</h3></summary>
             <p>
-              É técnico de TI? Apresente sua experiência e região de atendimento
-              para fazer parte da nossa rede.
+              1 crédito vale R$ 1; no pacote, 1.000 créditos saem por R$ 950. O atendimento à distância custa 50 créditos e a visita no local, 460, com deslocamento incluso. Caso não resolvido: R$ 0. Desde a primeira máquina, o plano dá 10 créditos por máquina, por mês. O crédito do plano vale 6 meses; o comprado, 12.
             </p>
-          </div>
-          <button type="button" class="button" data-technician>
-            Quero ser técnico parceiro
-          </button>
+          </details>
+          <!-- VALIDAR resposta de segurança -->
+          <details>
+            <summary><h3 class="faq-q">Os dados das minhas máquinas ficam seguros?</h3></summary>
+            <p>
+              O Konso lê o estado da máquina: rede, disco, impressora, temperatura e aparelhos USB.
+            </p>
+          </details>
         </div>
       </section>
-      <section id="sobre" class="section wrap reveal" aria-labelledby="sobre-title">
-        <div class="section-head">
-          <div>
-            <div class="eyebrow">07 / Sobre a NovaSync</div>
-            <h2 id="sobre-title">NovaSync.<br />Field service de TI em todo o Brasil.</h2>
-          </div>
-          <p>
-            A NovaSync é uma empresa brasileira de field service de TI. Coordena 350 técnicos parceiros nas 27 unidades da federação para instalar, manter e trocar equipamentos de TI em campo, com atendimento em até 2 dias úteis e relatório do atendimento em PDF. Desenvolve o Horus, plataforma própria de gestão de chamados.
-           <a href="/sobre">Conheça a NovaSync</a>.
-          </p>
-        </div>
-      </section>
-      <section id="contato" class="contact night">
+      <section id="contato" class="contact night" aria-labelledby="contato-title">
         <img class="wow-bg" src="midia/home-brasil-noite.webp" alt="" width="2048" height="1152" loading="lazy" />
         <div class="wrap">
           <div>
             <div>
-              <div class="eyebrow">Próximo passo / Monte o seu pedido</div>
-              <h2 class="cm-sentence">Eu sou do <select id="cm-ramo" aria-label="Ramo"><option>varejo</option><option>banco ou fintech</option><option>saúde</option><option>indústria</option><option>telecom</option><option>transporte</option><option>eventos</option><option>outro ramo</option></select> e preciso de técnicos em <select id="cm-uf" aria-label="Estado"><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select> para <select id="cm-fazer" aria-label="O que fazer"><option>instalar equipamentos</option><option>manter os equipamentos</option><option>trocar equipamentos</option><option>fazer uma mudança</option><option>atender um chamado parado</option></select>.</h2>
+              <div class="eyebrow">Próximo passo</div>
+              <h2 id="contato-title">Quem vigia a sua próxima madrugada?</h2>
             </div>
-            <div>
-              <p>A frase vira a primeira mensagem para a equipe. Ela confirma cobertura, prazo e condições e alinha o atendimento.</p>
-              <div class="cm-btns"><a id="cm-wa" class="button" href="https://wa.me/5511993287070">Enviar pelo WhatsApp</a><a class="button ghost" href="/diagnostico">Prefiro o diagnóstico</a></div>
+            <div class="hm-fim">
+              <div class="hm-fim-card">
+                <h3>Até 10 máquinas</h3>
+                <p>De R$&nbsp;59 a R$&nbsp;39 por máquina, por mês. Preço aberto, sem proposta.</p>
+                <a class="button" href="#precos">Ver os planos</a>
+              </div>
+              <div class="hm-fim-card">
+                <h3>11 máquinas ou mais</h3>
+                <p>Monte o pedido e a equipe confirma cobertura, prazo e condições.</p>
+                <h3 class="cm-sentence">Eu sou do <select id="cm-ramo" aria-label="Ramo"><option>varejo</option><option>banco ou fintech</option><option>saúde</option><option>indústria</option><option>telecom</option><option>transporte</option><option>eventos</option><option>outro ramo</option></select> e preciso de técnicos em <select id="cm-uf" aria-label="Estado"><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select> para <select id="cm-fazer" aria-label="O que fazer"><option>instalar equipamentos</option><option>manter os equipamentos</option><option>trocar equipamentos</option><option>fazer uma mudança</option><option>atender um chamado parado</option></select>.</h3>
+                <div class="cm-btns"><a id="cm-wa" class="button" href="https://wa.me/5511993287070">Enviar pelo WhatsApp</a></div>
+              </div>
             </div>
           </div>
           <div class="contact-links">
@@ -798,7 +712,9 @@
         ><a href="/sobre">Quem somos</a
         ><a href="https://www.linkedin.com/company/novasyncbr/" rel="me noopener">LinkedIn</a
         ><a href="/politica-de-privacidade">Política de Privacidade</a
+        ><a href="#cadastro" data-technician>Quero ser técnico parceiro</a
         ><a href="/">Voltar ao início </a>
+        <nav class="footer-setores" aria-label="Field service por setor"><a href="/field-service-varejo">Varejo</a><a href="/field-service-bancos">Bancos</a><a href="/field-service-saude">Saúde</a><a href="/field-service-industria">Indústria</a><a href="/field-service-telecom">Telecom</a><a href="/field-service-transporte">Transporte</a><a href="/field-service-eventos">Eventos</a></nav>
       </div>
     </footer>
     <dialog id="technician-dialog" aria-labelledby="technician-title">
