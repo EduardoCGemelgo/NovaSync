@@ -335,7 +335,7 @@
     $('pc-total-l').textContent = anual ? 'Total por ano' : 'Total por mês';
     $('pc-total').textContent = brl.format(anual ? mes * 12 : mes);
     $('pc-total-s').textContent = anual ? 'Equivale a ' + brl.format(mes) + ' por mês' : maq + ' × ' + curto(base);
-    $('pc-cred').textContent = n * 10 + ' por mês';
+    $('pc-cred').textContent = n * 20 + ' por mês';
     const cta = $('pc-cta');
     if (cta) cta.href = 'https://wa.me/5511993287070?text=' + encodeURIComponent('Olá. Quero o Konso para ' + maq + ', no plano ' + (anual ? 'anual' : 'mensal') + '.');
   };
