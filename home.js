@@ -81,14 +81,14 @@
   if (live) {
     const rows = $$('li', live), bad = $('[data-live-bad]', live);
     const clock = $('[data-live-clock]', live), log = $('[data-live-log]', live);
-    const LABEL = { ok: 'Tudo certo', bad: 'Aviso', tec: 'Visita pedida', val: 'Conferindo' };
+    const LABEL = { ok: 'Tudo certo', bad: 'Aviso', tec: 'Técnico a caminho', val: 'Conferindo' };
     const SEQ = [ // [hora, estado do Totem 2, linha do registro]
       ['02:00', 'ok', '4 máquinas lidas. Nenhum aviso.'],
       ['02:10', 'ok', '4 máquinas lidas. Nenhum aviso.'],
       ['02:14', 'bad', 'Totem 2: leitor de cartão caiu, 4ª queda em 7 dias. Suspeito: cabo USB.'],
-      ['08:10', 'tec', 'Visita pedida. O técnico da região sai com o escopo.'],
-      ['10:12', 'val', 'Técnico atendeu o Totem 2. Conferindo as próximas leituras.'],
-      ['10:22', 'ok', 'Totem 2: leituras normais de novo. Aviso encerrado.'],
+      ['08:10', 'tec', 'Técnico da região a caminho, com o escopo.'],
+      ['11:40', 'val', 'Técnico atendeu o Totem 2. Conferindo as próximas leituras.'],
+      ['11:50', 'ok', 'Totem 2: leituras normais de novo. Aviso encerrado.'],
     ];
     const paint = i => {
       const [t, st, msg] = SEQ[i];
@@ -241,7 +241,7 @@
   if (cm.every(Boolean) && wa) {
     const compose = () => {
       const [r, u, f] = cm.map(s => s.value);
-      wa.href = 'https://wa.me/5511993287070?text=' + encodeURIComponent(`Olá! Eu sou do ramo ${r} e preciso de técnicos em ${u} para ${f}.`);
+      wa.href = 'https://wa.me/5511993287070?text=' + encodeURIComponent(`Olá. Meu ramo é ${r} e preciso de técnicos em ${u} para ${f}.`);
     };
     // Cada seleção ganha a largura do texto escolhido (field-sizing ainda não existe em todo navegador).
     const meter = document.createElement('span');
@@ -257,6 +257,8 @@
     document.fonts?.ready.then(() => cm.forEach(fitSel));
     cm.forEach(s => s.addEventListener('change', compose));
     compose();
+    // o estado escolhido no mapa entra na frase
+    sel?.addEventListener('change', () => { if (sel.value) { cm[1].value = sel.value; fitSel(cm[1]); compose(); } });
   }
 
   function frame() { queued = false; pick(); }

@@ -176,7 +176,7 @@
           "name": "O que preciso informar para solicitar atendimento?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Local, prazo desejado, equipamentos envolvidos e o que precisa ser feito. Com essas informações, a equipe avalia a disponibilidade e alinha o atendimento."
+            "text": "Local, prazo desejado, equipamentos e o que precisa ser feito. Com isso a equipe confirma se atende e combina a visita."
           }
         },
         {
@@ -184,7 +184,7 @@
           "name": "Qual é o prazo para ter um técnico no local?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "O prazo é combinado conforme o escopo, a região e a disponibilidade técnica. Informe sua necessidade para que a equipe confirme a janela de atendimento."
+            "text": "Depende do serviço, da região e de haver técnico disponível. Diga o que precisa e a equipe confirma o dia e o horário."
           }
         },
         {
@@ -192,7 +192,7 @@
           "name": "Como acompanho o que foi feito?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "O acompanhamento reúne o status da demanda. No fechamento, o Relatório do atendimento consolida os registros da visita, as evidências e os próximos encaminhamentos."
+            "text": "Pelo Horus você vê o técnico designado, o status e as evidências. No fim, o relatório do atendimento reúne o que foi feito na visita, as fotos e o que ficou pendente."
           }
         },
         {
@@ -200,7 +200,7 @@
           "name": "Posso contratar uma demanda pontual?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sim. A operação pode atender demandas pontuais, contratos recorrentes e projetos temporários, incluindo ativações, eventos e desmobilizações."
+            "text": "Sim. Atendemos chamado avulso, contrato recorrente e projeto temporário, como ativação, evento e desmobilização."
           }
         },
         {
@@ -208,7 +208,7 @@
           "name": "E se o técnico precisar voltar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A necessidade de retorno é registrada junto ao motivo e às pendências, como o recebimento de uma peça. A próxima visita é alinhada com os responsáveis."
+            "text": "O técnico registra o motivo e o que ficou pendente, como uma peça que ainda não chegou. A nova visita é combinada com o responsável."
           }
         },
         {
@@ -221,7 +221,7 @@
         },
         {
           "@type": "Question",
-          "name": "Os dados das minhas máquinas ficam seguros?",
+          "name": "O que o Konso lê na minha máquina?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "O Konso lê o estado da máquina: rede, disco, impressora, temperatura e aparelhos USB."
@@ -345,7 +345,7 @@
           </div>
           <!-- Painel vivo (home.js): a cada leitura o relógio anda 10 minutos; na 3ª, o Totem 2 vira aviso e volta. -->
           <figure class="hm-live" aria-label="Exemplo ilustrativo do Konso vigiando quatro máquinas">
-            <header><svg class="hm-live-mark" viewBox="-3 -3 418 66" aria-hidden="true"><use href="#konso-mark"/></svg><span><i>Ao vivo · </i>leitura a cada 10 min</span><time data-live-clock>02:00</time></header>
+            <header><svg class="hm-live-mark" viewBox="-3 -3 418 66" aria-hidden="true"><use href="#konso-mark"/></svg><span>Demonstração<i> · leitura a cada 10 min</i></span><time data-live-clock>02:00</time></header>
             <ul>
               <li data-s="ok"><b>Caixa 1</b><small>Rede, impressora, disco</small><em>Tudo certo</em></li>
               <li data-s="ok"><b>Caixa 2</b><small>Rede, impressora, disco</small><em>Tudo certo</em></li>
@@ -389,7 +389,7 @@
 
       <section id="custo" class="section wrap hm-sheet hm-custo" aria-labelledby="custo-title">
         <div class="hm-sheet-side">
-          <div class="eyebrow">Faça a conta</div>
+          <div class="eyebrow">Custo</div>
           <h2 id="custo-title">Quanto custa a máquina parada?</h2>
           <p>Informe os seus números. A conta põe lado a lado o prejuízo do mês e o preço do Konso para a mesma quantidade de máquinas.</p>
           <dl class="hm-mercado" aria-label="O mercado em números">
@@ -431,12 +431,10 @@
       <section id="como-funciona" class="section night hm-flow" aria-labelledby="flow-title">
         <div class="wrap hm-flow-head">
           <div>
-            <div class="eyebrow">Como funciona</div>
-            <h2 id="flow-title">Identifica. Acompanha. Resolve.</h2>
-            <p>Do primeiro sinal ao relatório, tudo fica registrado. Arraste ou use as setas, no seu ritmo.</p>
+            <h2 id="flow-title">Como funciona um atendimento.</h2>
+            <p>Três passos. Arraste ou use as setas.</p>
           </div>
           <div class="hm-flow-nav">
-            <a href="/diagnostico" class="button">Fazer o diagnóstico</a>
             <p class="hm-car-pos" aria-hidden="true"><span data-car-pos>01</span> / 03</p>
             <button type="button" data-car-prev aria-label="Passo anterior" aria-controls="flow-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
             <button type="button" data-car-next aria-label="Próximo passo" aria-controls="flow-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -444,34 +442,30 @@
         </div>
         <ol class="hm-car" id="flow-track" tabindex="0" aria-label="Os três passos de um atendimento. Use as setas do teclado para passar.">
           <li class="hm-slide" aria-label="Passo 1 de 3">
-            <span class="hm-slide-n">01 · Konso</span>
+            <span class="hm-slide-n">01</span>
             <h3>Konso identifica</h3>
             <p>Instalado na máquina, lê rede, disco, impressora e aparelhos USB a cada 10 minutos. Quando algo se repete, aponta o suspeito.</p>
             <div class="console-ticket hm-ticket">
               <div class="console-meta"><span>ATENDIMENTO / NS-02418</span><span>Problema identificado</span></div>
-              <h4>A máquina avisa antes de você.</h4>
               <div class="console-facts"><div><span>HORA</span><strong>02:14</strong></div><div><span>MÁQUINA</span><strong>Totem 2</strong></div><div><span>OCORRÊNCIA</span><strong>Leitor de cartão caiu</strong></div><div><span>PADRÃO</span><strong>4ª queda em 7 dias</strong></div></div>
               <p class="hm-next">Suspeito: cabo USB</p>
             </div>
           </li>
           <li class="hm-slide" aria-label="Passo 2 de 3">
-            <span class="hm-slide-n">02 · Horus</span>
+            <span class="hm-slide-n">02</span>
             <h3>Horus acompanha</h3>
             <p>O chamado abre com o diagnóstico pronto. Você vê o técnico designado, o status e as evidências.</p>
             <div class="console-ticket hm-ticket">
               <div class="console-meta"><span>ATENDIMENTO / NS-02418</span><span>Chamado acompanhado</span></div>
-              <h4>O chamado abre com o diagnóstico.</h4>
               <div class="console-facts"><div><span>08:00</span><strong>Técnico designado · Rafael M.</strong></div><div><span>DIAGNÓSTICO</span><strong>Suspeito: cabo USB</strong></div><div><span>10:12</span><strong>Visita em execução</strong></div><div><span>EVIDÊNCIAS</span><strong>Fotos e peças registradas</strong></div></div>
-              <p class="hm-next">Próximo passo: resolver</p>
             </div>
           </li>
           <li class="hm-slide" aria-label="Passo 3 de 3">
-            <span class="hm-slide-n">03 · Técnico</span>
+            <span class="hm-slide-n">03</span>
             <h3>Técnico resolve</h3>
             <p>O que tem solução conhecida é resolvido à distância. O resto vai para um técnico da região, que já sai sabendo o que olhar.</p>
             <div class="console-ticket hm-ticket">
               <div class="console-meta"><span>ATENDIMENTO / NS-02418</span><span>Resolvido</span></div>
-              <h4>Resolvido, com relatório.</h4>
               <div class="console-facts"><div><span>RESULTADO</span><strong>Equipamento operando</strong></div><div><span>EVIDÊNCIAS</span><strong>6 fotos anexadas</strong></div><div><span>RETORNO</span><strong>Não necessário</strong></div><div><span>DOCUMENTO</span><strong>Relatório em PDF</strong></div></div>
               <p class="hm-next">Histórico salvo no atendimento</p>
             </div>
@@ -528,8 +522,8 @@
       <section id="precos" class="section wrap hm-sheet hm-preco reveal" aria-labelledby="precos-title">
         <div class="hm-sheet-side">
           <div class="eyebrow">Planos e preços</div>
-          <h2 id="precos-title">Você sabe quanto paga.</h2>
-          <p>Preço aberto para quem tem até 10 máquinas. Para parques maiores, um total mensal fechado.</p>
+          <h2 id="precos-title">Preço aberto até 10 máquinas.</h2>
+          <p>Para parques maiores, um total mensal fechado.</p>
         </div>
         <div class="hm-grid">
           <article class="hm-row" aria-labelledby="plano-aberto">
@@ -544,7 +538,7 @@
           </article>
           <article class="hm-row" aria-labelledby="plano-medida">
             <header><span>02</span><h3 id="plano-medida">Sob medida</h3><small>11 máquinas ou mais</small></header>
-            <div class="hm-row-foot"><p>Total mensal fechado, chamados inclusos. Konso e atendimento em campo num contrato só.</p><a class="button ghost" href="/pos-venda">Pedir uma proposta</a></div>
+            <div class="hm-row-foot"><p>Total mensal fechado, chamados inclusos. Konso e atendimento em campo num contrato só.</p><a class="button ghost" href="/pos-venda">Montar o meu pós-venda</a></div>
           </article>
           <article class="hm-row" aria-labelledby="plano-creditos">
             <header><span>03</span><h3 id="plano-creditos">Créditos</h3><small>Para o atendimento</small></header>
@@ -563,7 +557,7 @@
         <div class="hm-sheet-side">
           <div class="eyebrow">Depois de contratar</div>
           <h2 id="depois-title">Comece com uma máquina.</h2>
-          <p>Tem um parque grande? Comece por um piloto em uma loja ou linha crítica e amplie depois.</p>
+          <p>Parque grande: comece por um piloto em uma loja ou linha crítica e amplie depois.</p>
         </div>
         <div class="hm-grid">
           <ol class="hm-cells hm-passos">
@@ -580,8 +574,8 @@
           <canvas aria-hidden="true"></canvas>
           <div class="hm-cob-copy">
             <div class="eyebrow">Cobertura</div>
-            <h2 id="dp-title">Onde será<br /><em>o atendimento?</em></h2>
-            <p class="hm-cob-how">Clique no seu estado para consultar o atendimento.</p>
+            <h2 id="dp-title">Escolha o estado<br />do atendimento.</h2>
+            <p class="hm-cob-how">No mapa ou na lista. A equipe confirma cobertura, prazo e condições pelo WhatsApp.</p>
             <div class="hm-cob-pick">
               <label for="state">Ou escolha na lista</label>
               <select id="state"><option value="">Escolha o estado</option>
@@ -618,7 +612,7 @@
                 <small>Estado escolhido</small>
                 <strong class="name" id="coverage-state-name">Brasil</strong>
                 <a id="coverage-link" class="button primary" href="https://wa.me/5511993287070?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20a%20cobertura%20de%20atendimento.">Consultar pelo WhatsApp</a>
-                <p class="coverage-data-note">A mensagem já vai com o estado. A equipe confirma cobertura, prazo e condições.</p>
+                <p class="coverage-data-note">A mensagem já vai com o estado.</p>
               </div>
             </div>
             <!-- novasync.js e despacho.js ainda escrevem a contagem por estado: os elementos ficam, escondidos (home.css). -->
@@ -630,7 +624,7 @@
       <section id="parceiros" class="pw" aria-labelledby="parceiros-title">
         <div class="wrap">
           <header class="pw-head">
-            <div><div class="eyebrow">Quem confia na operação</div><h2 id="parceiros-title">Parceiros em campo.</h2></div>
+            <div><h2 id="parceiros-title">Parceiros em campo.</h2></div>
             <p>Empresas que contam com a NovaSync nos chamados em campo. Escolha um parceiro para ler o que ele diz.</p>
           </header>
           <div class="pw-box" data-sel="0">
@@ -651,8 +645,7 @@
         style="border-top: 1px solid var(--line)"
       >
         <div>
-          <div class="eyebrow">Antes de começar</div>
-          <h2 id="faq-title">Vamos esclarecer.</h2>
+          <h2 id="faq-title">Perguntas frequentes.</h2>
         </div>
         <div>
           <details>
@@ -660,41 +653,31 @@
               <h3 class="faq-q">O que preciso informar para solicitar atendimento?</h3>
             </summary>
             <p>
-              Local, prazo desejado, equipamentos envolvidos e o que precisa ser
-              feito. Com essas informações, a equipe avalia a disponibilidade e
-              alinha o atendimento.
+              Local, prazo desejado, equipamentos e o que precisa ser feito. Com isso a equipe confirma se atende e combina a visita.
             </p>
           </details>
           <details>
             <summary><h3 class="faq-q">Qual é o prazo para ter um técnico no local?</h3></summary>
             <p>
-              O prazo é combinado conforme o escopo, a região e a
-              disponibilidade técnica. Informe sua necessidade para que a equipe
-              confirme a janela de atendimento.
+              Depende do serviço, da região e de haver técnico disponível. Diga o que precisa e a equipe confirma o dia e o horário.
             </p>
           </details>
           <details>
             <summary><h3 class="faq-q">Como acompanho o que foi feito?</h3></summary>
             <p>
-              O acompanhamento reúne o status da demanda. No fechamento, o
-              Relatório do atendimento consolida os registros da visita, as
-              evidências e os próximos encaminhamentos.
+              Pelo Horus você vê o técnico designado, o status e as evidências. No fim, o relatório do atendimento reúne o que foi feito na visita, as fotos e o que ficou pendente.
             </p>
           </details>
           <details>
             <summary><h3 class="faq-q">Posso contratar uma demanda pontual?</h3></summary>
             <p>
-              Sim. A operação pode atender demandas pontuais, contratos
-              recorrentes e projetos temporários, incluindo ativações, eventos e
-              desmobilizações.
+              Sim. Atendemos chamado avulso, contrato recorrente e projeto temporário, como ativação, evento e desmobilização.
             </p>
           </details>
           <details>
             <summary><h3 class="faq-q">E se o técnico precisar voltar?</h3></summary>
             <p>
-              A necessidade de retorno é registrada junto ao motivo e às
-              pendências, como o recebimento de uma peça. A próxima visita é
-              alinhada com os responsáveis.
+              O técnico registra o motivo e o que ficou pendente, como uma peça que ainda não chegou. A nova visita é combinada com o responsável.
             </p>
           </details>
           <details>
@@ -703,9 +686,8 @@
               1 crédito vale R$ 1; no pacote, 1.000 créditos saem por R$ 950. O atendimento à distância custa 50 créditos e a visita no local, 460, com deslocamento incluso. Caso não resolvido: R$ 0. Desde a primeira máquina, o plano dá 10 créditos por máquina, por mês. O crédito do plano vale 6 meses; o comprado, 12.
             </p>
           </details>
-          <!-- VALIDAR resposta de segurança -->
           <details>
-            <summary><h3 class="faq-q">Os dados das minhas máquinas ficam seguros?</h3></summary>
+            <summary><h3 class="faq-q">O que o Konso lê na minha máquina?</h3></summary>
             <p>
               O Konso lê o estado da máquina: rede, disco, impressora, temperatura e aparelhos USB.
             </p>
@@ -716,21 +698,12 @@
         <img class="wow-bg" src="midia/home-brasil-noite.webp" alt="" width="2048" height="1152" loading="lazy" />
         <div class="wrap">
           <div>
-            <div>
-              <div class="eyebrow">Próximo passo</div>
-              <h2 id="contato-title">Quem vigia a sua próxima madrugada?</h2>
-            </div>
+            <div><h2 id="contato-title">Monte o seu pedido.</h2></div>
             <div class="hm-fim">
               <div class="hm-fim-card">
-                <h3>Até 10 máquinas</h3>
-                <p>De R$&nbsp;59 a R$&nbsp;39 por máquina, por mês. Preço aberto, sem proposta.</p>
-                <a class="button" href="#precos">Ver os planos</a>
-              </div>
-              <div class="hm-fim-card">
-                <h3>11 máquinas ou mais</h3>
-                <p>Monte o pedido e a equipe confirma cobertura, prazo e condições.</p>
-                <h3 class="cm-sentence">Eu sou do <select id="cm-ramo" aria-label="Ramo"><option>varejo</option><option>banco ou fintech</option><option>saúde</option><option>indústria</option><option>telecom</option><option>transporte</option><option>eventos</option><option>outro ramo</option></select> e preciso de técnicos em <select id="cm-uf" aria-label="Estado"><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select> para <select id="cm-fazer" aria-label="O que fazer"><option>instalar equipamentos</option><option>manter os equipamentos</option><option>trocar equipamentos</option><option>fazer uma mudança</option><option>atender um chamado parado</option></select>.</h3>
+                <h3 class="cm-sentence">Meu ramo é <select id="cm-ramo" aria-label="Ramo"><option>varejo</option><option>banco ou fintech</option><option>saúde</option><option>indústria</option><option>telecom</option><option>transporte</option><option>eventos</option><option>outro</option></select> e preciso de técnicos em <select id="cm-uf" aria-label="Estado"><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select> para <select id="cm-fazer" aria-label="O que fazer"><option>instalar equipamentos</option><option>manter os equipamentos</option><option>trocar equipamentos</option><option>fazer uma mudança</option><option>atender um chamado parado</option></select>.</h3>
                 <div class="cm-btns"><a id="cm-wa" class="button" href="https://wa.me/5511993287070">Enviar pelo WhatsApp</a></div>
+                <p>A equipe confirma cobertura, prazo e condições. Até 10 máquinas, o preço é aberto: <a href="#precos">ver os planos</a>.</p>
               </div>
             </div>
           </div>
