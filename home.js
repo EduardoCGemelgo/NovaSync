@@ -35,7 +35,7 @@
   }
   const WALL = ['wall', 1200, 'cubic-bezier(.65,0,.35,1)'];
   const stories = [
-    story($('#inicio .hm-story'), [WALL, ['whip', 800, 'cubic-bezier(.8,0,.2,1)'], ['zoom', 1100, 'cubic-bezier(.7,0,.3,1)'], ['volta', 1500, 'cubic-bezier(.2,.7,.1,1)']]),
+    story($('#inicio .hm-story'), [['zoom', 1100, 'cubic-bezier(.7,0,.3,1)']]),
     story($('#horus .hm-story'), [WALL]), // Konso → Horus: o mesmo corte "parede" da 1ª passagem do trailer
   ];
 
