@@ -18,7 +18,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="stylesheet" href="novasync.css?v=a7be9648" />
 <link rel="stylesheet" href="horus.css?v=c1dbd98a" />
-<link rel="stylesheet" href="home.css?v=99a5f8e8" />
+<link rel="stylesheet" href="home.css?v=59bdffde" />
 <link rel="stylesheet" href="wow.css?v=c6e85c91" />
     <script src="novasync.js?v=44081943" defer></script>
     <link rel="stylesheet" href="technician-form.css?v=c483b78a" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="technician-form.css?v=c483b78a"></noscript>
@@ -29,7 +29,7 @@
 <script src="trava.js?v=26945afe" defer></script>
 <script src="mapa-ufs.js?v=0f879bdd" defer></script>
 <script src="despacho.js?v=f9bd3a47" defer></script>
-<script src="home.js?v=e64bf1f6" defer></script>
+<script src="home.js?v=b695a8f2" defer></script>
 <script src="sidenav.js?v=24dd4a93" defer></script>
 <script src="wow.js?v=b83bf844" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -273,6 +273,15 @@
         </g>
         <circle cx="380" cy="30" r="31" fill="currentColor"/>
       </symbol>
+      <symbol id="horus-mark" viewBox="-3 -3 489 66">
+        <g fill="none" stroke="currentColor" stroke-width="5">
+          <path d="M2.5 0V60M63.5 0V60M2.5 30H63.5"/>
+          <path transform="translate(-67 0)" d="M272.5 60V2.5H321A16 16 0 0 1 321 34.5H272.5M310 34.5L339 60"/>
+          <path transform="translate(-90.5 0)" d="M402.5 0V42Q402.5 57.5 418 57.5H448Q463.5 57.5 463.5 42V0"/>
+          <path transform="translate(-118 0)" d="M598 2.5H546Q532.5 2.5 532.5 16Q532.5 29.5 546 29.5H584Q597.5 29.5 597.5 43.5Q597.5 57.5 584 57.5H531"/>
+        </g>
+        <circle cx="134.5" cy="30" r="31" fill="currentColor"/>
+      </symbol>
     </svg>
     <a href="#conteudo" class="skip">Pular para o conteúdo</a>
     <header class="nav">
@@ -355,15 +364,26 @@
             <p class="hm-live-log" data-live-log aria-live="off">02:00 · 4 máquinas lidas. Nenhum aviso.</p>
             <figcaption>Exemplo ilustrativo</figcaption>
           </figure>
-          <div class="hero-motion"><button type="button" id="motion-toggle" aria-pressed="false">Pausar animações</button></div>
         </div>
         <!-- Trailer: cada cena fica travada na tela; um pouco de rolagem dispara o corte para a próxima (home.js).
-             Duas cenas, um corte: zoom. -->
+             Operação grande e pequena se alternam: banco, clínica, indústria, loja. Cortes: parede, chicote, volta, zoom. -->
         <div class="hm-story">
           <div class="hm-story-stick">
-            <div class="hm-beat hm-term is-on" style="--fx:70%">
+            <div class="hm-beat hm-s1 is-on" style="--fx:62%; --dx:5%">
+              <img src="midia/drama-banco.webp" width="1920" height="1072" alt="Caixa eletrônico com a tela em alerta vermelho numa agência vazia, de madrugada" />
+              <p><span class="hm-when"><i></i>03:47 · Agência bancária</span>O caixa eletrônico parou.</p>
+            </div>
+            <div class="hm-beat hm-s2" style="--fx:70%; --dx:-4%">
+              <img src="midia/setor-saude-hero.webp" width="2048" height="1144" alt="Recepção de uma clínica à noite, com a caixa de rede em alerta vermelho" />
+              <p><span class="hm-when"><i></i>22:14 · Clínica</span>A rede da recepção caiu.</p>
+            </div>
+            <div class="hm-beat hm-s3" style="--fx:30%; --dx:4%">
+              <img src="midia/setor-industria-hero.webp" width="2048" height="1144" alt="Galpão de fábrica à noite, com o painel de uma máquina em alerta vermelho" />
+              <p><span class="hm-when"><i></i>05:30 · Indústria</span>A linha de produção<br /><em>parou.</em></p>
+            </div>
+            <div class="hm-beat hm-term" style="--fx:70%">
               <img src="midia/drama-loja.webp" width="2200" height="1237" alt="Maquininha de cartão no balcão da loja com a tela Offline" />
-              <p><span class="hm-when"><i></i>07:58 · Curitiba, PR</span>A loja abre em dois minutos.<br /><em>A maquininha, não.</em></p>
+              <p><span class="hm-when"><i></i>07:58 · Loja</span>A loja abre em dois minutos.<br /><em>A maquininha, não.</em></p>
             </div>
             <div class="hm-beat hm-here" style="--fx:46%">
               <img src="midia/home-hero.webp" width="2048" height="1144" alt="Técnico caminhando com a maleta até uma loja ainda fechada, ao amanhecer" />
@@ -418,45 +438,72 @@
         </div>
       </section>
 
-      <section id="como-funciona" class="hm-flow" aria-labelledby="flow-title">
-        <img class="hm-flow-img" src="midia/konso-painel-3.webp" width="1200" height="1607" alt="" loading="lazy" />
-        <div class="hm-flow-head">
-          <p class="hm-rule"><span class="hm-car-pos" aria-hidden="true"><span data-car-pos>01</span> / 03</span></p>
+      <section id="como-funciona" class="hm-flow fx" aria-labelledby="flow-title" data-act="0">
+        <!-- Um atendimento do Totem 2 em três atos (home.js, parte 4). O palco muda de estado por data-act: o painel do
+             Konso acende o aviso, vira o chamado no Horus e volta ao verde com o relatório. As fotos trocam com o corte
+             "parede" do trailer. Parado (html.still), os três atos ficam à vista de uma vez. -->
+        <div class="fx-shots" aria-hidden="true">
+          <div class="hm-beat fx-shot is-on" style="--fx:62%; --dx:3%"><img src="midia/pv-m3.webp" width="1376" height="768" alt="" loading="lazy" /></div>
+          <div class="hm-beat fx-shot" style="--fx:40%; --dx:-3%"><img src="midia/konso-painel-4.webp" width="1200" height="1607" alt="" loading="lazy" /></div>
+          <div class="hm-beat fx-shot" style="--fx:62%; --dx:3%"><img src="midia/pv-m5.webp" width="1376" height="768" alt="" loading="lazy" /></div>
+          <div class="hm-wall"></div>
+        </div>
+        <div class="fx-head">
           <h2 id="flow-title">Como funciona um atendimento.</h2>
-          <div class="hm-flow-nav">
-            <button type="button" data-car-prev aria-label="Passo anterior" aria-controls="flow-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-            <button type="button" data-car-next aria-label="Próximo passo" aria-controls="flow-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          <div class="fx-ctl">
+            <button type="button" class="fx-btn fx-step" data-fx-prev aria-label="Ato anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" class="fx-btn fx-play" data-fx-play data-state="play" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M9 6v12M15 6v12"/><path class="i-play" d="M8 5.5v13l10.5-6.5z"/><path class="i-again" d="M5 12a7 7 0 1 0 2.1-5M5 4.5V8h3.5"/></svg></button>
+            <button type="button" class="fx-btn fx-step" data-fx-next aria-label="Próximo ato"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           </div>
         </div>
-        <ol class="hm-car" id="flow-track" tabindex="0" aria-label="Os três passos de um atendimento. Use as setas do teclado para passar.">
-          <li class="hm-slide" aria-label="Passo 1 de 3">
-            <span class="hm-slide-n">01</span>
-            <h3>Konso identifica</h3>
-            <p>Lê rede, disco, impressora e USB a cada 10 minutos e aponta o suspeito.</p>
-            <div class="console-ticket hm-ticket">
-              <div class="console-meta"><span>ATENDIMENTO / NS-02418</span><span>Problema identificado</span></div>
-              <div class="console-facts"><div><span>HORA</span><strong>02:14</strong></div><div><span>MÁQUINA</span><strong>Totem 2</strong></div><div><span>OCORRÊNCIA</span><strong>Leitor de cartão caiu</strong></div></div>
+        <div class="fx-stage">
+          <p class="fx-clock" aria-hidden="true"><span data-fx-clock>02:14</span></p>
+          <div class="fx-says">
+            <div class="fx-say" role="tabpanel" id="fx-p0" aria-labelledby="fx-t0">
+              <span class="fx-n">01</span><time>02:14</time>
+              <h3>Konso identifica</h3>
+              <p>Lê rede, disco, impressora e USB a cada 10 minutos e aponta o suspeito.</p>
+              <p class="motion-sr">02:14: o leitor de cartão do Totem 2 caiu, 4ª queda em 7 dias.</p>
             </div>
-          </li>
-          <li class="hm-slide" aria-label="Passo 2 de 3">
-            <span class="hm-slide-n">02</span>
-            <h3>Horus acompanha</h3>
-            <p>O chamado abre com o diagnóstico pronto e você acompanha cada etapa.</p>
-            <div class="console-ticket hm-ticket">
-              <div class="console-meta"><span>ATENDIMENTO / NS-02418</span><span>Chamado acompanhado</span></div>
-              <div class="console-facts"><div><span>HORA</span><strong>08:00</strong></div><div><span>MÁQUINA</span><strong>Totem 2</strong></div><div><span>OCORRÊNCIA</span><strong>Técnico designado</strong></div></div>
+            <div class="fx-say" role="tabpanel" id="fx-p1" aria-labelledby="fx-t1" hidden>
+              <span class="fx-n">02</span><time>08:10</time>
+              <h3>Horus acompanha</h3>
+              <p>O chamado abre com o diagnóstico pronto e você acompanha cada etapa.</p>
+              <p class="motion-sr">08:00: técnico designado. 08:10: o técnico sai com o escopo.</p>
             </div>
-          </li>
-          <li class="hm-slide" aria-label="Passo 3 de 3">
-            <span class="hm-slide-n">03</span>
-            <h3>Técnico resolve</h3>
-            <p>À distância quando dá; se não, um técnico da região que já sabe o que olhar.</p>
-            <div class="console-ticket hm-ticket">
-              <div class="console-meta"><span>ATENDIMENTO / NS-02418</span><span>Resolvido</span></div>
-              <div class="console-facts"><div><span>HORA</span><strong>11:40</strong></div><div><span>MÁQUINA</span><strong>Totem 2</strong></div><div><span>OCORRÊNCIA</span><strong>Equipamento operando</strong></div></div>
+            <div class="fx-say" role="tabpanel" id="fx-p2" aria-labelledby="fx-t2" hidden>
+              <span class="fx-n">03</span><time>11:40</time>
+              <h3>Técnico resolve</h3>
+              <p>À distância quando dá; se não, um técnico da região que já sabe o que olhar.</p>
+              <p class="motion-sr">11:40: o Totem 2 volta a operar e o relatório entra no chamado.</p>
             </div>
-          </li>
-        </ol>
+          </div>
+          <div class="fx-card" aria-hidden="true">
+            <header>
+              <svg class="fx-mk fx-mk-k" viewBox="-3 -3 418 66"><use href="#konso-mark"/></svg>
+              <svg class="fx-mk fx-mk-h" viewBox="-3 -3 489 66"><use href="#horus-mark"/></svg>
+              <em class="fx-st"><b class="a0">Aviso</b><b class="a1">Em atendimento</b><b class="a2">Tudo certo</b></em>
+            </header>
+            <div class="fx-fold fx-maq"><ul>
+              <li><span>Caixa 1</span><i></i></li>
+              <li><span>Caixa 2</span><i></i></li>
+              <li class="fx-t2"><span>Totem 2<small><b class="a0">Leitor de cartão caiu</b><b class="a2">Equipamento operando</b></small></span><i></i></li>
+              <li><span>PC do estoque</span><i></i></li>
+            </ul></div>
+            <div class="fx-fold fx-quedas"><div><p><b>4ª queda</b> em 7 dias</p><ol class="fx-dias"><li class="q"></li><li></li><li class="q"></li><li></li><li class="q"></li><li></li><li class="q"></li></ol></div></div>
+            <div class="fx-fold fx-line"><ol>
+              <li><time>02:14</time><span>Totem 2 · leitor de cartão caiu</span></li>
+              <li><time>08:00</time><span>Técnico designado</span></li>
+              <li class="is-now"><time>08:10</time><span>Técnico sai com o escopo</span></li>
+            </ol></div>
+            <div class="fx-fold fx-rel"><p><time>11:40</time><span>Relatório anexado ao chamado</span></p></div>
+          </div>
+        </div>
+        <div class="fx-acts" role="tablist" aria-label="Os três atos de um atendimento">
+          <button type="button" role="tab" id="fx-t0" aria-controls="fx-p0" aria-selected="true"><i class="fx-bar"><b></b></i><span class="fx-n">01</span><span>Konso identifica</span></button>
+          <button type="button" role="tab" id="fx-t1" aria-controls="fx-p1" aria-selected="false" tabindex="-1"><i class="fx-bar"><b></b></i><span class="fx-n">02</span><span>Horus acompanha</span></button>
+          <button type="button" role="tab" id="fx-t2" aria-controls="fx-p2" aria-selected="false" tabindex="-1"><i class="fx-bar"><b></b></i><span class="fx-n">03</span><span>Técnico resolve</span></button>
+        </div>
       </section>
 
       <section id="horus" class="hk" aria-labelledby="horus-title">
@@ -465,21 +512,15 @@
           <div class="hm-story-stick">
             <article class="hm-beat hk-beat hk-konso" style="--fx:70%; --dx:3%" aria-labelledby="konso-title">
               <img src="midia/konso-noite.webp" width="2048" height="1143" alt="Corredor de servidores de madrugada, com um rack em alerta vermelho e a lua cheia na janela" loading="lazy" />
-              <p class="hm-rule"><span>Monitoramento · cada máquina, dia e noite</span><span>01 / 02</span></p>
               <h2 id="konso-title">Deu problema.<br /><em>O Konso já sabe o porquê.</em></h2>
               <svg class="hk-wm" viewBox="-3 -3 418 66" role="img" aria-label="Konso"><use href="#konso-mark"/></svg>
               <div class="hk-copy">
                 <div class="horus-actions"><a class="button primary" href="/konso">Conhecer o Konso</a></div>
               </div>
-              <ol class="hk-log" aria-label="Exemplo de uma noite com o Konso">
-                <li class="bad"><time>02:14</time><span>Totem 2 · leitor caiu</span></li>
-                <li><time>02:20</time><span>4ª queda em 7 dias</span></li>
-                <li class="ok"><time>08:10</time><span>Técnico sai com o escopo</span></li>
-              </ol>
+              <button type="button" class="hk-go hk-go-next" data-hk-go="1"><span>Horus</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
             </article>
             <article class="hm-beat hk-beat hk-horus" style="--fx:80%; --dx:-3%" aria-labelledby="horus-title">
               <img src="midia/konso-amanhecer.webp" width="2048" height="1143" alt="O mesmo corredor ao amanhecer, com o técnico conferindo o chamado no tablet" loading="lazy" />
-              <p class="hm-rule"><span>Plataforma · gestão de chamados</span><span>02 / 02</span></p>
               <h2 id="horus-title">Cada chamado.<br /><em>Em um só lugar.</em></h2>
                 <svg class="horus-mark" viewBox="-3 -3 489 66" role="img" aria-label="Horus">
                   <g fill="none" stroke="currentColor" stroke-width="5">
@@ -493,52 +534,48 @@
               <div class="hk-copy">
                 <div class="horus-actions"><a class="button primary" href="/horus">Ver o Horus</a><a class="button ghost" href="https://app.nova-sync.net">Acessar o Horus</a></div>
               </div>
-              <ol class="hk-log" aria-label="Exemplo de um dia com o Horus">
-                <li><time>08:00</time><span>Técnico designado</span></li>
-                <li><time>10:12</time><span>Visita em execução</span></li>
-                <li class="ok"><time>11:40</time><span>Relatório anexado</span></li>
-              </ol>
+              <button type="button" class="hk-go hk-go-back" data-hk-go="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Konso</span></button>
             </article>
             <div class="hm-wall" aria-hidden="true"></div>
           </div>
         </div>
       </section>
-      <section id="precos" class="hm-sheet hm-preco" aria-labelledby="precos-title">
-        <div class="hm-sheet-side">
+      <section id="precos" class="hm-preco" aria-labelledby="precos-title">
+        <div class="pc-head">
           <h2 id="precos-title">Preço aberto até 10 máquinas.</h2>
+          <div class="pc-cta"><p>Por máquina, por mês. No anual, 10% a menos. 10 créditos por máquina/mês.</p><a class="button primary" href="/konso#planos">Calcular o meu plano</a></div>
         </div>
-        <div class="hm-grid">
-          <article class="hm-row" aria-labelledby="plano-aberto">
-            <header><h3 id="plano-aberto">Plano aberto</h3><small>1 a 10 máquinas</small></header>
-            <dl class="hm-cells">
-              <div><dt>1 máquina</dt><dd>R$&nbsp;59</dd></div>
-              <div><dt>3 máquinas</dt><dd>R$&nbsp;54</dd></div>
-              <div><dt>5 máquinas</dt><dd>R$&nbsp;50</dd></div>
-              <div><dt>10 máquinas</dt><dd>R$&nbsp;39</dd></div>
-            </dl>
-            <div class="hm-row-foot"><p>Por máquina, por mês. No anual, 10% a menos. 10 créditos por máquina/mês.</p><a class="button primary" href="/konso#planos">Calcular o meu plano</a></div>
+        <article class="pc-plano" aria-labelledby="plano-aberto">
+          <header class="pc-h"><h3 id="plano-aberto">Plano aberto</h3><small>1 a 10 máquinas</small></header>
+          <dl class="pc-faixas">
+            <div><dt>1 máquina</dt><dd>R$&nbsp;59</dd></div>
+            <div><dt>3 máquinas</dt><dd>R$&nbsp;54</dd></div>
+            <div><dt>5 máquinas</dt><dd>R$&nbsp;50</dd></div>
+            <div><dt>10 máquinas</dt><dd>R$&nbsp;39</dd></div>
+          </dl>
+        </article>
+        <div class="pc-pe">
+          <article class="pc-medida" aria-labelledby="plano-medida">
+            <header class="pc-h"><h3 id="plano-medida">Sob medida</h3><small>11 máquinas ou mais</small></header>
+            <p>Total mensal fechado, chamados inclusos.</p>
+            <a class="button ghost" href="/pos-venda">Montar o meu pós-venda</a>
           </article>
-          <article class="hm-row" aria-labelledby="plano-medida">
-            <header><h3 id="plano-medida">Sob medida</h3><small>11 máquinas ou mais</small></header>
-            <div class="hm-row-foot"><p>Total mensal fechado, chamados inclusos.</p><a class="button ghost" href="/pos-venda">Montar o meu pós-venda</a></div>
-          </article>
-          <article class="hm-row" aria-labelledby="plano-creditos">
-            <header><h3 id="plano-creditos">Créditos</h3></header>
-            <dl class="hm-cells is-two">
+          <article class="pc-cred" aria-labelledby="plano-creditos">
+            <header class="pc-h"><h3 id="plano-creditos">Créditos</h3></header>
+            <dl class="pc-cells">
               <div><dt>1 crédito</dt><dd>R$&nbsp;1</dd><small>1.000 por R$&nbsp;950</small></div>
               <div><dt>À distância</dt><dd>50 créditos</dd></div>
               <div><dt>Visita no local</dt><dd>460 créditos</dd><small>Deslocamento incluso</small></div>
               <div><dt>Não resolvido</dt><dd>R$&nbsp;0</dd></div>
             </dl>
           </article>
-          <p class="hm-fino">Cartão, mensal ou anual, sem multa para cancelar; o crédito do plano vale 6 meses e o comprado, 12. <a href="/termos-plano-aberto">Termos de uso</a></p>
         </div>
+        <p class="hm-fino">Cartão, mensal ou anual, sem multa para cancelar; o crédito do plano vale 6 meses e o comprado, 12. <a href="/termos-plano-aberto">Termos de uso</a></p>
       </section>
 
       <section id="depois" class="hm-depois" aria-labelledby="depois-title">
         <img class="hm-depois-img" src="midia/setor-varejo-win.webp" width="1600" height="1986" alt="Técnico configurando o computador do caixa de uma loja" loading="lazy" />
         <h2 id="depois-title">Comece com uma máquina.</h2>
-        <p class="hm-depois-note">Parque grande: comece por um piloto.</p>
         <div class="hm-depois-passos">
           <ol class="hm-passos">
             <li><span>01</span><h3>Contrata</h3><p>Escolhe as máquinas e paga no cartão.</p></li>
@@ -711,7 +748,8 @@
         ><a href="https://www.linkedin.com/company/novasyncbr/" rel="me noopener">LinkedIn</a
         ><a href="/politica-de-privacidade">Política de Privacidade</a
         ><a href="#cadastro" data-technician>Quero ser técnico parceiro</a
-        ><a href="/">Voltar ao início </a>
+        ><a href="/">Voltar ao início </a
+        ><button type="button" id="motion-toggle" class="footer-motion" aria-pressed="false">Pausar animações</button>
         <nav class="footer-setores" aria-label="Field service por setor"><a href="/field-service-varejo">Varejo</a><a href="/field-service-bancos">Bancos</a><a href="/field-service-saude">Saúde</a><a href="/field-service-industria">Indústria</a><a href="/field-service-telecom">Telecom</a><a href="/field-service-transporte">Transporte</a><a href="/field-service-eventos">Eventos</a></nav>
       </div>
     </footer>

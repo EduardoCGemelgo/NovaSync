@@ -1,6 +1,7 @@
 /* Home: a página anda de parada em parada (trava.js). Dois trechos presos usam o mesmo mecanismo de cenas com corte
    de cinema: o trailer do topo e a passagem Konso → Horus. O resto é solto: painel vivo do Konso no topo, calculadora,
-   carrossel do "como funciona", mapa clicável (despacho.js), parceiros e o pedido em uma frase.
+   o atendimento em três atos do "como funciona" (as fotos trocam com o mesmo corte), mapa clicável (despacho.js),
+   parceiros e o pedido em uma frase.
    html.still = movimento reduzido ou "Pausar animações": sem trava, sem cortes, as cenas viram blocos. */
 (() => {
   const root = document.documentElement;
@@ -35,7 +36,7 @@
   }
   const WALL = ['wall', 1200, 'cubic-bezier(.65,0,.35,1)'];
   const stories = [
-    story($('#inicio .hm-story'), [['zoom', 1100, 'cubic-bezier(.7,0,.3,1)']]),
+    story($('#inicio .hm-story'), [WALL, ['whip', 800, 'cubic-bezier(.8,0,.2,1)'], ['volta', 1500, 'cubic-bezier(.2,.7,.1,1)'], ['zoom', 1100, 'cubic-bezier(.7,0,.3,1)']]),
     story($('#horus .hm-story'), [WALL]), // Konso → Horus: o mesmo corte "parede" da 1ª passagem do trailer
   ];
 
@@ -75,6 +76,13 @@
     if (s.scene === i || still()) return;
     scrollTo({ top: stops().beats[k][i], behavior: 'instant' });
   })));
+  // Konso ⇄ Horus: a seta de cada tela leva à outra (o corte toca porque a rolagem passa para a outra cena).
+  $$('[data-hk-go]').forEach(b => b.addEventListener('click', () => {
+    const i = +b.dataset.hkGo, shot = stories[1].shots[i], to = shot.querySelector('[data-hk-go]');
+    if (still()) { shot.scrollIntoView({ behavior: 'smooth' }); to?.focus({ preventScroll: true }); return; }
+    scrollTo({ top: stops().beats[1][i], behavior: 'instant' });
+    to?.focus({ preventScroll: true });
+  }));
 
   // 2. Topo: painel do Konso. A cada leitura o relógio anda; na 3ª o Totem 2 vira aviso, depois volta ao normal.
   const live = $('.hm-live');
@@ -165,54 +173,82 @@
     run();
   }
 
-  // 4. Como funciona: carrossel livre (scroll-snap). Setas, teclado, dedo e arrasto com o mouse.
-  const track = $('#flow-track');
-  if (track) {
-    const slides = $$('.hm-slide', track), prev = $('[data-car-prev]'), next = $('[data-car-next]'), pos = $('[data-car-pos]');
-    // paradas reais: o início de cada passo, limitado ao fim da trilha (na tela larga os dois últimos passos dividem a mesma)
-    const xs = () => { const max = track.scrollWidth - track.clientWidth; return slides.map(s => Math.max(0, Math.min(max, s.offsetLeft - slides[0].offsetLeft))); };
-    const cur = () => { const x = xs(); return x.reduce((b, v, i) => Math.abs(v - track.scrollLeft) < Math.abs(x[b] - track.scrollLeft) ? i : b, 0); };
-    const to = left => track.scrollTo({ left, behavior: still() ? 'auto' : 'smooth' });
-    const go = i => to(xs()[Math.max(0, Math.min(slides.length - 1, i))]);
-    // um passo na direção d a partir de onde a trilha está; sem passo nessa direção, encaixa no mais próximo
-    const step = d => { const x = xs(), l = track.scrollLeft; const t = d > 0 ? x.find(v => v > l + 2) : x.findLast(v => v < l - 2); to(t ?? x[cur()]); };
-    const update = () => {
-      const max = track.scrollWidth - track.clientWidth;
-      if (prev) prev.disabled = track.scrollLeft <= 2;
-      if (next) next.disabled = track.scrollLeft >= max - 2;
-      if (pos) pos.textContent = String(track.scrollLeft >= max - 2 ? slides.length : cur() + 1).padStart(2, '0');
+  // 4. Como funciona: um atendimento do Totem 2 em três atos. O palco muda por data-act (home.css); o relógio grande
+  // corre de um horário ao outro; as fotos trocam com o corte "parede". Anda sozinho com a barra de progresso enquanto
+  // está à vista; clique nos atos, setas, teclado ou arrasto passam a mão ao visitante. Parado: os três atos à vista.
+  const fx = $('#como-funciona.fx');
+  let fxSync = () => {};
+  if (fx) {
+    const tabs = $$('[role="tab"]', fx), says = $$('[role="tabpanel"]', fx), bars = $$('.fx-bar b', fx);
+    const clock = $('[data-fx-clock]', fx), play = $('[data-fx-play]', fx);
+    const shots = story($('.fx-shots', fx), [WALL, WALL]);
+    const MIN = [134, 490, 700]; // 02:14, 08:10, 11:40
+    const hhmm = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+    let act = 0, auto = true, raf = 0;
+    const run = (from, to) => { // relógio em lapso de tempo
+      cancelAnimationFrame(raf);
+      if (still() || from === to) { clock.textContent = hhmm(to); return; }
+      const t0 = performance.now();
+      raf = requestAnimationFrame(function f(now) {
+        const t = Math.min(1, (now - t0) / 1100), e = 1 - (1 - t) ** 3;
+        clock.textContent = hhmm(Math.round(from + (to - from) * e));
+        if (t < 1) raf = requestAnimationFrame(f);
+      });
     };
-    prev?.addEventListener('click', () => step(-1));
-    next?.addEventListener('click', () => step(1));
-    track.addEventListener('keydown', e => {
-      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-      if (d) { e.preventDefault(); step(d); }
-      else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); go(e.key === 'Home' ? 0 : slides.length - 1); }
+    // play: anda sozinho; paused: parado pelo botão (a barra guarda onde estava); manual: o visitante assumiu; end: acabou
+    const label = { play: 'Pausar', paused: 'Continuar', manual: 'Continuar sozinho', end: 'Ver de novo' };
+    const setPlay = st => { play.dataset.state = fx.dataset.play = st; play.setAttribute('aria-label', label[st]); };
+    function go(i, user) {
+      i = Math.max(0, Math.min(tabs.length - 1, i));
+      if (user) { auto = false; setPlay('manual'); }
+      const from = act;
+      act = i;
+      fx.dataset.act = i;
+      tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; t.classList.toggle('is-done', k < i); });
+      says.forEach((p, k) => { p.hidden = !still() && k !== i; });
+      run(MIN[from], MIN[i]);
+      if (from !== i) shots.cut(i, from);
+    }
+    // a barra do ato da vez enche (animação do home.css); cheia, passa ao próximo
+    bars.forEach((b, k) => b.addEventListener('animationend', () => {
+      if (!auto || k !== act) return;
+      if (act < tabs.length - 1) go(act + 1);
+      else { auto = false; setPlay('end'); }
+    }));
+    play.addEventListener('click', () => {
+      if (play.dataset.state === 'end') { auto = true; setPlay('play'); go(0); return; }
+      auto = play.dataset.state !== 'play'; setPlay(auto ? 'play' : 'paused');
     });
-    let drag = null;
-    track.addEventListener('pointerdown', e => {
-      if (e.pointerType !== 'mouse' || e.button !== 0) return;
-      drag = { x: e.clientX, left: track.scrollLeft, moved: false };
+    $('[data-fx-prev]', fx).addEventListener('click', () => go(act - 1, true));
+    $('[data-fx-next]', fx).addEventListener('click', () => go(act + 1, true));
+    tabs.forEach((t, k) => {
+      t.addEventListener('click', () => go(k, true));
+      t.addEventListener('keydown', e => {
+        const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        const k2 = d ? act + d : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+        if (k2 === null) return;
+        e.preventDefault(); go(k2, true); tabs[act].focus();
+      });
     });
-    addEventListener('pointermove', e => {
-      if (!drag) return;
-      const dx = e.clientX - drag.x;
-      if (!drag.moved && Math.abs(dx) > 4) { drag.moved = true; track.classList.add('is-drag'); }
-      if (drag.moved) { track.scrollLeft = drag.left - dx; e.preventDefault(); }
+    // arrasto de lado (dedo ou mouse) troca de ato; o vertical segue para a página
+    let down = null;
+    fx.addEventListener('pointerdown', e => { if (!e.target.closest('button, a') && e.button === 0) down = { x: e.clientX, y: e.clientY }; });
+    fx.addEventListener('pointerup', e => {
+      if (!down) return;
+      const dx = e.clientX - down.x, dy = e.clientY - down.y;
+      down = null;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) go(act - Math.sign(dx), true);
     });
-    addEventListener('pointerup', () => {
-      if (!drag) return;
-      const moved = drag.moved, from = drag.left;
-      drag = null;
-      if (!moved) return;
-      track.classList.remove('is-drag');
-      // solta: encaixa no passo seguinte na direção do arrasto
-      step(Math.sign(track.scrollLeft - from));
-    });
-    track.addEventListener('dragstart', e => e.preventDefault());
-    track.addEventListener('scroll', update, { passive: true });
-    addEventListener('resize', update);
-    update();
+    fx.addEventListener('pointercancel', () => { down = null; });
+    fx.addEventListener('dragstart', e => e.preventDefault());
+    new IntersectionObserver(([e]) => fx.classList.toggle('is-seen', e.isIntersecting), { threshold: .55 }).observe(fx);
+    fxSync = () => {
+      if (still()) { auto = false; setPlay('manual'); }
+      says.forEach((p, k) => { p.hidden = !still() && k !== act; });
+      clock.textContent = hhmm(MIN[act]);
+    };
+    setPlay('play');
+    go(0);
   }
 
   // 5. Cobertura: só o mapa (despacho.js) e o select. Escolhido o estado, aparece o nome e o botão do WhatsApp
@@ -265,6 +301,7 @@
   function schedule() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
   function mode() {
     root.classList.toggle('still', still());
+    fxSync();
     window.despacho?.set(1, still()); // o mapa já abre no fim: clicável, sem a cena dos chamados
     schedule();
   }
