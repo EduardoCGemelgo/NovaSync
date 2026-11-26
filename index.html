@@ -18,7 +18,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="stylesheet" href="novasync.css?v=a7be9648" />
 <link rel="stylesheet" href="horus.css?v=c1dbd98a" />
-<link rel="stylesheet" href="home.css?v=r5marcas2" />
+<link rel="stylesheet" href="home.css?v=r5calc" />
 <link rel="stylesheet" href="wow.css?v=c6e85c91" />
     <script src="novasync.js?v=44081943" defer></script>
     <link rel="stylesheet" href="technician-form.css?v=c483b78a" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="technician-form.css?v=c483b78a"></noscript>
@@ -29,7 +29,7 @@
 <script src="trava.js?v=26945afe" defer></script>
 <script src="mapa-ufs.js?v=0f879bdd" defer></script>
 <script src="despacho.js?v=f9bd3a47" defer></script>
-<script src="home.js?v=r5marcas2" defer></script>
+<script src="home.js?v=r5calc" defer></script>
 <script src="sidenav.js?v=24dd4a93" defer></script>
 <script src="wow.js?v=b83bf844" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -543,16 +543,21 @@
       <section id="precos" class="hm-preco" aria-labelledby="precos-title">
         <div class="pc-head">
           <h2 id="precos-title">Preço aberto até 10 máquinas.</h2>
-          <div class="pc-cta"><p>Por máquina, por mês. No anual, 10% a menos. 10 créditos por máquina/mês.</p><a class="button primary" href="/konso#planos">Calcular o meu plano</a></div>
+          <div class="pc-cta"><p>Escolha a quantidade. O preço por máquina cai conforme o número de máquinas.</p><a id="pc-cta" class="button primary" href="https://wa.me/5511993287070?text=Ol%C3%A1.%20Quero%20o%20Konso%20para%203%20m%C3%A1quinas%2C%20no%20plano%20mensal.">Quero este plano</a></div>
         </div>
         <article class="pc-plano" aria-labelledby="plano-aberto">
           <header class="pc-h"><h3 id="plano-aberto">Plano aberto</h3><small>1 a 10 máquinas</small></header>
-          <dl class="pc-faixas">
-            <div><dt>1 máquina</dt><dd>R$&nbsp;59</dd></div>
-            <div><dt>3 máquinas</dt><dd>R$&nbsp;54</dd></div>
-            <div><dt>5 máquinas</dt><dd>R$&nbsp;50</dd></div>
-            <div><dt>10 máquinas</dt><dd>R$&nbsp;39</dd></div>
-          </dl>
+          <div class="pc-calc" id="plano-calc">
+            <div class="pc-in">
+              <fieldset class="pc-nums"><legend>Quantas máquinas?</legend><div><label><input type="radio" name="pc-n" value="1" /><span>1</span></label><label><input type="radio" name="pc-n" value="2" /><span>2</span></label><label><input type="radio" name="pc-n" value="3" checked /><span>3</span></label><label><input type="radio" name="pc-n" value="4" /><span>4</span></label><label><input type="radio" name="pc-n" value="5" /><span>5</span></label><label><input type="radio" name="pc-n" value="6" /><span>6</span></label><label><input type="radio" name="pc-n" value="7" /><span>7</span></label><label><input type="radio" name="pc-n" value="8" /><span>8</span></label><label><input type="radio" name="pc-n" value="9" /><span>9</span></label><label><input type="radio" name="pc-n" value="10" /><span>10</span></label><a href="/pos-venda" aria-label="11 máquinas ou mais: plano sob medida">11+</a></div></fieldset>
+              <fieldset class="pc-per"><legend>Cobrança</legend><div><label><input type="radio" name="pc-p" value="m" checked /><span>Mensal</span></label><label><input type="radio" name="pc-p" value="a" /><span>Anual · 10% a menos</span></label></div></fieldset>
+            </div>
+            <dl class="pc-out" aria-live="polite">
+              <div class="pc-big"><dt>Por máquina, por mês</dt><dd id="pc-unit">R$&nbsp;54</dd></div>
+              <div><dt id="pc-total-l">Total por mês</dt><dd id="pc-total">R$&nbsp;162,00</dd><small id="pc-total-s">3 máquinas × R$&nbsp;54</small></div>
+              <div><dt>Créditos inclusos</dt><dd id="pc-cred">30 por mês</dd><small>10 por máquina</small></div>
+            </dl>
+          </div>
         </article>
         <div class="pc-pe">
           <article class="pc-medida" aria-labelledby="plano-medida">

@@ -310,3 +310,30 @@
   copy.querySelectorAll('img').forEach((img) => { img.alt = ''; });
   list.after(copy);
 })();
+
+// Preços: calculadora do plano aberto. Mesma tabela da conta do #custo; no anual, 10% a menos.
+(() => {
+  const box = document.getElementById('plano-calc');
+  if (!box) return;
+  const PRECO = [59, 57, 54, 52, 50, 48, 46, 43, 41, 39]; // por máquina, por mês; todas pagam o valor da faixa
+  const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+  const curto = (v) => (Number.isInteger(v) ? 'R$ ' + v : brl.format(v));
+  const $ = (id) => document.getElementById(id);
+  const calc = () => {
+    const n = +(box.querySelector('input[name="pc-n"]:checked') || {}).value || 1;
+    const anual = (box.querySelector('input[name="pc-p"]:checked') || {}).value === 'a';
+    const base = PRECO[n - 1];
+    const unit = anual ? Math.round(base * 90) / 100 : base;
+    const mes = Math.round(unit * n * 100) / 100;
+    const maq = n === 1 ? '1 máquina' : n + ' máquinas';
+    $('pc-unit').textContent = curto(unit);
+    $('pc-total-l').textContent = anual ? 'Total por ano' : 'Total por mês';
+    $('pc-total').textContent = brl.format(anual ? mes * 12 : mes);
+    $('pc-total-s').textContent = anual ? 'Equivale a ' + brl.format(mes) + ' por mês' : maq + ' × ' + curto(base);
+    $('pc-cred').textContent = n * 10 + ' por mês';
+    const cta = $('pc-cta');
+    if (cta) cta.href = 'https://wa.me/5511993287070?text=' + encodeURIComponent('Olá. Quero o Konso para ' + maq + ', no plano ' + (anual ? 'anual' : 'mensal') + '.');
+  };
+  box.addEventListener('change', calc);
+  calc();
+})();
