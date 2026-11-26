@@ -613,3 +613,11 @@ html.still .hm .wow-curtain { box-shadow:none; } /* parado, o wow.css tira o rec
   .pw-marquee .pw-logos { flex:1; flex-wrap:wrap; justify-content:center; animation:none; }
   .pw-marquee .pw-logos[aria-hidden] { display:none; }
 }
+
+/* Marcas: título e legenda maiores, logos maiores na faixa. */
+.hm .pw-head h2 { font-size:clamp(40px,min(5.6vw,10svh),96px); }
+.pw-head p { max-width:44ch; color:var(--mut); font-size:clamp(16px,1.25vw,20px); line-height:1.45; }
+.pw-head { gap:clamp(16px,2.4svh,26px); }
+.pw-marquee .pw-logos { --u:1.3px; }
+.pw-marquee .pw-logos li:nth-child(n) { width:clamp(180px,17vw,270px); height:clamp(100px,15svh,140px); }
+@media (max-width:560px) { .pw-marquee .pw-logos { --u:1px; } .pw-marquee .pw-logos li:nth-child(n) { width:150px; height:88px; } }
