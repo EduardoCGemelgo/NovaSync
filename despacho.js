@@ -1,7 +1,7 @@
-/* Mesa de despacho (home): o mapa do Brasil com os 350 técnicos de referência como pontos.
-   A rolagem conta a história: três chamados abrem, o técnico mais perto assume, cada visita fecha com relatório,
-   e no fim o visitante escolhe o estado dele. Desenhado em canvas 2D com os contornos de mapa-ufs.js.
-   home.js entrega o progresso da cena (0 a 1) em window.despacho.set(p). */
+/* Mapa da cobertura (home): o Brasil em relevo, com pontos espalhados por estado como textura (sem números na tela).
+   O visitante clica no estado dele; o <select id="state"> é o controle acessível e recebe a escolha.
+   Desenhado em canvas 2D com os contornos de mapa-ufs.js. home.js chama window.despacho.set(1): o mapa abre pronto.
+   (O desenho dos três chamados e das linhas de designação ainda existe para p < 1, mas a home não usa mais.) */
 (() => {
   const box = document.querySelector('.dp');
   if (!box || !window.MAPA_UFS) return;
@@ -9,6 +9,7 @@
   const sel = document.getElementById('state');
   const cap = referenceCapacity; // novasync.js
   const ufs = Object.keys(MAPA_UFS);
+  const NOMES = Object.fromEntries([...(sel?.options || [])].map(o => [o.value, o.text]));
   const clamp = n => Math.min(1, Math.max(0, n));
   const ease = n => 1 - (1 - n) ** 3;
 
@@ -96,7 +97,6 @@
 
   // Estado
   let target = 0, pp = 0, chosen = '', hover = '', visible = false, reduced = false;
-  const tec = sel ? () => document.getElementById('coverage-count') : null;
   window.despacho = { set(p, still) { target = p; reduced = !!still; if (!visible) { pp = target; draw(performance.now()); } } };
 
   function draw(now) {
@@ -181,7 +181,7 @@
     // etiqueta do estado sob o ponteiro
     if (a4 > .5 && pointer.uf) {
       ctx.font = '600 13px Manrope, system-ui, sans-serif';
-      const t = `${pointer.uf} · ${cap[pointer.uf]} técnicos`, w = ctx.measureText(t).width + 20;
+      const t = NOMES[pointer.uf] || pointer.uf, w = ctx.measureText(t).width + 20;
       const bx = Math.min(W - w - 8, pointer.x + 14), by = Math.max(8, pointer.y - 38);
       ctx.fillStyle = 'rgba(16,19,31,.95)'; ctx.strokeStyle = '#3d4058';
       ctx.beginPath(); ctx.roundRect(bx, by, w, 28, 9); ctx.fill(); ctx.stroke();
@@ -222,7 +222,6 @@
   sel?.addEventListener('change', () => {
     chosen = sel.value;
     aim();
-    if (!chosen) { const n = document.getElementById('coverage-count'); const nm = document.getElementById('coverage-state-name'); if (n) n.textContent = '350'; if (nm) nm.textContent = 'Brasil'; const rd = document.getElementById('coverage-count-readable'); if (rd) rd.textContent = '350'; }
   });
   new ResizeObserver(resize).observe(cv);
   resize();
