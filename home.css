@@ -677,3 +677,8 @@ html.still .hm .wow-curtain { box-shadow:none; } /* parado, o wow.css tira o rec
 .pc-qty input[type=range]::-moz-range-track { height:1px; background:var(--hl2); }
 .pc-qty input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:14px; height:26px; margin-top:-13px; border:0; border-radius:0; background:var(--acc); }
 .pc-qty input[type=range]::-moz-range-thumb { width:14px; height:26px; border:0; border-radius:0; background:var(--acc); }
+
+/* Frase da marca visível também no celular: rótulo compacto, sem a linha, para o topo continuar cabendo. */
+@media (max-width:900px) {
+  .hm-top-rule { display:flex!important; padding-bottom:2px; border-bottom:0; font-size:10px; }
+}
