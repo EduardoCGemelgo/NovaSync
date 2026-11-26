@@ -326,7 +326,8 @@
     const unit = anual ? Math.round(base * 90) / 100 : base;
     const mes = Math.round(unit * n * 100) / 100;
     const maq = n === 1 ? '1 máquina' : n + ' máquinas';
-    $('pc-unit').textContent = curto(unit);
+    const [int, cent] = unit.toFixed(2).split('.'); // centavos menores, para o número grande não invadir o total
+    $('pc-unit').innerHTML = 'R$ ' + int + (cent === '00' ? '' : '<span>,' + cent + '</span>');
     $('pc-total-l').textContent = anual ? 'Total por ano' : 'Total por mês';
     $('pc-total').textContent = brl.format(anual ? mes * 12 : mes);
     $('pc-total-s').textContent = anual ? 'Equivale a ' + brl.format(mes) + ' por mês' : maq + ' × ' + curto(base);

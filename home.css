@@ -650,3 +650,13 @@ html.still .hm .wow-curtain { box-shadow:none; } /* parado, o wow.css tira o rec
   .pc-out .pc-big dd { font-size:clamp(52px,17vw,76px); }
   .pc-calc label span, .pc-nums a { min-width:40px; height:40px; padding:0 10px; }
 }
+
+/* Calculadora do plano: centavos pequenos e colunas que não se sobrepõem. */
+.pc-calc { grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); }
+.pc-out { grid-template-columns:max-content minmax(0,1fr) minmax(0,1fr); }
+.pc-out .pc-big { padding-right:clamp(18px,2.4vw,44px); }
+.pc-out .pc-big dd { font-size:clamp(52px,min(5.6vw,12svh),108px); }
+.pc-out .pc-big dd span { font-size:.42em; letter-spacing:-.03em; vertical-align:top; line-height:1.25; }
+.pc-out dd { white-space:normal; }
+.pc-out .pc-big dd, #pc-total { white-space:nowrap; }
+@media (max-width:900px) { .pc-out { grid-template-columns:1fr 1fr; } .pc-calc { grid-template-columns:1fr; } }
