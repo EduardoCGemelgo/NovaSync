@@ -18,7 +18,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="stylesheet" href="novasync.css?v=a7be9648" />
 <link rel="stylesheet" href="horus.css?v=c1dbd98a" />
-<link rel="stylesheet" href="home.css?v=0e6cccd9" />
+<link rel="stylesheet" href="home.css?v=99a5f8e8" />
 <link rel="stylesheet" href="wow.css?v=c6e85c91" />
     <script src="novasync.js?v=44081943" defer></script>
     <link rel="stylesheet" href="technician-form.css?v=c483b78a" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="technician-form.css?v=c483b78a"></noscript>
@@ -239,21 +239,21 @@
           "@type": "HowToStep",
           "position": 1,
           "name": "Konso identifica",
-          "text": "Instalado na máquina, lê rede, disco, impressora e aparelhos USB a cada 10 minutos. Quando algo se repete, aponta o suspeito.",
+          "text": "Lê rede, disco, impressora e USB a cada 10 minutos e aponta o suspeito.",
           "url": "https://nova-sync.net/#como-funciona"
         },
         {
           "@type": "HowToStep",
           "position": 2,
           "name": "Horus acompanha",
-          "text": "O chamado abre com o diagnóstico pronto. Você vê o técnico designado, o status e as evidências.",
+          "text": "O chamado abre com o diagnóstico pronto e você acompanha cada etapa.",
           "url": "https://nova-sync.net/#como-funciona"
         },
         {
           "@type": "HowToStep",
           "position": 3,
           "name": "Técnico resolve",
-          "text": "O que tem solução conhecida é resolvido à distância. O resto vai para um técnico da região, que já sai sabendo o que olhar.",
+          "text": "À distância quando dá; se não, um técnico da região que já sabe o que olhar.",
           "url": "https://nova-sync.net/#como-funciona"
         }
       ]
@@ -326,21 +326,19 @@
       <section id="inicio" class="hm-hero" aria-labelledby="hero-title">
         <div class="hm-top">
           <img class="hm-top-img" src="midia/konso-painel-1.webp" width="1200" height="1607" alt="Balcão de uma loja fechada ao anoitecer, com o computador do caixa ligado" fetchpriority="high" />
-          <p class="hm-rule hm-top-rule"><span>Konso · diagnóstico e atendimento</span><span>Assistência técnica para todo negócio.</span></p>
+          <p class="hm-rule hm-top-rule"><span>Konso · diagnóstico e atendimento</span></p>
           <div class="hm-top-copy">
             <h1 id="hero-title"><span>Máquina parada custa caro.</span> <em>O Konso avisa antes de parar.</em></h1>
-            <p class="hero-copy">O Konso vigia cada máquina de dia e de noite. Quando precisa de mão, um técnico da região vai até lá.</p>
+            <p class="hero-copy">O Konso vigia cada máquina, de dia e de noite.</p>
             <div class="hm-paths">
               <div class="hm-path">
                 <small>Loja, clínica, farmácia, escritório</small>
                 <h2>Até 10 máquinas</h2>
-                <p>De R$&nbsp;59 a R$&nbsp;39 por máquina, por mês. Preço aberto, sem proposta.</p>
                 <a class="button primary" href="#precos">Ver os planos</a>
               </div>
               <div class="hm-path">
                 <small>Fabricantes, integradores e redes</small>
                 <h2>11 máquinas ou mais</h2>
-                <p>Um total mensal fechado, com chamados inclusos.</p>
                 <a class="button ghost" href="/pos-venda">Montar o meu pós-venda</a>
               </div>
             </div>
@@ -381,7 +379,6 @@
       <section id="custo" class="hm-custo" aria-labelledby="custo-title">
         <div class="hm-custo-head">
           <h2 id="custo-title">Quanto custa a máquina parada?</h2>
-          <p>Informe os seus números. A conta põe lado a lado o prejuízo do mês e o preço do Konso para a mesma quantidade de máquinas.</p>
         </div>
         <div class="hm-custo-band">
         <div class="hm-custo-foto">
@@ -394,17 +391,17 @@
         <form class="hm-calc" id="calc" novalidate>
           <div class="hm-calc-fields">
             <div class="hm-field">
-              <label for="calc-hora"><span>01</span>Uma hora com a máquina parada custa</label>
+              <label for="calc-hora">Uma hora parada custa</label>
               <div class="hm-input"><i aria-hidden="true">R$</i><input id="calc-hora" name="hora" type="text" inputmode="decimal" autocomplete="off" value="200" aria-describedby="calc-hora-ex calc-hora-err" /><small id="calc-hora-ex" data-ex>exemplo</small></div>
               <p class="hm-err" id="calc-hora-err"></p>
             </div>
             <div class="hm-field">
-              <label for="calc-horas"><span>02</span>Horas paradas por mês (estimativa)</label>
+              <label for="calc-horas">Horas paradas por mês</label>
               <div class="hm-input"><input id="calc-horas" name="horas" type="text" inputmode="decimal" autocomplete="off" value="6" aria-describedby="calc-horas-ex calc-horas-err" /><i aria-hidden="true">h</i><small id="calc-horas-ex" data-ex>exemplo</small></div>
               <p class="hm-err" id="calc-horas-err"></p>
             </div>
             <div class="hm-field">
-              <label for="calc-maq"><span>03</span>Quantas máquinas, de 1 a 10</label>
+              <label for="calc-maq">Máquinas, de 1 a 10</label>
               <div class="hm-input"><input id="calc-maq" name="maquinas" type="text" inputmode="numeric" autocomplete="off" value="3" aria-describedby="calc-maq-ex calc-maq-err" /><i aria-hidden="true">máq.</i><small id="calc-maq-ex" data-ex>exemplo</small></div>
               <p class="hm-err" id="calc-maq-err"></p>
             </div>
@@ -424,7 +421,7 @@
       <section id="como-funciona" class="hm-flow" aria-labelledby="flow-title">
         <img class="hm-flow-img" src="midia/konso-painel-3.webp" width="1200" height="1607" alt="" loading="lazy" />
         <div class="hm-flow-head">
-          <p class="hm-rule"><span>Três passos. Arraste ou use as setas.</span><span class="hm-car-pos" aria-hidden="true"><span data-car-pos>01</span> / 03</span></p>
+          <p class="hm-rule"><span class="hm-car-pos" aria-hidden="true"><span data-car-pos>01</span> / 03</span></p>
           <h2 id="flow-title">Como funciona um atendimento.</h2>
           <div class="hm-flow-nav">
             <button type="button" data-car-prev aria-label="Passo anterior" aria-controls="flow-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -435,30 +432,28 @@
           <li class="hm-slide" aria-label="Passo 1 de 3">
             <span class="hm-slide-n">01</span>
             <h3>Konso identifica</h3>
-            <p>Instalado na máquina, lê rede, disco, impressora e aparelhos USB a cada 10 minutos. Quando algo se repete, aponta o suspeito.</p>
+            <p>Lê rede, disco, impressora e USB a cada 10 minutos e aponta o suspeito.</p>
             <div class="console-ticket hm-ticket">
               <div class="console-meta"><span>ATENDIMENTO / NS-02418</span><span>Problema identificado</span></div>
-              <div class="console-facts"><div><span>HORA</span><strong>02:14</strong></div><div><span>MÁQUINA</span><strong>Totem 2</strong></div><div><span>OCORRÊNCIA</span><strong>Leitor de cartão caiu</strong></div><div><span>PADRÃO</span><strong>4ª queda em 7 dias</strong></div></div>
-              <p class="hm-next">Suspeito: cabo USB</p>
+              <div class="console-facts"><div><span>HORA</span><strong>02:14</strong></div><div><span>MÁQUINA</span><strong>Totem 2</strong></div><div><span>OCORRÊNCIA</span><strong>Leitor de cartão caiu</strong></div></div>
             </div>
           </li>
           <li class="hm-slide" aria-label="Passo 2 de 3">
             <span class="hm-slide-n">02</span>
             <h3>Horus acompanha</h3>
-            <p>O chamado abre com o diagnóstico pronto. Você vê o técnico designado, o status e as evidências.</p>
+            <p>O chamado abre com o diagnóstico pronto e você acompanha cada etapa.</p>
             <div class="console-ticket hm-ticket">
               <div class="console-meta"><span>ATENDIMENTO / NS-02418</span><span>Chamado acompanhado</span></div>
-              <div class="console-facts"><div><span>08:00</span><strong>Técnico designado · Rafael M.</strong></div><div><span>DIAGNÓSTICO</span><strong>Suspeito: cabo USB</strong></div><div><span>10:12</span><strong>Visita em execução</strong></div><div><span>EVIDÊNCIAS</span><strong>Fotos e peças registradas</strong></div></div>
+              <div class="console-facts"><div><span>HORA</span><strong>08:00</strong></div><div><span>MÁQUINA</span><strong>Totem 2</strong></div><div><span>OCORRÊNCIA</span><strong>Técnico designado</strong></div></div>
             </div>
           </li>
           <li class="hm-slide" aria-label="Passo 3 de 3">
             <span class="hm-slide-n">03</span>
             <h3>Técnico resolve</h3>
-            <p>O que tem solução conhecida é resolvido à distância. O resto vai para um técnico da região, que já sai sabendo o que olhar.</p>
+            <p>À distância quando dá; se não, um técnico da região que já sabe o que olhar.</p>
             <div class="console-ticket hm-ticket">
               <div class="console-meta"><span>ATENDIMENTO / NS-02418</span><span>Resolvido</span></div>
-              <div class="console-facts"><div><span>RESULTADO</span><strong>Equipamento operando</strong></div><div><span>EVIDÊNCIAS</span><strong>6 fotos anexadas</strong></div><div><span>RETORNO</span><strong>Não necessário</strong></div><div><span>DOCUMENTO</span><strong>Relatório em PDF</strong></div></div>
-              <p class="hm-next">Histórico salvo no atendimento</p>
+              <div class="console-facts"><div><span>HORA</span><strong>11:40</strong></div><div><span>MÁQUINA</span><strong>Totem 2</strong></div><div><span>OCORRÊNCIA</span><strong>Equipamento operando</strong></div></div>
             </div>
           </li>
         </ol>
@@ -474,13 +469,12 @@
               <h2 id="konso-title">Deu problema.<br /><em>O Konso já sabe o porquê.</em></h2>
               <svg class="hk-wm" viewBox="-3 -3 418 66" role="img" aria-label="Konso"><use href="#konso-mark"/></svg>
               <div class="hk-copy">
-                <p>Instalado na máquina, o Konso diagnostica antes da visita e resolve à distância o que tem solução conhecida.</p>
                 <div class="horus-actions"><a class="button primary" href="/konso">Conhecer o Konso</a></div>
               </div>
               <ol class="hk-log" aria-label="Exemplo de uma noite com o Konso">
-                <li class="bad"><time>02:14</time><span>Totem 2 · leitor de cartão caiu</span></li>
-                <li><time>02:20</time><span>4ª queda em 7 dias · suspeito: cabo USB</span></li>
-                <li class="ok"><time>08:10</time><span>Técnico da região sai com o escopo</span></li>
+                <li class="bad"><time>02:14</time><span>Totem 2 · leitor caiu</span></li>
+                <li><time>02:20</time><span>4ª queda em 7 dias</span></li>
+                <li class="ok"><time>08:10</time><span>Técnico sai com o escopo</span></li>
               </ol>
             </article>
             <article class="hm-beat hk-beat hk-horus" style="--fx:80%; --dx:-3%" aria-labelledby="horus-title">
@@ -497,13 +491,12 @@
                   <circle cx="134.5" cy="30" r="31" fill="currentColor"/>
                 </svg>
               <div class="hk-copy">
-                <p>Sua empresa abre e acompanha cada atendimento. O técnico registra a visita e o relatório pelo celular.</p>
                 <div class="horus-actions"><a class="button primary" href="/horus">Ver o Horus</a><a class="button ghost" href="https://app.nova-sync.net">Acessar o Horus</a></div>
               </div>
               <ol class="hk-log" aria-label="Exemplo de um dia com o Horus">
-                <li><time>08:00</time><span>Técnico designado · Rafael M.</span></li>
-                <li><time>10:12</time><span>Visita em execução, fotos e peças registradas</span></li>
-                <li class="ok"><time>11:40</time><span>Relatório RAT-2481 anexado ao chamado</span></li>
+                <li><time>08:00</time><span>Técnico designado</span></li>
+                <li><time>10:12</time><span>Visita em execução</span></li>
+                <li class="ok"><time>11:40</time><span>Relatório anexado</span></li>
               </ol>
             </article>
             <div class="hm-wall" aria-hidden="true"></div>
@@ -513,46 +506,45 @@
       <section id="precos" class="hm-sheet hm-preco" aria-labelledby="precos-title">
         <div class="hm-sheet-side">
           <h2 id="precos-title">Preço aberto até 10 máquinas.</h2>
-          <p>Para parques maiores, um total mensal fechado.</p>
         </div>
         <div class="hm-grid">
           <article class="hm-row" aria-labelledby="plano-aberto">
-            <header><h3 id="plano-aberto">Plano aberto</h3><small>De 1 a 10 máquinas do próprio negócio</small></header>
+            <header><h3 id="plano-aberto">Plano aberto</h3><small>1 a 10 máquinas</small></header>
             <dl class="hm-cells">
               <div><dt>1 máquina</dt><dd>R$&nbsp;59</dd></div>
               <div><dt>3 máquinas</dt><dd>R$&nbsp;54</dd></div>
               <div><dt>5 máquinas</dt><dd>R$&nbsp;50</dd></div>
               <div><dt>10 máquinas</dt><dd>R$&nbsp;39</dd></div>
             </dl>
-            <div class="hm-row-foot"><p>Por máquina, por mês. Todas as máquinas da conta pagam o valor da faixa. No plano anual, 10% a menos. Desde a primeira máquina, 10 créditos por máquina, por mês.</p><a class="button primary" href="/konso#planos">Calcular o meu plano</a></div>
+            <div class="hm-row-foot"><p>Por máquina, por mês. No anual, 10% a menos. 10 créditos por máquina/mês.</p><a class="button primary" href="/konso#planos">Calcular o meu plano</a></div>
           </article>
           <article class="hm-row" aria-labelledby="plano-medida">
             <header><h3 id="plano-medida">Sob medida</h3><small>11 máquinas ou mais</small></header>
-            <div class="hm-row-foot"><p>Total mensal fechado, chamados inclusos. Konso e atendimento em campo num contrato só.</p><a class="button ghost" href="/pos-venda">Montar o meu pós-venda</a></div>
+            <div class="hm-row-foot"><p>Total mensal fechado, chamados inclusos.</p><a class="button ghost" href="/pos-venda">Montar o meu pós-venda</a></div>
           </article>
           <article class="hm-row" aria-labelledby="plano-creditos">
-            <header><h3 id="plano-creditos">Créditos</h3><small>Para o atendimento</small></header>
+            <header><h3 id="plano-creditos">Créditos</h3></header>
             <dl class="hm-cells is-two">
-              <div><dt>1 crédito vale</dt><dd>R$&nbsp;1</dd><small>1.000 créditos por R$&nbsp;950</small></div>
-              <div><dt>Atendimento à distância</dt><dd>50 créditos</dd></div>
-              <div><dt>Visita no local</dt><dd>460 créditos</dd><small>Com deslocamento incluso</small></div>
-              <div><dt>Caso não resolvido</dt><dd>R$&nbsp;0</dd></div>
+              <div><dt>1 crédito</dt><dd>R$&nbsp;1</dd><small>1.000 por R$&nbsp;950</small></div>
+              <div><dt>À distância</dt><dd>50 créditos</dd></div>
+              <div><dt>Visita no local</dt><dd>460 créditos</dd><small>Deslocamento incluso</small></div>
+              <div><dt>Não resolvido</dt><dd>R$&nbsp;0</dd></div>
             </dl>
           </article>
-          <p class="hm-fino">Cartão com cobrança automática, mensal ou anual. Cancele quando quiser, sem multa. O crédito do plano vale 6 meses; o comprado, 12. <a href="/termos-plano-aberto">Termos de uso</a></p>
+          <p class="hm-fino">Cartão, mensal ou anual, sem multa para cancelar; o crédito do plano vale 6 meses e o comprado, 12. <a href="/termos-plano-aberto">Termos de uso</a></p>
         </div>
       </section>
 
       <section id="depois" class="hm-depois" aria-labelledby="depois-title">
         <img class="hm-depois-img" src="midia/setor-varejo-win.webp" width="1600" height="1986" alt="Técnico configurando o computador do caixa de uma loja" loading="lazy" />
         <h2 id="depois-title">Comece com uma máquina.</h2>
-        <p class="hm-depois-note">Parque grande: comece por um piloto em uma loja ou linha crítica e amplie depois.</p>
+        <p class="hm-depois-note">Parque grande: comece por um piloto.</p>
         <div class="hm-depois-passos">
           <ol class="hm-passos">
-            <li><span>01</span><h3>Contrata</h3><p>Escolhe a quantidade de máquinas e paga no cartão.</p></li>
-            <li><span>02</span><h3>Recebe o código</h3><p>O código da conta chega na hora.</p></li>
-            <li><span>03</span><h3>Instala</h3><p>Duplo clique no Windows que você já tem.</p></li>
-            <li><span>04</span><h3>Primeira leitura</h3><p>Em até 10 minutos a máquina aparece no Konso.</p></li>
+            <li><span>01</span><h3>Contrata</h3><p>Escolhe as máquinas e paga no cartão.</p></li>
+            <li><span>02</span><h3>Recebe o código</h3><p>Chega na hora.</p></li>
+            <li><span>03</span><h3>Instala</h3><p>Duplo clique no Windows.</p></li>
+            <li><span>04</span><h3>Primeira leitura</h3><p>Em até 10 minutos, no Konso.</p></li>
           </ol>
         </div>
       </section>
@@ -562,9 +554,9 @@
           <canvas aria-hidden="true"></canvas>
           <div class="hm-cob-copy">
             <h2 id="dp-title">Escolha o estado<br />do atendimento.</h2>
-            <p class="hm-cob-how">No mapa ou na lista. A equipe confirma cobertura, prazo e condições pelo WhatsApp.</p>
+            <p class="hm-cob-how">A equipe confirma cobertura e prazo pelo WhatsApp.</p>
             <div class="hm-cob-pick">
-              <label for="state">Ou escolha na lista</label>
+              <label for="state">Ou na lista</label>
               <select id="state"><option value="">Escolha o estado</option>
                 <option value="AC">Acre</option>
                 <option value="AL">Alagoas</option>
@@ -596,10 +588,8 @@
             </div>
             <div class="hm-cob-res" data-cob-res aria-live="polite">
               <div data-cob-on hidden>
-                <small>Estado escolhido</small>
                 <strong class="name" id="coverage-state-name">Brasil</strong>
                 <a id="coverage-link" class="button primary" href="https://wa.me/5511993287070?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20a%20cobertura%20de%20atendimento.">Consultar pelo WhatsApp</a>
-                <p class="coverage-data-note">A mensagem já vai com o estado.</p>
               </div>
             </div>
             <!-- novasync.js e despacho.js ainda escrevem a contagem por estado: os elementos ficam, escondidos (home.css). -->
@@ -612,14 +602,13 @@
         <div class="wrap">
           <header class="pw-head">
             <div><h2 id="parceiros-title">Parceiros em campo.</h2></div>
-            <p>Empresas que contam com a NovaSync nos chamados em campo. Escolha um parceiro para ler o que ele diz.</p>
           </header>
           <div class="pw-box" data-sel="0">
             <div class="pw-grid pq-tabs" role="tablist" aria-label="Parceiros">
               <button type="button" role="tab" id="pq-t0" aria-controls="pq-p0" aria-selected="true"><img src="melhoretec-logo-white-dark.png" alt="" width="1080" height="1080" loading="lazy" /><span class="pw-name">Melhoretec<small>Suporte</small></span></button>
               <button type="button" role="tab" id="pq-t1" aria-controls="pq-p1" aria-selected="false" tabindex="-1"><img src="novalogi-logo-white-dark.png" alt="" width="640" height="640" loading="lazy" /><span class="pw-name">Novalogi<small>Operação</small></span></button>
             </div>
-            <div class="pq-quote pw-quote" role="tabpanel" id="pq-p0" aria-labelledby="pq-t0"><figure><blockquote><p>Gostaria de destacar a excelência da Novasync no atendimento aos chamados da Melhoretec. Temos tido uma experiência muito positiva, principalmente pelo ótimo tempo de agendamento e pela agilidade no atendimento.</p><p>Os técnicos demonstram conhecimento, são capacitados e, além de resolverem as demandas com eficiência, conduzem o atendimento de forma muito humana e atenciosa.</p><p>A parceria tem sido muito importante para nós, e deixamos aqui nosso reconhecimento pelo excelente trabalho e pela qualidade do suporte prestado.</p></blockquote><figcaption>Gustavo Agostini <span>Suporte Melhoretec</span></figcaption></figure></div>
+            <div class="pq-quote pw-quote" role="tabpanel" id="pq-p0" aria-labelledby="pq-t0"><figure><blockquote><p>Gostaria de destacar a excelência da Novasync no atendimento aos chamados da Melhoretec. Temos tido uma experiência muito positiva, principalmente pelo ótimo tempo de agendamento e pela agilidade no atendimento.</p><details class="pw-more"><summary><span>Ler tudo</span><span>Ler menos</span></summary><p>Os técnicos demonstram conhecimento, são capacitados e, além de resolverem as demandas com eficiência, conduzem o atendimento de forma muito humana e atenciosa.</p><p>A parceria tem sido muito importante para nós, e deixamos aqui nosso reconhecimento pelo excelente trabalho e pela qualidade do suporte prestado.</p></details></blockquote><figcaption>Gustavo Agostini <span>Suporte Melhoretec</span></figcaption></figure></div>
             <div class="pq-quote pw-quote" role="tabpanel" id="pq-p1" aria-labelledby="pq-t1" hidden><figure><blockquote><p>A Novasync nos ajudou muito a otimizar o tempo de suporte aos nossos clientes. A equipe conta com excelentes profissionais, altamente capacitados e preparados para atender às mais diversas demandas, tanto de hardware quanto de software. Estamos muito satisfeitos com a parceria e com a qualidade do atendimento prestado.</p></blockquote><figcaption>Novalogi <span>Parceira de operação</span></figcaption></figure></div>
           </div>
         </div>
@@ -689,7 +678,6 @@
               <div class="hm-fim-card">
                 <h3 class="cm-sentence">Meu ramo é <select id="cm-ramo" aria-label="Ramo"><option>varejo</option><option>banco ou fintech</option><option>saúde</option><option>indústria</option><option>telecom</option><option>transporte</option><option>eventos</option><option>outro</option></select> e preciso de técnicos em <select id="cm-uf" aria-label="Estado"><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select> para <select id="cm-fazer" aria-label="O que fazer"><option>instalar equipamentos</option><option>manter os equipamentos</option><option>trocar equipamentos</option><option>fazer uma mudança</option><option>atender um chamado parado</option></select>.</h3>
                 <div class="cm-btns"><a id="cm-wa" class="button" href="https://wa.me/5511993287070">Enviar pelo WhatsApp</a></div>
-                <p>A equipe confirma cobertura, prazo e condições. Até 10 máquinas, o preço é aberto: <a href="#precos">ver os planos</a>.</p>
               </div>
             </div>
           </div>
