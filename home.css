@@ -829,3 +829,7 @@ html.still .hm .wow-curtain { box-shadow:none; } /* parado, o wow.css tira o rec
   html:not(.still) .pw-m2 { display:flex; margin-top:calc(-1px - var(--g)); }
   html:not(.still) .pw-m2 .pw-logos { animation-direction:reverse; animation-duration:48s; }
 }
+
+/* Topbar: divisor fino entre os itens do menu */
+.landing-art .nav-links { gap:11px; }
+.landing-art .nav-links a + a { padding-left:11px; background:linear-gradient(#4a4d63,#4a4d63) left center/1px 16px no-repeat; }
