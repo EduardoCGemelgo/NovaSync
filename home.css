@@ -437,7 +437,7 @@ html.still .dp-stick { position:relative; }
 .cm-sentence select { min-height:0; width:auto; max-width:100%; padding:0 .2em; border:0; border-bottom:3px solid #8193bd; border-radius:0; background:transparent; color:#c0d1f5; font:inherit; letter-spacing:inherit; cursor:pointer; field-sizing:content; }
 .cm-sentence select:focus { outline:0; border-bottom-color:#fff; }
 .cm-sentence select:focus-visible { outline:2px solid #c0d1f5; outline-offset:4px; }
-.cm-sentence option { color:#101421; font-size:16px; letter-spacing:0; }
+.cm-sentence option { background:#0b0e17; color:#eef1ff; font-size:16px; letter-spacing:0; } /* a lista abre escura: texto claro, senão some */
 .cm-btns { display:flex; flex-wrap:wrap; gap:12px; }
 .landing-art .contact-links { margin-top:clamp(32px,7svh,72px); }
 
