@@ -702,3 +702,21 @@ html.still .hm .wow-curtain { box-shadow:none; } /* parado, o wow.css tira o rec
   .hm { --edge:max(var(--art-gutter), calc((100vw - 1760px) / 2)); }
   .hm-custo, .hm-preco, .pw { min-height:min(100svh,1180px); }
 }
+/* Celular: menos texto no topo, créditos em linhas (nome à esquerda, valor à direita) e rodapé em duas colunas. */
+@media (max-width:900px) {
+  .hm-top .hero-copy, .hm-path small, .hm-live figcaption { display:none; }
+  .hm-live { padding-bottom:12px; }
+  .hm-path .button { white-space:nowrap; }
+  .pc-cells { grid-template-columns:1fr; }
+  .pc-cells > div:nth-child(n) { display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:16px; align-items:baseline; padding:12px 0; border-left:0; border-top:1px solid var(--hl); }
+  .pc-cells > div:first-child { border-top:0; }
+  .pc-cells dt { grid-column:1; }
+  .pc-cells dd { grid-column:2; grid-row:1 / span 2; margin:0; align-self:center; }
+  .pc-cells small { grid-column:1; margin-top:4px; }
+  .landing-art .footer .wrap { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px 24px; line-height:1.4; }
+  .landing-art .footer .wrap > span { grid-column:1 / -1; margin-bottom:10px; }
+  .landing-art .footer a { padding-block:9px; }
+  .footer-setores { grid-column:1 / -1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px 24px; margin-top:12px; padding-top:12px; border-top:1px solid #ffffff1f; }
+}
+@media (max-width:900px) { .hm-path .button { padding-inline:14px; } }
+@media (max-width:480px) { .hm-path .button { white-space:normal; text-wrap:balance; text-align:center; } }
