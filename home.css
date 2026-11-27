@@ -811,3 +811,15 @@ html.still .hm .wow-curtain { box-shadow:none; } /* parado, o wow.css tira o rec
   .pc-cells > div:nth-child(n) { padding-top:8px; padding-bottom:7px; }
   .hm-preco .hm-fino { margin-top:10px; font-size:12.5px; }
 }
+/* Marcas no celular: tela inteira, texto maior, logos em duas linhas */
+@media (max-width:900px) {
+  .pw { min-height:100svh; box-sizing:border-box; padding:var(--top) 0 clamp(40px,8svh,72px); gap:clamp(36px,7svh,64px); }
+  .hm .pw-head h2 { font-size:clamp(44px,12.5vw,68px); }
+  .pw-head p { font-size:clamp(17px,4.6vw,20px); }
+  .pw-marquee .pw-logos { --u:1.15px; }
+  .pw-marquee .pw-logos li:nth-child(n) { width:clamp(168px,46vw,230px); height:clamp(100px,14svh,132px); }
+}
+@media (max-width:900px) and (prefers-reduced-motion:no-preference) {
+  html:not(.still) .pw-marquee .pw-logos { display:grid; grid-template-rows:repeat(2,auto); grid-auto-flow:column; }
+  html:not(.still) .pw-marquee .pw-logos li:nth-child(even) { border-top:1px solid #ffffff1f; }
+}
