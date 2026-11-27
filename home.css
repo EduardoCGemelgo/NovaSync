@@ -856,3 +856,6 @@ html.still .hm .wow-curtain { box-shadow:none; } /* parado, o wow.css tira o rec
   .landing-art .contact .footer { font-size:13px; }
   .landing-art .contact .footer a { display:inline-block; padding-block:2px; }
 }
+/* Véu de baixo para cima, até a régua dos contatos: texto legível sobre a foto */
+.landing-art .contact-links { position:relative; }
+.landing-art .contact-links::before { content:""; position:absolute; z-index:-1; top:0; left:-100vw; right:-100vw; height:200vh; background:linear-gradient(#07080e00,#07080e99 90px,#07080ee6 260px); pointer-events:none; }
