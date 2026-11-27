@@ -441,8 +441,6 @@ html.still .dp-stick { position:relative; }
 .cm-btns { display:flex; flex-wrap:wrap; gap:12px; }
 .landing-art .contact-links { margin-top:clamp(32px,7svh,72px); }
 
-.footer .wrap { flex-wrap:wrap; }
-.footer-setores { display:flex; flex-wrap:wrap; flex-basis:100%; gap:6px 18px; }
 
 /* ---- Menos enfeite: sem os efeitos do wow.css ---- */
 .landing-art.hm .eyebrow::before { display:none; }
@@ -713,10 +711,6 @@ html.still .hm .wow-curtain { box-shadow:none; } /* parado, o wow.css tira o rec
   .pc-cells dt { grid-column:1; }
   .pc-cells dd { grid-column:2; grid-row:1 / span 2; margin:0; align-self:center; }
   .pc-cells small { grid-column:1; margin-top:4px; }
-  .landing-art .footer .wrap { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px 24px; line-height:1.4; }
-  .landing-art .footer .wrap > span { grid-column:1 / -1; margin-bottom:10px; }
-  .landing-art .footer a { padding-block:9px; }
-  .footer-setores { grid-column:1 / -1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px 24px; margin-top:12px; padding-top:12px; border-top:1px solid #ffffff1f; }
 }
 @media (max-width:900px) { .hm-path .button { padding-inline:14px; } }
 @media (max-width:480px) { .hm-path .button { white-space:normal; text-wrap:balance; text-align:center; } }
@@ -830,20 +824,12 @@ html.still .hm .wow-curtain { box-shadow:none; } /* parado, o wow.css tira o rec
   html:not(.still) .pw-m2 .pw-logos { animation-direction:reverse; animation-duration:48s; }
 }
 
-/* Topbar: divisor fino entre os itens do menu */
-.landing-art .nav-links { gap:11px; }
-.landing-art .nav-links a + a { padding-left:11px; background:linear-gradient(#4a4d63,#4a4d63) left center/1px 16px no-repeat; }
 
 /* Rodapé integrado ao contato: mesmo fundo, mesma margem, mesma régua */
 .landing-art .footer { background:#07080e; }
-.landing-art .footer .wrap { border-top-color:#3e4a61; }
-.footer-links { display:contents; }
 @media (min-width:901px) {
   .landing-art .footer { padding-block:0 28px; }
-  .landing-art .footer .wrap { width:auto; max-width:none; margin-inline:var(--edge); display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px 32px; align-items:baseline; }
-  .footer-links { display:flex; flex-wrap:wrap; gap:6px 22px; }
-  .landing-art .footer .wrap > span { grid-column:2; grid-row:1 / span 2; align-self:end; text-align:right; }
-  .footer-setores { grid-column:1; }
+  .landing-art .footer .wrap { width:auto; max-width:none; margin-inline:var(--edge); }
 }
 
 /* Rodapé dentro do contato: a foto cobre a tela até o fim */
