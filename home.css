@@ -845,3 +845,8 @@ html.still .hm .wow-curtain { box-shadow:none; } /* parado, o wow.css tira o rec
   .landing-art .footer .wrap > span { grid-column:2; grid-row:1 / span 2; align-self:end; text-align:right; }
   .footer-setores { grid-column:1; }
 }
+
+/* Rodapé dentro do contato: a foto cobre a tela até o fim */
+.landing-art .contact { box-sizing:border-box; min-height:100svh; display:flex; flex-direction:column; padding-bottom:0; }
+.landing-art .contact > .wrap { padding-bottom:clamp(24px,4svh,44px); }
+.landing-art .contact .footer { position:relative; z-index:1; margin-top:auto; background:transparent; }
