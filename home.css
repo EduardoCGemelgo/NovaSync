@@ -796,3 +796,18 @@ html.still .hm .wow-curtain { box-shadow:none; } /* parado, o wow.css tira o rec
   .pc-cells dd { margin:3px 0 0; font-size:18px; }
   .pc-cells small { margin-top:1px; font-size:12px; }
 }
+/* Preços no celular: sai o que repete o título, a sobra vira respiro entre os blocos */
+@media (max-width:900px) {
+  .hm-preco { justify-content:space-between; padding-bottom:14px; }
+  .hm .hm-preco h2 { margin-bottom:10px; }
+  .pc-plano > .pc-h { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } /* o título da seção já diz "até 20 máquinas" */
+  .pc-plano { padding-top:10px; }
+  .pc-calc { gap:14px; margin-top:0; }
+  .pc-in { gap:14px; }
+  .pc-cta { margin-top:12px; }
+  .pc-pe { row-gap:14px; margin-top:12px; padding-top:14px; }
+  .pc-medida p { display:none; }
+  .pc-cells { margin-top:6px; }
+  .pc-cells > div:nth-child(n) { padding-top:8px; padding-bottom:7px; }
+  .hm-preco .hm-fino { margin-top:10px; font-size:12.5px; }
+}
