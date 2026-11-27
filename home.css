@@ -720,3 +720,25 @@ html.still .hm .wow-curtain { box-shadow:none; } /* parado, o wow.css tira o rec
 }
 @media (max-width:900px) { .hm-path .button { padding-inline:14px; } }
 @media (max-width:480px) { .hm-path .button { white-space:normal; text-wrap:balance; text-align:center; } }
+/* Custo no celular: calculadora e resultado numa tela só. Campos em linha (nome à esquerda, valor à direita),
+   resultados lado a lado, e o dado de mercado vira uma faixa curta no fim. */
+@media (max-width:900px) {
+  .hm-custo-band { display:flex; flex-direction:column; margin-top:16px; }
+  .hm-calc { order:1; padding:0 var(--art-gutter) 18px; justify-content:flex-start; }
+  .hm-field:nth-child(n) { display:grid; grid-template-columns:minmax(0,1fr) 132px; column-gap:16px; align-items:center; padding:8px 0; }
+  .hm-field .hm-input { margin-top:0; }
+  .hm-field .hm-err { grid-column:1 / -1; }
+  .hm-input input { font-size:24px; }
+  .hm-calc-res { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .hm-calc-res > div:nth-child(n) { padding:14px 12px 12px 0; border-top:0; }
+  .hm-calc-res > div + div:nth-child(n) { padding-left:12px; border-left:1px solid var(--hl); }
+  .hm-calc-res strong { font-size:clamp(21px,6.2vw,34px); }
+  .hm-calc-res small { font-size:12px; }
+  .hm-calc-nota { margin:10px 0 0; }
+  .hm-custo-foto { order:2; min-height:0; margin-right:0; padding:16px var(--art-gutter) 18px; }
+  .hm-custo-foto::before { background:#07080ed1; }
+  .hm-mercado div { flex-direction:row-reverse; justify-content:flex-end; align-items:center; gap:16px; }
+  .hm-mercado dd { font-size:52px; line-height:.9; }
+  .hm-mercado dt { max-width:24ch; font-size:13px; }
+  .hm-custo-foto .hm-fonte { margin-top:8px; font-size:11.5px; }
+}
