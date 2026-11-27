@@ -311,6 +311,18 @@
   copy.removeAttribute('aria-label');
   copy.querySelectorAll('img').forEach((img) => { img.alt = ''; });
   list.after(copy);
+  // Celular: segunda faixa com a metade final das marcas, rolando no sentido contrário (o CSS mostra só com animação ligada).
+  const row = document.createElement('div');
+  row.className = 'pw-marquee pw-m2';
+  const half = list.cloneNode(true);
+  [...half.children].slice(0, 7).forEach((li) => li.remove());
+  half.setAttribute('aria-label', 'Marcas atendidas, continuação');
+  const half2 = half.cloneNode(true);
+  half2.setAttribute('aria-hidden', 'true');
+  half2.removeAttribute('aria-label');
+  half2.querySelectorAll('img').forEach((img) => { img.alt = ''; });
+  row.append(half, half2);
+  list.parentNode.after(row);
 })();
 
 // Preços: calculadora do plano aberto. Mesma tabela da conta do #custo; no anual, 10% a menos.

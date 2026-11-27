@@ -819,7 +819,13 @@ html.still .hm .wow-curtain { box-shadow:none; } /* parado, o wow.css tira o rec
   .pw-marquee .pw-logos { --u:1.15px; }
   .pw-marquee .pw-logos li:nth-child(n) { width:clamp(168px,46vw,230px); height:clamp(100px,14svh,132px); }
 }
+.pw-m2 { display:none; }
+@media (max-width:900px) {
+  .pw { --g:clamp(36px,7svh,64px); gap:var(--g); }
+}
 @media (max-width:900px) and (prefers-reduced-motion:no-preference) {
-  html:not(.still) .pw-marquee .pw-logos { display:grid; grid-template-rows:repeat(2,auto); grid-auto-flow:column; }
-  html:not(.still) .pw-marquee .pw-logos li:nth-child(even) { border-top:1px solid #ffffff1f; }
+  /* duas faixas: a de cima leva as 7 primeiras marcas, a de baixo as outras 6, em sentido contrário */
+  html:not(.still) .pw-marquee:not(.pw-m2) .pw-logos li:nth-child(n+8) { display:none; }
+  html:not(.still) .pw-m2 { display:flex; margin-top:calc(-1px - var(--g)); }
+  html:not(.still) .pw-m2 .pw-logos { animation-direction:reverse; animation-duration:48s; }
 }
