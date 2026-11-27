@@ -750,3 +750,9 @@ html.still .hm .wow-curtain { box-shadow:none; } /* parado, o wow.css tira o rec
 @media (max-width:900px) {
   .hm-here p { font-size:clamp(44px,11vw,64px); line-height:.96; margin-bottom:16px; }
 }
+/* Celular: o custo ocupa a tela inteira; a foto do 62% cresce com a sobra */
+@media (max-width:900px) {
+  .hm-custo { min-height:100svh; }
+  .hm-custo-foto { flex:1; }
+  .hm-custo-foto::before { background:linear-gradient(0deg,#07080ef2 0 96px,#07080e8c 72%,#07080ed1); }
+}
