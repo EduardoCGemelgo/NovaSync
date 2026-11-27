@@ -682,3 +682,23 @@ html.still .hm .wow-curtain { box-shadow:none; } /* parado, o wow.css tira o rec
 @media (max-width:900px) {
   .hm-top-rule { display:flex!important; padding-bottom:2px; border-bottom:0; font-size:10px; }
 }
+
+/* Tela baixa no computador (zoom de 110% a 130%, notebook pequeno): as cenas de uma tela continuam cabendo.
+   Abaixo de 560 px de altura a página vira corrida (html.still, ver home.js). */
+@media (min-width:901px) and (max-height:700px) {
+  .hm { --top:92px; }
+  .fx-clock { font-size:clamp(72px,min(15vw,18svh),280px); }
+  .hm-beat { padding-bottom:clamp(30px,7svh,72px); }
+}
+/* Tela muito baixa (zoom de 150% ou mais, celular deitado): a página é corrida (html.still). O menu deixa de ficar
+   preso, para não tomar um quinto da tela, e a foto do "como funciona" escurece para o texto continuar legível. */
+@media (max-height:560px) {
+  .landing-art .nav { position:absolute; }
+  .fx-shot::before { background:#07080ed9; }
+}
+/* Tela muito larga (monitor grande ou zoom para menos): a grade cresce junto e as seções soltas não esticam até
+   virar um vazio. As cenas presas continuam de tela cheia. */
+@media (min-width:2000px) {
+  .hm { --edge:max(var(--art-gutter), calc((100vw - 1760px) / 2)); }
+  .hm-custo, .hm-preco, .pw { min-height:min(100svh,1180px); }
+}

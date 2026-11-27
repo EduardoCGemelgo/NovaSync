@@ -6,7 +6,8 @@
 (() => {
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const still = () => reduce.matches || root.dataset.motion === 'paused';
+  const low = matchMedia('(max-height: 560px)'); // tela baixa (zoom alto, celular deitado): cena presa de 100svh não cabe
+  const still = () => reduce.matches || low.matches || root.dataset.motion === 'paused';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   let queued = false;
@@ -296,6 +297,7 @@
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', schedule);
   reduce.addEventListener('change', mode);
+  low.addEventListener('change', mode);
   new MutationObserver(mode).observe(root, { attributes: true, attributeFilter: ['data-motion'] });
   mode();
 })();

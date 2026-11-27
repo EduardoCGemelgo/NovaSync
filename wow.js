@@ -4,7 +4,8 @@
 (() => {
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const still = () => reduce.matches || root.dataset.motion === 'paused';
+  const low = matchMedia('(max-height: 560px)'); // tela baixa (zoom alto, celular deitado): cena presa de 100svh não cabe
+  const still = () => reduce.matches || low.matches || root.dataset.motion === 'paused';
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const clamp = n => Math.min(1, Math.max(0, n));
   const ease = t => 1 - (1 - t) ** 3;
