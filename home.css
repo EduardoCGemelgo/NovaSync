@@ -756,3 +756,43 @@ html.still .hm .wow-curtain { box-shadow:none; } /* parado, o wow.css tira o rec
   .hm-custo-foto { flex:1; }
   .hm-custo-foto::before { background:linear-gradient(0deg,#07080ef2 0 96px,#07080e8c 72%,#07080ed1); }
 }
+/* Preços no celular: tudo numa tela. Ordem: título, plano, ação, sob medida, créditos */
+@media (max-width:900px) {
+  .hm-preco { min-height:100svh; padding-bottom:14px; }
+  .pc-head { display:contents; }
+  .hm .hm-preco h2 { font-size:clamp(28px,8vw,40px); margin-bottom:8px; }
+  .pc-cta { order:2; margin-top:10px; }
+  .pc-cta p { display:none; }
+  .hm-preco .button { min-height:40px; padding:8px 16px; font-size:13.5px; white-space:nowrap; }
+  .pc-plano { order:1; padding-top:10px; }
+  .pc-pe { order:3; row-gap:8px; margin-top:10px; padding-top:8px; }
+  .hm-preco .hm-fino { order:4; margin:10px 0 0; padding-right:56px; font-size:12px; line-height:1.45; } /* 56px: botão flutuante do menu */
+  .pc-calc { gap:12px; margin-top:8px; }
+  .pc-in { gap:8px; }
+  .pc-calc legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } /* o próprio controle já diz o que é */
+  .pc-qty { grid-template-columns:auto 44px minmax(0,1fr) 44px; margin-top:0; }
+  .pc-top { display:contents; }
+  .pc-mais { display:none; } /* o bloco Sob medida, logo abaixo, já leva ao mesmo lugar */
+  .pc-qty output { min-width:6.6em; }
+  .pc-qty output b { font-size:26px; }
+  .pc-per label span { height:36px; font-size:14px; }
+  .pc-out { grid-template-columns:auto minmax(0,1fr); row-gap:8px; align-items:center; }
+  .pc-out .pc-big { grid-column:1; grid-row:1 / span 2; padding-right:16px; }
+  .pc-out > div:nth-child(n+2) { grid-column:2; padding:0 0 0 16px; border-left:1px solid var(--hl); }
+  .pc-out .pc-big dd { margin-top:6px; font-size:clamp(44px,13vw,60px); }
+  .pc-out dd { margin-top:3px; font-size:19px; }
+  .pc-out small { margin-top:2px; font-size:12px; }
+  .pc-medida { display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:12px; align-items:center; }
+  .pc-medida .pc-h { flex-direction:column; align-items:flex-start; gap:2px; }
+  .pc-medida .button { grid-column:2; grid-row:1; margin-top:0; }
+  .pc-medida p { grid-column:1 / -1; margin:6px 0 0; font-size:13px; line-height:1.4; }
+  .pc-cells { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:2px; }
+  .pc-cells > div:nth-child(n) { display:block; padding:6px 0 5px; border-top:0; border-left:0; }
+  /* as duas células com linha de apoio ficam na mesma fileira */
+  .pc-cells > div:nth-child(1) { grid-area:1 / 1; } .pc-cells > div:nth-child(3) { grid-area:1 / 2; }
+  .pc-cells > div:nth-child(2) { grid-area:2 / 1; } .pc-cells > div:nth-child(4) { grid-area:2 / 2; }
+  .pc-cells > div:nth-child(n+3) { padding-left:14px; border-left:1px solid var(--hl); }
+  .pc-cells > div:nth-child(even) { border-top:1px solid var(--hl); }
+  .pc-cells dd { margin:3px 0 0; font-size:18px; }
+  .pc-cells small { margin-top:1px; font-size:12px; }
+}
