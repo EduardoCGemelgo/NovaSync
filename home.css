@@ -746,3 +746,7 @@ html.still .hm .wow-curtain { box-shadow:none; } /* parado, o wow.css tira o rec
 @media (max-width:900px) {
   .hm-top { align-content:end; padding-bottom:76px; } /* 76px: o botão flutuante do menu não cobre a ação */
 }
+/* Celular: a cena final usa a mesma escala das outras cenas */
+@media (max-width:900px) {
+  .hm-here p { font-size:clamp(44px,11vw,64px); line-height:.96; margin-bottom:16px; }
+}
