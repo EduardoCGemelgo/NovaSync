@@ -833,3 +833,15 @@ html.still .hm .wow-curtain { box-shadow:none; } /* parado, o wow.css tira o rec
 /* Topbar: divisor fino entre os itens do menu */
 .landing-art .nav-links { gap:11px; }
 .landing-art .nav-links a + a { padding-left:11px; background:linear-gradient(#4a4d63,#4a4d63) left center/1px 16px no-repeat; }
+
+/* Rodapé integrado ao contato: mesmo fundo, mesma margem, mesma régua */
+.landing-art .footer { background:#07080e; }
+.landing-art .footer .wrap { border-top-color:#3e4a61; }
+.footer-links { display:contents; }
+@media (min-width:901px) {
+  .landing-art .footer { padding-block:0 28px; }
+  .landing-art .footer .wrap { width:auto; max-width:none; margin-inline:var(--edge); display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px 32px; align-items:baseline; }
+  .footer-links { display:flex; flex-wrap:wrap; gap:6px 22px; }
+  .landing-art .footer .wrap > span { grid-column:2; grid-row:1 / span 2; align-self:end; text-align:right; }
+  .footer-setores { grid-column:1; }
+}
