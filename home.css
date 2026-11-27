@@ -742,3 +742,7 @@ html.still .hm .wow-curtain { box-shadow:none; } /* parado, o wow.css tira o rec
   .hm-mercado dt { max-width:24ch; font-size:13px; }
   .hm-custo-foto .hm-fonte { margin-top:8px; font-size:11.5px; }
 }
+/* Topo no celular: o conteúdo desce para a base e a foto ocupa a sobra em cima */
+@media (max-width:900px) {
+  .hm-top { align-content:end; padding-bottom:76px; } /* 76px: o botão flutuante do menu não cobre a ação */
+}
