@@ -37,7 +37,7 @@ Fonte: https://nova-sync.net/sobre#numeros
 
 - [Início](https://nova-sync.net/): visão geral, setores atendidos e cobertura no Brasil.
 - [Horus](https://nova-sync.net/horus): a plataforma de gestão de chamados, com perguntas frequentes.
-- [Konso](https://nova-sync.net/konso): assistência técnica para todo negócio, em piloto: instalado no Windows, lê a máquina a cada 10 minutos, aponta o suspeito da falha, resolve à distância o que tem solução conhecida e mostra o parque inteiro em uma tela; se precisar, a NovaSync envia o técnico da região. Plano aberto a partir de R$ 39 por máquina por mês.
+- [Konso](https://nova-sync.net/konso): assistência técnica para todo negócio: instalado no Windows, Android ou Linux, lê a máquina a cada 10 minutos, aponta o suspeito da falha, resolve à distância o que tem solução conhecida e mostra o parque inteiro em uma tela; se precisar, a NovaSync envia o técnico da região. Plano aberto a partir de R$ 39 por máquina por mês.
 - [Pós-venda para empresas](https://nova-sync.net/pos-venda): pós-venda completo para fabricantes, integradores e redes com parque espalhado, com o Konso e o atendimento da NovaSync em um contrato só.
 - [Field service para varejo](https://nova-sync.net/field-service-varejo)
 - [Field service para bancos e fintechs](https://nova-sync.net/field-service-bancos)
