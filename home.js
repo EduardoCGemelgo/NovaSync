@@ -17,6 +17,8 @@
   function story(el, cuts) {
     const shots = $$('.hm-beat', el), wall = el.querySelector('.hm-wall');
     const s = { el, shots, scene: 0 };
+    // Decodifica já as fotos das cenas escondidas: sem isso o Brave decodifica no meio do corte e a cena pisca.
+    shots.forEach(b => b.querySelector('img')?.decode?.().catch(() => {}));
     s.cut = (to, from) => {
       s.scene = to;
       shots.forEach(b => { b.classList.remove('is-on', 'is-out'); b.style.animation = ''; });
