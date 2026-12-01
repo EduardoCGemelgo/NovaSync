@@ -135,7 +135,7 @@
     const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
     const nf = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 });
     const f = { hora: $('#calc-hora'), horas: $('#calc-horas'), maq: $('#calc-maq') };
-    const touched = new Set(), edited = new Set();
+    const touched = new Set();
     // "1.200,50", "1200.5", "R$ 200" viram número; vazio ou texto vira NaN
     const num = v => {
       v = v.replace(/\s|R\$/g, '');
@@ -163,7 +163,7 @@
       if (big) { nota.textContent = ''; return; }
       if (!(ok.hora && ok.horas && ok.maq)) {
         res.classList.add('is-off');
-        nota.textContent = 'Corrija o campo marcado para ver a conta.';
+        nota.textContent = Object.keys(f).some(k => f[k].getAttribute('aria-invalid') === 'true') ? 'Corrija o campo marcado para ver a conta.' : 'Preencha os três campos para ver a conta.';
         return;
       }
       res.classList.remove('is-off');
@@ -172,12 +172,10 @@
       $('[data-calc-perda-conta]', calc).textContent = `${brl.format(v.hora)} × ${nf.format(v.horas)} h`;
       $('[data-calc-konso]', calc).textContent = brl.format(n * p);
       $('[data-calc-konso-conta]', calc).textContent = `${n} ${n > 1 ? 'máquinas' : 'máquina'} × ${brl.format(p)} · no anual, ${brl.format(Math.round(n * p * 90) / 100)} por mês`;
-      nota.textContent = edited.size === 3 ? 'Estimativa feita com os valores informados.'
-        : edited.size ? 'Estimativa feita com os valores informados. Os campos marcados ainda são exemplo.'
-        : 'Estimativa feita com os valores de exemplo. Troque pelos seus.';
+      nota.textContent = 'Estimativa feita com os valores informados.';
     }
     for (const k in f) {
-      f[k].addEventListener('input', () => { if (!edited.has(k)) { edited.add(k); const ex = f[k].parentNode.querySelector('[data-ex]'); if (ex) ex.hidden = true; } run(); });
+      f[k].addEventListener('input', run);
       f[k].addEventListener('blur', () => { touched.add(k); run(); });
     }
     calc.addEventListener('submit', e => { e.preventDefault(); Object.keys(f).forEach(k => touched.add(k)); run(); });

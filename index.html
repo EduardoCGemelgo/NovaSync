@@ -29,7 +29,7 @@
 <script src="trava.js?v=92d38dcb" defer></script>
 <script src="mapa-ufs.js?v=0f879bdd" defer></script>
 <script src="despacho.js?v=a4422034" defer></script>
-<script src="home.js?v=037c6dcf" defer></script>
+<script src="home.js?v=5b99956d" defer></script>
 <script src="sidenav.js?v=74ff5174" defer></script>
 <script src="wow.js?v=bf684344" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -396,27 +396,27 @@
           <div class="hm-calc-fields">
             <div class="hm-field">
               <label for="calc-hora">Uma hora parada custa</label>
-              <div class="hm-input"><i aria-hidden="true">R$</i><input id="calc-hora" name="hora" type="text" inputmode="decimal" autocomplete="off" value="200" aria-describedby="calc-hora-err" /></div>
+              <div class="hm-input"><i aria-hidden="true">R$</i><input id="calc-hora" name="hora" type="text" inputmode="decimal" autocomplete="off" placeholder="200" aria-describedby="calc-hora-err" /></div>
               <p class="hm-err" id="calc-hora-err"></p>
             </div>
             <div class="hm-field">
               <label for="calc-horas">Horas paradas por mês</label>
-              <div class="hm-input"><input id="calc-horas" name="horas" type="text" inputmode="decimal" autocomplete="off" value="6" aria-describedby="calc-horas-err" /><i aria-hidden="true">h</i></div>
+              <div class="hm-input"><input id="calc-horas" name="horas" type="text" inputmode="decimal" autocomplete="off" placeholder="6" aria-describedby="calc-horas-err" /><i aria-hidden="true">h</i></div>
               <p class="hm-err" id="calc-horas-err"></p>
             </div>
             <div class="hm-field">
               <label for="calc-maq">Máquinas, de 1 a 20</label>
-              <div class="hm-input"><input id="calc-maq" name="maquinas" type="text" inputmode="numeric" autocomplete="off" value="3" aria-describedby="calc-maq-err" /><i aria-hidden="true">máq.</i></div>
+              <div class="hm-input"><input id="calc-maq" name="maquinas" type="text" inputmode="numeric" autocomplete="off" placeholder="3" aria-describedby="calc-maq-err" /><i aria-hidden="true">máq.</i></div>
               <p class="hm-err" id="calc-maq-err"></p>
             </div>
           </div>
           <output class="hm-calc-out" for="calc-hora calc-horas calc-maq" aria-live="polite">
-            <div class="hm-calc-res" data-calc-res>
-              <div><span>Prejuízo por mês</span><strong data-calc-perda>R$ 1.200,00</strong><small data-calc-perda-conta>R$ 200,00 × 6 h</small></div>
-              <div><span>Konso por mês</span><strong data-calc-konso>R$ 171,00</strong><small data-calc-konso-conta>3 máquinas × R$ 57,00 · no anual, R$ 153,90 por mês</small></div>
+            <div class="hm-calc-res is-off" data-calc-res>
+              <div><span>Prejuízo por mês</span><strong data-calc-perda>R$ –</strong><small data-calc-perda-conta>hora parada × horas</small></div>
+              <div><span>Konso por mês</span><strong data-calc-konso>R$ –</strong><small data-calc-konso-conta>máquinas × preço da faixa</small></div>
             </div>
             <p class="hm-calc-grande" data-calc-grande hidden>Com 21 máquinas ou mais, o preço é um total mensal fechado. <a class="button ghost" href="/pos-venda">Montar o meu pós-venda</a></p>
-            <p class="hm-calc-nota" data-calc-nota>Estimativa feita com os valores de exemplo. Troque pelos seus.</p>
+            <p class="hm-calc-nota" data-calc-nota>Preencha os três campos para ver a conta.</p>
           </output>
         </form>
         </div>
@@ -568,8 +568,8 @@
         <h2 id="depois-title">Comece com uma máquina.</h2>
         <div class="hm-depois-passos">
           <ol class="hm-passos">
-            <li><span>01</span><h3>Contrata</h3><p>Escolhe as máquinas e paga no cartão.</p></li>
-            <li><span>02</span><h3>Recebe o código</h3><p>Chega na hora.</p></li>
+            <li><span>01</span><h3>Contrata</h3><p>Fala com a gente pelo WhatsApp e escolhe as máquinas.</p></li>
+            <li><span>02</span><h3>Recebe o código</h3><p>A equipe manda pelo WhatsApp.</p></li>
             <li><span>03</span><h3>Instala</h3><p>Em Windows, Android ou Linux.</p></li>
             <li><span>04</span><h3>Primeira leitura</h3><p>Em até 10 minutos, no Konso.</p></li>
           </ol>
