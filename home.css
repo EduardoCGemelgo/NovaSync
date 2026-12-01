@@ -123,8 +123,8 @@ body.hm { overflow-x:clip; }
 /* só transform e opacity: o recorte em círculo (clip-path) redesenhava a tela a cada quadro e a placa de vídeo pulava pedaço da cena */
 @keyframes hm-volta-in { from { transform:scale(1.35); opacity:0; } to { transform:none; opacity:1; } }
 /* 2× no máximo: o navegador desenha a camada no tamanho final; 4× numa tela larga pesa demais na memória de vídeo */
-@keyframes hm-zoom-out { 0% { transform:none; filter:none; opacity:1; } 70% { opacity:1; } 100% { transform:scale(2); filter:blur(12px) brightness(1.4); opacity:0; } }
-@keyframes hm-zoom-in { 0%,45% { transform:scale(1.5); filter:blur(16px); opacity:0; } 100% { transform:none; filter:none; opacity:1; } }
+@keyframes hm-zoom-out { 0% { transform:none; opacity:1; } 70% { opacity:1; } 100% { transform:scale(2); opacity:0; } }
+@keyframes hm-zoom-in { 0%,45% { transform:scale(1.5); opacity:0; } 100% { transform:none; opacity:1; } }
 /* Sem movimento: as cenas viram blocos empilhados, tudo visível */
 .still .hm-story { height:auto; }
 .still .hm-story-stick { position:static; height:auto; overflow:visible; }

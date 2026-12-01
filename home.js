@@ -171,7 +171,7 @@
       $('[data-calc-perda]', calc).textContent = brl.format(perda);
       $('[data-calc-perda-conta]', calc).textContent = `${brl.format(v.hora)} × ${nf.format(v.horas)} h`;
       $('[data-calc-konso]', calc).textContent = brl.format(n * p);
-      $('[data-calc-konso-conta]', calc).textContent = `${n} ${n > 1 ? 'máquinas' : 'máquina'} × ${brl.format(p)} · no anual, ${brl.format(Math.round(n * p * 90) / 100)}`;
+      $('[data-calc-konso-conta]', calc).textContent = `${n} ${n > 1 ? 'máquinas' : 'máquina'} × ${brl.format(p)} · no anual, ${brl.format(Math.round(n * p * 90) / 100)} por mês`;
       nota.textContent = edited.size === 3 ? 'Estimativa feita com os valores informados.'
         : edited.size ? 'Estimativa feita com os valores informados. Os campos marcados ainda são exemplo.'
         : 'Estimativa feita com os valores de exemplo. Troque pelos seus.';
