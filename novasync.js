@@ -65,14 +65,16 @@ document
   .querySelector("[data-close]")
   ?.addEventListener("click", () => dialog.close());
 // nova-sync.net/#cadastro abre o cadastro direto (link do botão "Novo técnico" do app).
+// O endereço antigo /cadastro-tecnico (o Caddy responde com a home) também abre.
 const abrirCadastroPeloLink = () => {
-  if (dialog && location.hash === "#cadastro" && !dialog.open) dialog.showModal();
+  if (dialog && (location.hash === "#cadastro" || location.pathname === "/cadastro-tecnico") && !dialog.open) dialog.showModal();
 };
 abrirCadastroPeloLink();
 window.addEventListener("hashchange", abrirCadastroPeloLink);
 // Ao fechar, tira o #cadastro do endereço: recarregar a página não reabre o formulário.
 dialog?.addEventListener("close", () => {
-  if (location.hash === "#cadastro") history.replaceState(null, "", location.pathname + location.search);
+  if (location.pathname === "/cadastro-tecnico") history.replaceState(null, "", "/" + location.search);
+  else if (location.hash === "#cadastro") history.replaceState(null, "", location.pathname + location.search);
 });
 
 // Endereços sem "#": cada seção da home tem endereço próprio (nova-sync.net/cobertura), que o Caddy da VPS responde
@@ -104,7 +106,9 @@ dialog?.addEventListener("close", () => {
   });
   // Chegada por /cobertura ou por um link antigo com "#": rola até a seção e tira o "#" do endereço.
   const hash = decodeURIComponent(location.hash.slice(1));
-  const alvo = hash && hash !== "cadastro" ? hash : aqui === "/" && SECOES.includes(location.pathname.slice(1)) ? location.pathname.slice(1) : "";
+  const ANTIGOS = { servicos: "como-funciona" }; // seção que saiu da home: o endereço antigo cai na que a substitui
+  const caminho = location.pathname.slice(1);
+  const alvo = hash && hash !== "cadastro" ? hash : aqui === "/" && SECOES.includes(caminho) ? ANTIGOS[caminho] || caminho : "";
   if (alvo && document.getElementById(alvo)) {
     if (hash) history.replaceState(null, "", endereco(alvo));
     // Só depois do load: as paradas da trava (home.js, trava.js) são medidas com a página no topo, e imagens e fontes

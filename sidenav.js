@@ -5,7 +5,7 @@
   const PAGES = [['/', 'Início'], ['/horus', 'Horus'], ['/konso', 'Konso'], ['/empresas-de-field-service', 'Guia de field service'], ['/o-que-e-rat', 'O que é RAT'], ['/sla-em-field-service', 'SLA em field service'], ['/como-acompanhar-tecnico-terceirizado', 'Técnico terceirizado'], ['/sobre', 'Quem somos']];
   const SETORES = [['varejo', 'Varejo'], ['bancos', 'Bancos'], ['saude', 'Saúde'], ['industria', 'Indústria'], ['telecom', 'Telecom'], ['transporte', 'Transporte'], ['eventos', 'Eventos']];
   const NAMES = {
-    'cobertura': 'Cobertura', 'servicos': 'O que fazemos', 'como-funciona': 'Como funciona', 'horus': 'Horus', 'setores': 'Setores', 'parceiros': 'Parceiros', 'cadastro-tecnico': 'Cadastro técnico', 'sobre': 'Sobre', 'contato': 'Contato', 'faq': 'FAQ',
+    'cobertura': 'Cobertura', 'servicos': 'O que fazemos', 'como-funciona': 'Como funciona', 'horus': 'Horus', 'setores': 'Setores', 'parceiros': 'Marcas', 'custo': 'Custo da parada', 'precos': 'Preços', 'cadastro-tecnico': 'Cadastro técnico', 'sobre': 'Sobre', 'contato': 'Contato', 'faq': 'FAQ',
     'como-e-hoje': 'Como é hoje', 'o-tecnico-ja-foi': 'O técnico já foi?', 'quando-ninguem-sabe': 'Quando ninguém sabe', 'um-so-lugar': 'Um só lugar', 'dois-lados': 'Etapas do chamado', 'telas-reais': 'Telas reais', 'prazo-a-vista': 'Prazo à vista', 'onde': 'Onde atende',
     'situacao': 'A situação', 'noite': 'A noite', 'falha': 'A falha', 'hora': 'A hora', 'circuito': 'O circuito', 'ao-vivo': 'Ao vivo', 'sinais': 'Os sinais',
   };
@@ -30,7 +30,7 @@
   panel.className = 'sn-panel'; panel.id = 'sn-panel'; panel.setAttribute('aria-label', 'Mapa do site');
   panel.innerHTML = '<button class="sn-close" type="button" aria-label="Fechar mapa">×</button><h2>Neste site</h2><ul>'
     + PAGES.map(([f, t]) => li(f, t, f === file)).join('')
-    + `<li><a href="/setores"${isSetor ? ' aria-current="page"' : ''}>Setores</a><ul>${SETORES.map(([k, t]) => li(`/field-service-${k}`, t, file === `/field-service-${k}`)).join('')}</ul></li>`
+    + `<li><a href="/field-service-varejo"${isSetor ? ' aria-current="page"' : ''}>Setores</a><ul>${SETORES.map(([k, t]) => li(`/field-service-${k}`, t, file === `/field-service-${k}`)).join('')}</ul></li>`
     + li('/diagnostico', 'Diagnóstico', file === '/diagnostico') + '</ul>'
     + (items.length > 1 ? `<h2>Nesta página</h2><ul>${items.map(x => li('#' + x.s.id, x.label)).join('')}</ul>` : '');
   const veil = document.createElement('div'); veil.className = 'sn-veil';

@@ -183,6 +183,23 @@ body.kx { background:#050609; overflow-x:clip; --moon:#d7c5ff; --vio:#9b83ee; --
 .kx-planos { grid-template-columns:repeat(3,1fr); }
 .kx-planos small { font-size:14px; }
 .kx-planos + .kx-note { margin:22px auto 0; text-align:center; color:#aab2c8; font-size:14px; }
+/* Planos do Konso: seletor de quantidade (reusa .kx-range e .kx-lane) e tabela por faixa */
+.kx-ticks-20 { grid-template-columns:repeat(20,1fr); text-align:center; }
+.kx-ticks-20 i { font-style:normal; }
+.kx-ticks-20 i:not(:first-child):not(:nth-child(5n)) { visibility:hidden; } /* 20 números não cabem em 375 px: mostra 1, 5, 10, 15 e 20 */
+.kx-lane-anual { border-color:#5b4aa8; background:linear-gradient(#171229,#0b0a14); }
+.kx-lane-anual strong { color:#d7c5ff; }
+.kx-preco .kx-lane .kx-link { margin-top:6px; }
+.kx-tabela { max-width:1080px; margin:28px auto 0; overflow-x:auto; border:1px solid var(--kline); border-radius:16px; background:#080a11; }
+.kx-tabela table { width:100%; border-collapse:collapse; font-size:14px; font-variant-numeric:tabular-nums; }
+.kx-tabela caption { padding:16px 18px 6px; text-align:left; color:#8e99b3; font:12px ui-monospace,monospace; letter-spacing:.14em; text-transform:uppercase; }
+.kx-tabela th, .kx-tabela td { padding:10px 18px; text-align:right; border-bottom:1px solid #161b29; }
+.kx-tabela th:first-child, .kx-tabela td:first-child { text-align:left; }
+.kx-tabela th { color:#8e99b3; font-size:12.5px; font-weight:600; }
+.kx-tabela td { color:#aeb8cd; white-space:nowrap; }
+.kx-tabela tbody tr:last-child td { border-bottom:0; }
+.kx-tabela tr.is-on td { color:#f3eeff; background:#171229; }
+.kx-preco ~ .kx-note { margin:18px auto 0; text-align:center; color:#aab2c8; font-size:14px; }
 .kx-elements li { position:relative; display:flex; flex-direction:column; gap:4px; min-height:196px; padding:16px 18px 18px; border:1px dashed #2c3248; border-radius:16px; background:#080a11; opacity:.66; }
 .kx-elements li.is-on { border:1px solid #5b4aa8; background:linear-gradient(#171229,#0b0a14); opacity:1; }
 .kx-elements b { font-size:clamp(34px,3.6vw,50px); font-weight:700; letter-spacing:-.04em; line-height:1; color:#d7c5ff; }
