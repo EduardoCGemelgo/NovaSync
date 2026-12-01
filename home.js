@@ -32,6 +32,14 @@
       (fwd ? shots[from] : shots[to]).style.animation = `hm-${name}-out ${run}`;
       (fwd ? shots[to] : shots[from]).style.animation = `hm-${name}-in ${run}`;
       if (name === 'wall' && wall) wall.style.animation = `hm-wall ${run}`;
+      // Fim do corte: solta as camadas presas no estado final (escala, desfoque, parede). Guardadas, somam memória
+      // de vídeo e o Brave numa tela larga deixa pedaço da cena preto.
+      const n = s.n = (s.n || 0) + 1;
+      setTimeout(() => {
+        if (s.n !== n) return;
+        shots.forEach(b => { b.style.animation = ''; if (b !== shots[to]) b.classList.remove('is-out'); });
+        if (wall) wall.style.animation = '';
+      }, ms + 60);
     };
     return s;
   }
