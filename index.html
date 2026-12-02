@@ -16,11 +16,11 @@
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="stylesheet" href="novasync.css?v=6d6cf177" />
+    <link rel="stylesheet" href="novasync.css?v=ab91e219" />
 <link rel="stylesheet" href="horus.css?v=c1dbd98a" />
 <link rel="stylesheet" href="home.css?v=78726207" />
 <link rel="stylesheet" href="wow.css?v=c6e85c91" />
-    <script src="novasync.js?v=35eae8d4" defer></script>
+    <script src="novasync.js?v=1809cd50" defer></script>
     <link rel="stylesheet" href="technician-form.css?v=c483b78a" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="technician-form.css?v=c483b78a"></noscript>
     <script defer src="technician-validation.js?v=48732d41"></script>
     <script defer src="technician-form.js?v=2d9dcd1c"></script>
@@ -293,7 +293,8 @@
           <a href="#custo">Custo da parada</a><a href="/como-funciona">Como funciona</a><a href="#horus">Konso e Horus</a><a href="/konso-precos">Preços</a><a href="/cobertura">Cobertura</a><a href="#parceiros">Marcas</a><a href="/faq">FAQ</a><a href="/contato">Contato</a>
         </nav>
         <div class="nav-actions">
-          <a href="https://app.nova-sync.net">Área do cliente </a
+          <a href="#cadastro" data-technician class="nav-tecnico" aria-label="Sou técnico: cadastro de técnico parceiro">Sou técnico</a
+          ><a href="https://app.nova-sync.net">Área do cliente </a
           ><a href="/diagnostico" class="button primary">Fazer o diagnóstico </a>
         </div>
         <button
@@ -755,7 +756,7 @@
     </main>
     <dialog id="technician-dialog" aria-labelledby="technician-title">
       <header>
-        <h2 id="technician-title">Cadastro de técnico parceiro.</h2>
+        <h2 id="technician-title" tabindex="-1">Cadastro de técnico parceiro.</h2>
         <button
           type="button"
           class="close"

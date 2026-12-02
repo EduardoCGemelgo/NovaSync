@@ -159,3 +159,8 @@ body.kp { background:#050609; overflow-x:clip; }
   .kp-table th, .kp-table td { padding:11px 12px; font-size:13.5px; }
   .kp-credits-tbl th, .kp-credits-tbl td { padding:11px 10px; font-size:13.5px; }
 }
+
+/* Tabelas largas rolam dentro da caixa no celular, sem alargar a página (item de grid/flex com min-width:auto). */
+.kp-sec, .kp-sec > *, .kp-table-wrap { min-width:0; }
+.kp-sec { max-width:100%; }
+.kp-table-wrap { position:relative; }

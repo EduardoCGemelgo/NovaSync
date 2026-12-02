@@ -56,10 +56,15 @@ state?.addEventListener("change", () => {
     );
 });
 const dialog = document.querySelector("#technician-dialog");
+// Com mouse e teclado o foco vai para o primeiro campo; no toque vai para o título, sem o teclado do celular cobrir o texto.
+const abrirCadastro = () => {
+  dialog.showModal();
+  document.getElementById(matchMedia("(pointer: fine)").matches ? "technical-full-name" : "technician-title")?.focus();
+};
 document
   .querySelectorAll("[data-technician]")
   .forEach((button) =>
-    button.addEventListener("click", () => dialog.showModal()),
+    button.addEventListener("click", abrirCadastro),
   );
 document
   .querySelector("[data-close]")
@@ -67,7 +72,7 @@ document
 // nova-sync.net/#cadastro abre o cadastro direto (link do botão "Novo técnico" do app).
 // O endereço antigo /cadastro-tecnico (o Caddy responde com a home) também abre.
 const abrirCadastroPeloLink = () => {
-  if (dialog && (location.hash === "#cadastro" || location.pathname === "/cadastro-tecnico") && !dialog.open) dialog.showModal();
+  if (dialog && (location.hash === "#cadastro" || location.pathname === "/cadastro-tecnico") && !dialog.open) abrirCadastro();
 };
 abrirCadastroPeloLink();
 window.addEventListener("hashchange", abrirCadastroPeloLink);
