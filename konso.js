@@ -153,28 +153,22 @@
   slider.addEventListener('input', hora);
   hora();
 
-  // Planos: preço por máquina pela faixa (todas pagam o valor da faixa); anual = 12 meses com 10% a menos.
-  // Os mesmos números estão na tabela de konso.html#planos e nos termos (seção 3).
-  const PRECO = [59, 58, 57, 56, 55, 54, 53, 52, 51, 50, 48, 47, 46, 45, 44, 43, 42, 41, 40, 39];
-  const plSlider = $('#pl-slider');
-  const brl = (v, cent) => v.toLocaleString('pt-BR', { minimumFractionDigits: cent ? 2 : 0, maximumFractionDigits: 2 });
-  const WA = 'https://wa.me/5511993287070?text=';
-  function plano() {
-    const n = Number(plSlider.value), pm = PRECO[n - 1], mes = n * pm;
-    const ano = Math.round(mes * 12 * 90) / 100;  // em centavos para não errar o arredondamento
-    const maq = n === 1 ? '1 máquina' : `${n} máquinas`;
-    $('#pl-qtd').textContent = maq;
-    $('#pl-mensal').textContent = `R$ ${brl(mes)} por mês`;
-    $('#pl-mensal-txt').textContent = n === 1 ? 'R$ 59 pela máquina.' : `R$ ${pm} por máquina. Todas as máquinas da conta pagam o valor da faixa.`;
-    $('#pl-anual').textContent = `R$ ${brl(ano, true)} por ano`;
-    $('#pl-anual-txt').textContent = n === 1 ? `Equivale a R$ ${brl(ano / 12, true)} por mês.`
-      : `Equivale a R$ ${brl(ano / 12, true)} por mês, ou R$ ${brl(Math.round(pm * 90) / 100, true)} por máquina.`;
-    for (const tipo of ['mensal', 'anual'])
-      $(`#pl-${tipo}-cta`).href = WA + encodeURIComponent(`Olá! Quero o Konso para ${maq}, no plano ${tipo}.`);
-    document.querySelectorAll('.kx-tabela tbody tr').forEach((tr, i) => tr.classList.toggle('is-on', i === n - 1));
+  // Downloads no hero: detecta o sistema do visitante e destaca o botão dele, mantendo os demais visíveis.
+  const dlBox = $('[data-downloads]');
+  if (dlBox) {
+    const plat = (navigator.userAgentData?.platform || '').toLowerCase();
+    const ua = (navigator.userAgent || '').toLowerCase();
+    const np = (navigator.platform || '').toLowerCase();
+    let os = '';
+    if (plat.includes('android') || ua.includes('android')) os = 'android';
+    else if (plat.includes('win') || ua.includes('windows') || np.startsWith('win')) os = 'windows';
+    else if (plat.includes('linux') || (ua.includes('linux') && !ua.includes('android')) || np.includes('linux')) os = 'linux';
+    const match = os && dlBox.querySelector(`[data-dl-os="${os}"]`);
+    if (match) {
+      dlBox.classList.add('has-os');
+      match.classList.add('is-os');
+    }
   }
-  plSlider.addEventListener('input', plano);
-  plano();
 
   // S.03: painéis. Um aberto por vez; a lanterna segue o ponteiro; troca sozinho enquanto ninguém mexe.
   const panels = [...document.querySelectorAll('.kx-panel')];
