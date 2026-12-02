@@ -2055,3 +2055,20 @@ html[data-motion='paused'] .brand-orbit .travel { animation:none; }
   .landing-art .footer a { padding-block:9px; }
   .footer-setores { grid-column:1 / -1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px 24px; margin-top:12px; padding-top:12px; border-top:1px solid #ffffff1f; }
 }
+
+/* Cadastro técnico no topo: visível em toda largura, para o técnico achar no celular */
+.nav-actions .nav-cadastro { display:inline-flex; align-items:center; min-height:40px; padding:8px 16px; border:1px solid #5b5e86; border-radius:999px; color:#eef1ff; white-space:nowrap; }
+.nav-actions .nav-cadastro:hover, .nav-actions .nav-cadastro:focus-visible { border-color:#bfd1f3; background:#2a2a46; }
+@media (max-width: 850px) {
+  .nav-actions, .landing-art .nav-actions { display:flex; margin-left:auto; gap:0; }
+  .nav-actions > a:not(.nav-cadastro) { display:none; }
+}
+@media (max-width: 430px) {
+  .nav-actions .nav-cadastro { min-height:36px; padding:6px 12px; font-size:12px; }
+  .landing-art .nav>.wrap { gap:10px; }
+}
+@media (max-width: 400px) {
+  /* nome some só aqui: logo + botão + menu não cabem abaixo de 400 px; o nome fica no aria-label */
+  .landing-art .nav .brand { font-size:0; flex-shrink:0; }
+  .landing-art .nav .brand img { width:28px; height:28px; }
+}
