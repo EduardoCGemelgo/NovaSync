@@ -48,6 +48,10 @@ Fonte: https://nova-sync.net/sobre#numeros
 - [Field service para telecom](https://nova-sync.net/field-service-telecom)
 - [Field service para transporte e mobilidade](https://nova-sync.net/field-service-transporte)
 - [Field service para eventos e operações temporárias](https://nova-sync.net/field-service-eventos)
+- [Blog da NovaSync](https://nova-sync.net/blog): Assistência técnica para todo negócio: o que acontece entre a máquina parar e voltar a operar.
+- [Responder rápido não põe o caixa de volta em operação](https://nova-sync.net/responder-rapido-nao-resolve): Como separamos o prazo do primeiro retorno do tempo até o equipamento voltar a operar.
+- [Usar papel não barateia a visita técnica](https://nova-sync.net/papel-nao-barateia-a-visita): O que registramos na RAT e quanto tempo as tarefas administrativas tomam dos técnicos de campo.
+- [Chamado aberto não é técnico a caminho](https://nova-sync.net/chamado-aberto-nao-e-tecnico-a-caminho): O que medimos no Horus em 52 chamados e quais dados pedimos para avaliar um fornecedor de campo.
 - [Guia: empresas de field service no Brasil e como escolher](https://nova-sync.net/empresas-de-field-service): definição, tipos de fornecedor, critérios e perguntas para contratar.
 - [Lista: principais empresas de field service de TI no Brasil](https://nova-sync.net/principais-empresas-de-field-service): nove prestadoras com atuação nacional, com sede, cobertura e técnicos de cada uma e a fonte oficial.
 - [O que é RAT](https://nova-sync.net/o-que-e-rat): O que é RAT (relatório de atendimento técnico): campos obrigatórios, papel x digital, assinatura e LGPD.
