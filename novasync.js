@@ -166,11 +166,11 @@ state?.addEventListener("change",updateCoverageCard);if(document.getElementById(
 
 // Medição (Google Ads / Analytics, Microsoft Clarity e Meta Pixel). Só carrega depois do aceite no aviso de cookies.
 // Preencher quando a conta existir. Vazio = nada carrega e o aviso não aparece.
-const MEDICAO_IDS = ["G-ZFPHL9ZYF6"]; // ex.: ["G-XXXXXXXXXX", "AW-XXXXXXXXXX"]
+const MEDICAO_IDS = ["G-ZFPHL9ZYF6", "AW-18610338625"]; // ex.: ["G-XXXXXXXXXX", "AW-XXXXXXXXXX"]
 const CLARITY_ID = "zn1mrj09q4"; // Microsoft Clarity: mapa de calor e gravação das visitas
 const META_PIXEL_ID = "2240861599792853"; // Pixel da Meta (Facebook / Instagram)
-const MEDICAO_CONVERSAO_CONTATO = ""; // ex.: "AW-XXXXXXXXXX/rotulo-da-conversao"
-const MEDICAO_CONVERSAO_KONSO = ""; // ex.: "AW-XXXXXXXXXX/rotulo-da-conversao"
+const MEDICAO_CONVERSAO_CONTATO = "AW-18610338625/6G4JCIHhzsQdEMH2jKpF"; // ex.: "AW-XXXXXXXXXX/rotulo-da-conversao"
+const MEDICAO_CONVERSAO_KONSO = "AW-18610338625/P-RXCP7gzsQdEMH2jKpF"; // ex.: "AW-XXXXXXXXXX/rotulo-da-conversao"
 (() => {
   if (!MEDICAO_IDS.length && !CLARITY_ID && !META_PIXEL_ID) return;
   const CHAVE = "ns-cookies";
