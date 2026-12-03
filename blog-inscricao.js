@@ -115,6 +115,7 @@
   const titulos = {
     confirmado: 'Inscrição confirmada. Você recebe o próximo texto por e-mail.',
     invalido: 'Este link expirou ou já foi usado.',
+    confirmar: 'Falta um clique para confirmar a inscrição.',
     sair: 'Quer parar de receber os e-mails do blog?',
     cancelado: 'Pronto, você não recebe mais os e-mails do blog.',
   };
@@ -127,32 +128,41 @@
   function mostrar(estado) {
     titulo.textContent = titulos[estado];
     reinscricao.hidden = estado !== 'invalido' && estado !== 'cancelado';
-    formSair.hidden = estado !== 'sair';
+    formSair.hidden = estado !== 'sair' && estado !== 'confirmar';
+    if (acoes[estado]) botaoSair.textContent = acoes[estado].botao;
   }
 
+  // Confirmar e sair pedem um clique: robôs de e-mail abrem links sozinhos.
+  const acoes = {
+    confirmar: { botao: 'Confirmar inscrição', caminho: '/confirmar', espera: 'Confirmando sua inscrição…', fim: 'confirmado', erro: 'Não conseguimos confirmar agora. Tente novamente em instantes.' },
+    sair: { botao: 'Parar de receber', caminho: '/sair', espera: 'Cancelando sua inscrição…', fim: 'cancelado', erro: 'Não conseguimos cancelar agora. Tente novamente em instantes.' },
+  };
   const estado = url.searchParams.get('estado');
   if (!Object.hasOwn(titulos, estado)) {
     location.replace('/blog');
     return;
   }
-  mostrar(estado === 'sair' && !token ? 'invalido' : estado);
-  if (estado !== 'sair' || !token) return;
+  const acao = acoes[estado];
+  mostrar(acao && !token ? 'invalido' : estado);
+  if (!acao || !token) return;
 
   formSair.addEventListener('submit', async event => {
     event.preventDefault();
     if (botaoSair.disabled) return;
     botaoSair.disabled = true;
-    avisar(statusSair, 'Cancelando sua inscrição…');
+    avisar(statusSair, acao.espera);
     try {
-      const { status, result } = await post(api + '/sair', { token });
+      const { status, result } = await post(api + acao.caminho, { token });
       if (status === 200 && result?.ok === true) {
-        url.searchParams.set('estado', 'cancelado');
+        url.searchParams.set('estado', acao.fim);
         history.replaceState(null, '', url);
-        mostrar('cancelado');
+        avisar(statusSair, '');
+        mostrar(acao.fim);
         titulo.focus();
         return;
       }
-      avisar(statusSair, result?.message || 'Não conseguimos cancelar agora. Tente novamente em instantes.', true);
+      if (status === 400) { mostrar('invalido'); return; }
+      avisar(statusSair, result?.message || acao.erro, true);
     } catch (error) {
       avisar(statusSair, error.message, true);
     } finally {
