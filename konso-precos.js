@@ -1,8 +1,8 @@
-/* Preços do Konso: seletor mensal/anual e quantidade de máquinas (1 a 10). */
+/* Preços do Konso: seletor mensal/anual e quantidade de máquinas (1 a 20). */
 (() => {
-  // Mensal por máquina (em R$) conforme a quantidade total da conta (1 a 10 máquinas).
-  const PRECO = [59, 57, 54, 52, 50, 48, 46, 43, 41, 39];
-  const BONUS_POR_MAQ = 10;
+  // Mensal por máquina (em R$) conforme a quantidade total da conta (1 a 20 máquinas).
+  const PRECO = [59, 58, 57, 56, 55, 54, 53, 52, 51, 50, 48, 47, 46, 45, 44, 43, 42, 41, 40, 39];
+  const BONUS_POR_MAQ = 20;
   const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const $ = id => document.getElementById(id);
 
@@ -15,7 +15,7 @@
   if (!slider) return;
 
   function render() {
-    const n = Math.min(10, Math.max(1, Number(slider.value) || 1));
+    const n = Math.min(20, Math.max(1, Number(slider.value) || 1));
     const anual = radios.find(r => r.checked)?.value === 'anual';
     const pmMensal = PRECO[n - 1];
     const totalMensal = n * pmMensal;
@@ -30,7 +30,7 @@
     slider.value = String(n);
     slider.setAttribute('aria-valuetext', `${maq}, ${brl.format(anual ? pmAnual : pmMensal)} por máquina por mês`);
     minus.disabled = n <= 1;
-    plus.disabled = n >= 10;
+    plus.disabled = n >= 20;
 
     $('kp-qty-out').textContent = maq;
     $('kp-unit-out').textContent = anual
@@ -70,7 +70,7 @@
 
   slider.addEventListener('input', render);
   minus.addEventListener('click', () => { slider.value = String(Math.max(1, Number(slider.value) - 1)); render(); });
-  plus.addEventListener('click', () => { slider.value = String(Math.min(10, Number(slider.value) + 1)); render(); });
+  plus.addEventListener('click', () => { slider.value = String(Math.min(20, Number(slider.value) + 1)); render(); });
   radios.forEach(r => r.addEventListener('change', render));
   rows.forEach((tr, i) => {
     tr.addEventListener('click', () => { slider.value = String(i + 1); render(); });

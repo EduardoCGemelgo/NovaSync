@@ -18,7 +18,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="stylesheet" href="novasync.css?v=ab91e219" />
 <link rel="stylesheet" href="horus.css?v=c1dbd98a" />
-<link rel="stylesheet" href="home.css?v=78726207" />
+<link rel="stylesheet" href="home.css?v=20261212" />
 <link rel="stylesheet" href="wow.css?v=c6e85c91" />
     <script src="novasync.js?v=1809cd50" defer></script>
     <link rel="stylesheet" href="technician-form.css?v=c483b78a" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="technician-form.css?v=c483b78a"></noscript>
@@ -29,8 +29,8 @@
 <script src="trava.js?v=92d38dcb" defer></script>
 <script src="mapa-ufs.js?v=0f879bdd" defer></script>
 <script src="despacho.js?v=a4422034" defer></script>
-<script src="home.js?v=5b99956d" defer></script>
-<script src="sidenav.js?v=20261202" defer></script>
+<script src="home.js?v=20261211" defer></script>
+<script src="sidenav.js?v=20261211" defer></script>
 <script src="wow.js?v=bf684344" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -168,64 +168,37 @@
       }
     },
     {
-      "@type": "FAQPage",
-      "@id": "https://nova-sync.net/#faq",
-      "mainEntity": [
+      "@type": "SoftwareApplication",
+      "@id": "https://nova-sync.net/#konso-app",
+      "name": "Konso",
+      "url": "https://nova-sync.net/#konso",
+      "installUrl": "https://konso.nova-sync.net/konso/console/cadastro",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Windows, Linux, Android",
+      "inLanguage": "pt-BR",
+      "description": "Programa de monitoramento e assistência técnica para máquinas Windows, Linux e Android, com plano Grátis (até 3 máquinas) e Plano por máquina (1 a 20 máquinas) com histórico, análise de IA, probabilidade de falha, chamados integrados e bônus de 20 créditos por máquina por mês.",
+      "image": "https://nova-sync.net/midia/og-konso.jpg",
+      "author": { "@id": "https://nova-sync.net/#org" },
+      "offers": [
         {
-          "@type": "Question",
-          "name": "O que preciso informar para solicitar atendimento?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Local, prazo desejado, equipamentos e o que precisa ser feito. Com isso a equipe confirma se atende e combina a visita."
-          }
+          "@type": "Offer",
+          "name": "Konso Grátis",
+          "description": "Monitoramento ao vivo de até 3 máquinas (leitura a cada 10 minutos), situação atual e compra de créditos para chamados avulsos.",
+          "price": "0.00",
+          "priceCurrency": "BRL",
+          "availability": "https://schema.org/InStock",
+          "url": "https://konso.nova-sync.net/konso/console/cadastro"
         },
         {
-          "@type": "Question",
-          "name": "Qual é o prazo para ter um técnico no local?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Depende do serviço, da região e de haver técnico disponível. Diga o que precisa e a equipe confirma o dia e o horário."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Como acompanho o que foi feito?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Pelo Horus você vê o técnico designado, o status e as evidências. No fim, o relatório do atendimento reúne o que foi feito na visita, as fotos e o que ficou pendente."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Posso contratar uma demanda pontual?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sim. Atendemos chamado avulso, contrato recorrente e projeto temporário, como ativação, evento e desmobilização."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "E se o técnico precisar voltar?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "O técnico registra o motivo e o que ficou pendente, como uma peça que ainda não chegou. A nova visita é combinada com o responsável."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Como funcionam os créditos?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "1 crédito vale R$ 1; no pacote, 1.000 créditos saem por R$ 950. O atendimento à distância custa 50 créditos e a visita no local, 400, com deslocamento incluso. Caso não resolvido: R$ 0. Desde a primeira máquina, o plano dá 20 créditos por máquina, por mês. O crédito do plano vale 6 meses; o comprado, 12."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "O que o Konso lê na minha máquina?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "O Konso lê o estado da máquina: rede, disco, impressora, temperatura e aparelhos USB."
-          }
+          "@type": "AggregateOffer",
+          "name": "Konso Plano por máquina (mensal)",
+          "description": "De 1 a 20 máquinas: R$ 59,00 a R$ 39,00 por máquina por mês pela quantidade total da conta, com 10% de desconto no anual, histórico, análise de IA, probabilidade de falha, chamados integrados e bônus de 20 créditos por máquina por mês.",
+          "lowPrice": "39.00",
+          "highPrice": "59.00",
+          "priceCurrency": "BRL",
+          "offerCount": 20,
+          "availability": "https://schema.org/InStock",
+          "url": "https://konso.nova-sync.net/konso/console/cadastro"
         }
       ]
     },
@@ -290,7 +263,7 @@
           ><img src="logo-star.png" alt="" width="36" height="36" />NovaSync</a
         >
         <nav class="nav-links" aria-label="Navegação principal">
-          <a href="#custo">Custo da parada</a><a href="/como-funciona">Como funciona</a><a href="#horus">Konso e Horus</a><a href="/konso-precos">Preços</a><a href="/cobertura">Cobertura</a><a href="#parceiros">Marcas</a><a href="/faq">FAQ</a><a href="/contato">Contato</a>
+          <a href="#custo">Custo da parada</a><a href="#como-funciona">Como funciona</a><a href="#konso">Konso</a><a href="#horus">Horus</a><a href="#precos">Preços</a><a href="#cobertura">Cobertura</a><a href="#parceiros">Marcas</a><a href="#faq">FAQ</a><a href="#contato">Contato</a>
         </nav>
         <div class="nav-actions">
           <a href="#cadastro" data-technician class="nav-tecnico" aria-label="Sou técnico: cadastro de técnico parceiro">Sou técnico</a
@@ -313,7 +286,7 @@
         aria-label="Navegação mobile"
         hidden
       >
-        <a href="#custo">Custo da parada</a><a href="/como-funciona">Como funciona</a><a href="#horus">Konso e Horus</a><a href="/konso-precos">Preços</a><a href="/cobertura">Cobertura</a><a href="#parceiros">Marcas</a><a href="/faq">FAQ</a><a href="/contato">Contato</a><a href="https://app.nova-sync.net">Área do cliente </a><a href="/diagnostico">Fazer o diagnóstico </a>
+        <a href="#custo">Custo da parada</a><a href="#como-funciona">Como funciona</a><a href="#konso">Konso</a><a href="#horus">Horus</a><a href="#precos">Preços</a><a href="#cobertura">Cobertura</a><a href="#parceiros">Marcas</a><a href="#faq">FAQ</a><a href="#contato">Contato</a><a href="https://app.nova-sync.net">Área do cliente </a><a href="/diagnostico">Fazer o diagnóstico </a>
       </nav>
     </header>
     <main id="conteudo">
@@ -324,6 +297,24 @@
           <div class="hm-top-copy">
             <h1 id="hero-title"><span>Máquina parada custa caro.</span> <em>O Konso avisa antes de parar.</em></h1>
             <p class="hero-copy">O Konso vigia cada máquina, de dia e de noite.</p>
+            <div id="baixar" class="hm-dl" data-downloads role="group" aria-label="Baixar o Konso">
+              <a class="hm-dl-btn" data-dl-os="windows" href="https://konso.nova-sync.net/konso/console/baixar/windows">
+                <span class="hm-dl-badge">Seu sistema</span>
+                <span class="hm-dl-top"><svg class="hm-dl-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 4.5 11.2 3.3V11.3H3V4.5ZM12.4 3.1 21 2V11.3H12.4V3.1ZM3 12.6H11.2V20.7L3 19.5V12.6ZM12.4 12.6H21V22L12.4 20.8V12.6Z"/></svg>Windows</span>
+                <span class="hm-dl-sub">Baixar instalador</span>
+              </a>
+              <a class="hm-dl-btn" data-dl-os="linux" href="https://konso.nova-sync.net/konso/console/baixar/linux">
+                <span class="hm-dl-badge">Seu sistema</span>
+                <span class="hm-dl-top"><svg class="hm-dl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7.5 10 10.5 12.5 7.5 15M12.5 15H16.5"/></svg>Linux</span>
+                <span class="hm-dl-sub">Baixar instalador</span>
+              </a>
+              <a class="hm-dl-btn" data-dl-os="android" href="https://konso.nova-sync.net/konso/console/android">
+                <span class="hm-dl-badge">Seu sistema</span>
+                <span class="hm-dl-top"><svg class="hm-dl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18H13.5"/></svg>Android</span>
+                <span class="hm-dl-sub">App e QR</span>
+              </a>
+            </div>
+            <p class="hm-dl-note">Grátis para até 3 máquinas. <a href="https://konso.nova-sync.net/konso/console/cadastro">Criar conta grátis</a> · <a href="https://konso.nova-sync.net/konso/console/">Entrar no Konso</a></p>
             <div class="hm-paths">
               <div class="hm-path">
                 <small>Loja, clínica, farmácia, escritório</small>
@@ -355,26 +346,26 @@
         <div class="hm-story">
           <div class="hm-story-stick">
             <div class="hm-beat hm-s1 is-on" style="--fx:62%; --dx:5%">
-              <img src="midia/drama-banco.webp" width="1920" height="1072" alt="Caixa eletrônico com a tela em alerta vermelho numa agência vazia, de madrugada" />
+              <img src="midia/drama-banco.webp" width="1920" height="1072" alt="Caixa eletrônico com a tela em alerta vermelho numa agência vazia, de madrugada" loading="lazy" decoding="async" />
               <p><span class="hm-when"><i></i>03:47 · Agência bancária</span>O caixa eletrônico parou.</p>
             </div>
             <div class="hm-beat hm-s2" style="--fx:70%; --dx:-4%">
-              <img src="midia/setor-saude-hero.webp" width="2048" height="1144" alt="Recepção de uma clínica à noite, com o computador ligado e um alerta vermelho ao fundo" />
+              <img src="midia/setor-saude-hero.webp" width="2048" height="1144" alt="Recepção de uma clínica à noite, com o computador ligado e um alerta vermelho ao fundo" loading="lazy" decoding="async" />
               <p><span class="hm-when"><i></i>22:14 · Clínica</span>O computador da recepção saiu do ar.</p>
             </div>
             <div class="hm-beat hm-s3" style="--fx:30%; --dx:4%">
-              <img src="midia/setor-transporte-hero.webp" width="2048" height="1144" alt="Centro de distribuição à noite, com a bancada dos coletores de dados sob uma luz vermelha" />
+              <img src="midia/setor-transporte-hero.webp" width="2048" height="1144" alt="Centro de distribuição à noite, com a bancada dos coletores de dados sob uma luz vermelha" loading="lazy" decoding="async" />
               <p><span class="hm-when"><i></i>05:30 · Centro de distribuição</span>Os coletores<br /><em>saíram do ar.</em></p>
             </div>
             <div class="hm-beat hm-term" style="--fx:70%">
-              <img src="midia/drama-loja.webp" width="2200" height="1237" alt="Maquininha de cartão no balcão da loja com a tela Offline" />
+              <img src="midia/drama-loja.webp" width="2200" height="1237" alt="Maquininha de cartão no balcão da loja com a tela Offline" loading="lazy" decoding="async" />
               <p><span class="hm-when"><i></i>07:58 · Loja</span>A loja abre em dois minutos.<br /><em>A maquininha, não.</em></p>
             </div>
             <div class="hm-beat hm-here" style="--fx:46%">
-              <img src="midia/home-hero.webp" width="2048" height="1144" alt="Técnico caminhando com a maleta até uma loja ainda fechada, ao amanhecer" />
+              <img src="midia/home-hero.webp" width="2048" height="1144" alt="Técnico caminhando com a maleta até uma loja ainda fechada, ao amanhecer" loading="lazy" decoding="async" />
               <p><span class="hm-when"><i></i>Konso · vigia 24 × 7</span>O Konso já tinha avisado.</p>
               <small>Ele lê cada máquina a cada 10 minutos e avisa antes de a loja abrir.</small>
-              <a class="button ghost" href="/konso">Ver como o Konso vigia</a>
+              <a class="button ghost" href="#konso">Conhecer o Konso</a>
             </div>
             <div class="hm-wall" aria-hidden="true"></div>
           </div>
@@ -495,18 +486,18 @@
         <!-- Duas telas, uma por produto. A troca usa o corte "parede" do trailer (home.js, mesma função cut). -->
         <div class="hm-story hk-story">
           <div class="hm-story-stick">
-            <article class="hm-beat hk-beat hk-konso" style="--fx:70%; --dx:3%" aria-labelledby="konso-title">
-              <img src="midia/konso-noite.webp" width="2048" height="1143" alt="Corredor de servidores de madrugada, com um rack em alerta vermelho e a lua cheia na janela" loading="lazy" />
+            <article id="konso" class="hm-beat hk-beat hk-konso" style="--fx:97%; --dx:3%" aria-labelledby="konso-title">
+              <img src="midia/kx-hero-noite.webp" width="2048" height="1153" alt="Loja fechada de madrugada, com o totem de autoatendimento acendendo uma luz vermelha" loading="lazy" />
               <h2 id="konso-title">Deu problema.<br /><em>O Konso mostra onde olhar.</em></h2>
               <svg class="hk-wm" viewBox="-3 -3 418 66" role="img" aria-label="Konso"><use href="#konso-mark"/></svg>
               <div class="hk-copy">
                 <p class="hk-onde">Roda em Windows, Android e Linux.</p>
-                <div class="horus-actions"><a class="button primary" href="/konso">Conhecer o Konso</a><a class="button ghost" href="/konso#baixar">Baixar o Konso</a></div>
+                <div class="horus-actions"><a class="button primary" href="#precos">Ver preços</a><a class="button ghost" href="#baixar">Baixar o Konso</a></div>
               </div>
               <button type="button" class="hk-go hk-go-next" data-hk-go="1"><span>Horus</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
             </article>
-            <article class="hm-beat hk-beat hk-horus" style="--fx:80%; --dx:-3%" aria-labelledby="horus-title">
-              <img src="midia/konso-amanhecer.webp" width="2048" height="1143" alt="O mesmo corredor ao amanhecer, com o técnico conferindo o chamado no tablet" loading="lazy" />
+            <article class="hm-beat hk-beat hk-horus" style="--fx:90%; --dx:-3%" aria-labelledby="horus-title">
+              <img src="midia/kx-amanhecer.webp" width="2048" height="1153" alt="A mesma loja ao amanhecer, com o técnico conferindo o chamado no tablet ao lado do totem" loading="lazy" />
               <h2 id="horus-title">Cada chamado.<br /><em>Em um só lugar.</em></h2>
                 <svg class="horus-mark" viewBox="-3 -3 489 66" role="img" aria-label="Horus">
                   <g fill="none" stroke="currentColor" stroke-width="5">
@@ -528,53 +519,63 @@
       </section>
       <section id="precos" class="hm-preco" aria-labelledby="precos-title">
         <div class="pc-head">
-          <h2 id="precos-title">Preço aberto até 20 máquinas.</h2>
-          <div class="pc-cta"><p>Escolha a quantidade. O preço por máquina cai conforme o número de máquinas.</p><a id="pc-cta" class="button primary" href="https://wa.me/5511993287070?text=Ol%C3%A1.%20Quero%20o%20Konso%20para%203%20m%C3%A1quinas%2C%20no%20plano%20mensal.">Quero este plano</a></div>
+          <h2 id="precos-title">Comece grátis. Pague por máquina quando precisar.</h2>
+          <div class="pc-cta"><p>Até 3 máquinas ao vivo por R$ 0,00. No Plano por máquina (1 a 20), todas caem na mesma faixa.</p><a id="pc-cta" class="button primary" href="https://konso.nova-sync.net/konso/console/cadastro">Quero este plano</a><a class="hm-page-link" href="/konso-precos">Ver tabela completa</a></div>
         </div>
         <article class="pc-plano" aria-labelledby="plano-aberto">
-          <header class="pc-h"><h3 id="plano-aberto">Plano aberto</h3><small>1 a 20 máquinas</small></header>
+          <header class="pc-h"><h3 id="plano-aberto">Simulador · Plano por máquina</h3><small>1 a 20 máquinas</small></header>
           <div class="pc-calc" id="plano-calc">
             <div class="pc-in">
-              <fieldset class="pc-nums"><legend>Quantas máquinas?</legend><div class="pc-qty"><div class="pc-top"><output id="pc-n-out" for="pc-n"><b>3</b> máquinas</output><a class="pc-mais" href="/pos-venda">21+ máquinas: sob medida</a></div><button type="button" id="pc-minus" aria-label="Menos uma máquina">−</button><input type="range" id="pc-n" name="pc-n" min="1" max="20" step="1" value="3" aria-label="Quantidade de máquinas" /><button type="button" id="pc-plus" aria-label="Mais uma máquina">+</button></div></fieldset>
+              <fieldset class="pc-nums"><legend>Quantas máquinas?</legend><div class="pc-qty"><div class="pc-top"><output id="pc-n-out" for="pc-n"><b>3</b> máquinas</output><a class="pc-mais" href="/pos-venda">21+ máquinas: sob proposta</a></div><button type="button" id="pc-minus" aria-label="Menos uma máquina">−</button><input type="range" id="pc-n" name="pc-n" min="1" max="20" step="1" value="3" aria-label="Quantidade de máquinas" /><button type="button" id="pc-plus" aria-label="Mais uma máquina">+</button></div></fieldset>
               <fieldset class="pc-per"><legend>Cobrança</legend><div><label><input type="radio" name="pc-p" value="m" checked /><span>Mensal</span></label><label><input type="radio" name="pc-p" value="a" /><span>Anual · 10% a menos</span></label></div></fieldset>
             </div>
             <dl class="pc-out" aria-live="polite">
               <div class="pc-big"><dt>Por máquina, por mês</dt><dd id="pc-unit">R$&nbsp;57</dd></div>
-              <div><dt id="pc-total-l">Total por mês</dt><dd id="pc-total">R$&nbsp;171,00</dd><small id="pc-total-s">3 máquinas × R$&nbsp;57</small></div>
-              <div><dt>Créditos inclusos</dt><dd id="pc-cred">60 por mês</dd><small>20 por máquina</small></div>
+              <div><dt id="pc-total-l">Total por mês</dt><dd id="pc-total">R$&nbsp;171,00/mês</dd><small id="pc-total-s">3 máquinas × R$&nbsp;57</small></div>
+              <div><dt>Bônus de créditos</dt><dd id="pc-cred">60 créditos</dd><small>20 por máquina/mês</small></div>
             </dl>
           </div>
         </article>
-        <div class="pc-pe">
-          <article class="pc-medida" aria-labelledby="plano-medida">
-            <header class="pc-h"><h3 id="plano-medida">Sob medida</h3><small>21 máquinas ou mais</small></header>
-            <p>Total mensal fechado, chamados inclusos.</p>
+
+        <div class="pc-cards">
+          <article class="pc-card" aria-labelledby="plano-gratis-titulo">
+            <div class="pc-card-top"><small>Até 3 máquinas</small></div>
+            <h3 id="plano-gratis-titulo">Grátis</h3>
+            <p class="pc-card-price"><strong>R$ 0,00</strong><span>por mês · sem limite de tempo</span></p>
+            <ul class="pc-card-list">
+              <li>Monitoramento ao vivo (leitura a cada 10 min)</li>
+              <li>Situação atual e compra de créditos avulsos</li>
+              <li class="is-off">Sem histórico, análise de IA nem bônus de créditos</li>
+            </ul>
+            <a class="button ghost" href="https://konso.nova-sync.net/konso/console/cadastro">Começar grátis</a>
+          </article>
+
+          <article class="pc-card is-featured" aria-labelledby="plano-maquina-titulo">
+            <div class="pc-card-top"><small>1 a 20 máquinas</small><span>Mensal ou anual</span></div>
+            <h3 id="plano-maquina-titulo">Plano por máquina</h3>
+            <p class="pc-card-price"><strong id="pc-card-price">R$ 57,00</strong><span id="pc-card-per">por máquina, por mês</span></p>
+            <p class="pc-card-sub" id="pc-card-total">Total para 3 máquinas: R$ 171,00/mês · <span id="pc-card-bonus">60 créditos/mês</span></p>
+            <ul class="pc-card-list">
+              <li>Tudo do Grátis + histórico de leituras e eventos</li>
+              <li>Análise de IA, probabilidade de falha e chamados integrados</li>
+              <li>Bônus de 20 créditos por máquina por mês (−10% no anual)</li>
+            </ul>
+            <a class="button primary" href="https://konso.nova-sync.net/konso/console/cadastro">Contratar no Konso</a>
+          </article>
+
+          <article class="pc-card" aria-labelledby="plano-medida">
+            <div class="pc-card-top"><small>21 máquinas ou mais</small></div>
+            <h3 id="plano-medida">Sob proposta</h3>
+            <p class="pc-card-price"><strong>Sob medida</strong><span>redes, integradores e fabricantes</span></p>
+            <ul class="pc-card-list">
+              <li>Tudo do Plano por máquina</li>
+              <li>Valor mensal fechado e prazos em contrato</li>
+              <li>Opção de pós-venda completo com a NovaSync</li>
+            </ul>
             <a class="button ghost" href="/pos-venda">Montar o meu pós-venda</a>
           </article>
-          <article class="pc-cred" aria-labelledby="plano-creditos">
-            <header class="pc-h"><h3 id="plano-creditos">Créditos</h3></header>
-            <dl class="pc-cells">
-              <div><dt>1 crédito</dt><dd>R$&nbsp;1</dd><small>1.000 por R$&nbsp;950</small></div>
-              <div><dt>À distância</dt><dd>50 créditos</dd></div>
-              <div><dt>Visita no local</dt><dd>400 créditos</dd><small>Deslocamento incluso</small></div>
-              <div><dt>Não resolvido</dt><dd>R$&nbsp;0</dd></div>
-            </dl>
-          </article>
         </div>
-        <p class="hm-fino">Cartão, mensal ou anual, sem multa para cancelar (vale no fim do ciclo pago); o crédito do plano vale 6 meses e o comprado, 12. <a href="/termos-plano-aberto">Termos de uso</a></p>
-      </section>
 
-      <section id="depois" class="hm-depois" aria-labelledby="depois-title">
-        <img class="hm-depois-img" src="midia/setor-varejo-win.webp" width="1600" height="1986" alt="Técnico configurando o computador do caixa de uma loja" loading="lazy" />
-        <h2 id="depois-title">Comece com uma máquina.</h2>
-        <div class="hm-depois-passos">
-          <ol class="hm-passos">
-            <li><span>01</span><h3>Contrata</h3><p>Fala com a gente pelo WhatsApp e escolhe as máquinas.</p></li>
-            <li><span>02</span><h3>Recebe o código</h3><p>A equipe manda pelo WhatsApp.</p></li>
-            <li><span>03</span><h3>Instala</h3><p>Em Windows, Android ou Linux.</p></li>
-            <li><span>04</span><h3>Primeira leitura</h3><p>Em até 10 minutos, no Konso.</p></li>
-          </ol>
-        </div>
       </section>
 
       <section id="cobertura" class="dp hm-cob" aria-labelledby="dp-title">
@@ -635,19 +636,19 @@
         </div>
         <div class="pw-marquee">
           <ul class="pw-logos" aria-label="Marcas atendidas">
-              <li><img src="midia/marcas/sirio-libanes.svg" alt="Hospital Sírio-Libanês" width="567" height="136" style="--h:33" /></li>
-              <li><img src="midia/marcas/unimed.svg?v=corte" alt="Unimed" width="1070" height="144" style="--h:25" /></li>
-              <li><img src="midia/marcas/sicoob.svg" alt="Sicoob" width="500" height="111" style="--h:32" /></li>
-              <li><img src="midia/marcas/sicredi.svg" alt="Sicredi" width="500" height="118" style="--h:33" /></li>
-              <li><img src="midia/marcas/western-union.svg" alt="Western Union" width="300" height="70" style="--h:33" /></li>
-              <li><img src="midia/marcas/honda.svg" alt="Honda" width="300" height="68" style="--h:32" /></li>
-              <li><img src="midia/marcas/energisa.svg" alt="Energisa" width="1000" height="326" style="--h:39" /></li>
-              <li><img src="midia/marcas/fpt-industrial.png?v=corte" alt="FPT Industrial" width="1007" height="287" style="--h:36" /></li>
-              <li><img src="midia/marcas/nespresso.svg" alt="Nespresso" width="408" height="74" style="--h:29" /></li>
-              <li><img src="midia/marcas/grazziotin.png?v=corte" alt="Grazziotin" width="348" height="94" style="--h:35" /></li>
-              <li><img src="midia/marcas/pormenos.png?v=corte" alt="Pormenos" width="363" height="119" style="--h:39" /></li>
-              <li><img src="melhoretec-logo-white-dark.png?v=corte" alt="Melhoretec" width="774" height="399" style="--h:49" /></li>
-              <li><img src="novalogi-logo-white-dark.png?v=corte" alt="Novalogi" width="467" height="561" style="--h:52" /></li>
+              <li><img src="midia/marcas/sirio-libanes.svg" alt="Hospital Sírio-Libanês" width="567" height="136" style="--h:33" loading="lazy" /></li>
+              <li><img src="midia/marcas/unimed.svg?v=corte" alt="Unimed" width="1070" height="144" style="--h:25" loading="lazy" /></li>
+              <li><img src="midia/marcas/sicoob.svg" alt="Sicoob" width="500" height="111" style="--h:32" loading="lazy" /></li>
+              <li><img src="midia/marcas/sicredi.svg" alt="Sicredi" width="500" height="118" style="--h:33" loading="lazy" /></li>
+              <li><img src="midia/marcas/western-union.svg" alt="Western Union" width="300" height="70" style="--h:33" loading="lazy" /></li>
+              <li><img src="midia/marcas/honda.svg" alt="Honda" width="300" height="68" style="--h:32" loading="lazy" /></li>
+              <li><img src="midia/marcas/energisa.svg" alt="Energisa" width="1000" height="326" style="--h:39" loading="lazy" /></li>
+              <li><img src="midia/marcas/fpt-industrial.png?v=corte" alt="FPT Industrial" width="1007" height="287" style="--h:36" loading="lazy" /></li>
+              <li><img src="midia/marcas/nespresso.svg" alt="Nespresso" width="408" height="74" style="--h:29" loading="lazy" /></li>
+              <li><img src="midia/marcas/grazziotin.png?v=corte" alt="Grazziotin" width="348" height="94" style="--h:35" loading="lazy" /></li>
+              <li><img src="midia/marcas/pormenos.png?v=corte" alt="Pormenos" width="363" height="119" style="--h:39" loading="lazy" /></li>
+              <li><img src="melhoretec-logo-white-dark.png?v=corte" alt="Melhoretec" width="774" height="399" style="--h:49" loading="lazy" /></li>
+              <li><img src="novalogi-logo-white-dark.png?v=corte" alt="Novalogi" width="467" height="561" style="--h:52" loading="lazy" /></li>
           </ul>
         </div>
       </section>
@@ -662,49 +663,28 @@
         </div>
         <div>
           <details>
-            <summary>
-              <h3 class="faq-q">O que preciso informar para solicitar atendimento?</h3>
-            </summary>
-            <p>
-              Local, prazo desejado, equipamentos e o que precisa ser feito. Com isso a equipe confirma se atende e combina a visita.
-            </p>
-          </details>
-          <details>
             <summary><h3 class="faq-q">Qual é o prazo para ter um técnico no local?</h3></summary>
             <p>
               Depende do serviço, da região e de haver técnico disponível. Diga o que precisa e a equipe confirma o dia e o horário.
             </p>
           </details>
           <details>
-            <summary><h3 class="faq-q">Como acompanho o que foi feito?</h3></summary>
-            <p>
-              Pelo Horus você vê o técnico designado, o status e as evidências. No fim, o relatório do atendimento reúne o que foi feito na visita, as fotos e o que ficou pendente.
-            </p>
+            <summary><h3 class="faq-q">Como o Konso é instalado?</h3></summary>
+            <p>Crie sua conta grátis, baixe o instalador para Windows, Linux ou Android no topo desta página e use o código da conta na instalação. Com duplo clique e permissão de administrador uma vez, o Konso já começa a ler e se atualiza sozinho, com pacote assinado.</p>
           </details>
           <details>
-            <summary><h3 class="faq-q">Posso contratar uma demanda pontual?</h3></summary>
-            <p>
-              Sim. Atendemos chamado avulso, contrato recorrente e projeto temporário, como ativação, evento e desmobilização.
-            </p>
+            <summary><h3 class="faq-q">Quem resolve o problema?</h3></summary>
+            <p>O que tem solução conhecida, o Konso resolve à distância. O que pede alguém no local, a NovaSync atende com um técnico da região. Você decide quando pedir.</p>
           </details>
           <details>
-            <summary><h3 class="faq-q">E se o técnico precisar voltar?</h3></summary>
-            <p>
-              O técnico registra o motivo e o que ficou pendente, como uma peça que ainda não chegou. A nova visita é combinada com o responsável.
-            </p>
+            <summary><h3 class="faq-q">Quanto custa o Konso e como funciona a cobrança por máquina?</h3></summary>
+            <p>O plano Grátis custa R$ 0,00 para monitoramento ao vivo de até 3 máquinas. No Plano por máquina (1 a 20 máquinas), a conta inteira cai na faixa pela quantidade total: de R$ 59,00 por máquina por mês com 1 máquina a R$ 39,00 por máquina por mês com 20, com 10% de desconto no anual, histórico, análise de IA, probabilidade de falha, chamados integrados e bônus de 20 créditos por máquina por mês. Acima de 20 máquinas, fale com a NovaSync.</p>
           </details>
           <details>
             <summary><h3 class="faq-q">Como funcionam os créditos?</h3></summary>
-            <p>
-              1 crédito vale R$ 1; no pacote, 1.000 créditos saem por R$ 950. O atendimento à distância custa 50 créditos e a visita no local, 400, com deslocamento incluso. Caso não resolvido: R$ 0. Desde a primeira máquina, o plano dá 20 créditos por máquina, por mês. O crédito do plano vale 6 meses; o comprado, 12.
-            </p>
+            <p>Cada crédito vale R$ 1,00. O pacote de 350 créditos custa R$ 350,00. No cartão, 1.000 créditos custam R$ 1.000,00 e 3.000 custam R$ 3.000,00. No Pix, esses dois pacotes têm 5% de desconto e saem por R$ 950,00 e R$ 2.850,00, respectivamente. O atendimento remoto custa 50 créditos e a visita técnica, 400 créditos, com deslocamento incluso. Se o caso não for resolvido, o custo é R$ 0,00. O Plano por máquina dá 20 créditos de bônus por máquina por mês. Os créditos do plano valem 6 meses e os comprados, 12 meses.</p>
           </details>
-          <details>
-            <summary><h3 class="faq-q">O que o Konso lê na minha máquina?</h3></summary>
-            <p>
-              O Konso lê o estado da máquina: rede, disco, impressora, temperatura e aparelhos USB.
-            </p>
-          </details>
+          <a class="hm-page-link" href="/perguntas-frequentes">Ver todas as perguntas</a>
         </div>
       </section>
       <section id="contato" class="contact night" aria-labelledby="contato-title">
@@ -741,7 +721,7 @@
         <footer class="footer" role="contentinfo">
           <div class="wrap">
             <span>© 2026 NovaSync · Operação em campo. Em sincronia.</span>
-            <nav class="footer-links" aria-label="Institucional"><a href="/empresas-de-field-service">Guia de field service</a
+            <nav class="footer-links" aria-label="Institucional"><a href="/konso-precos">Preços do Konso</a><a href="/perguntas-frequentes">Perguntas frequentes</a><a href="/empresas-de-field-service">Guia de field service</a
             ><a href="/pos-venda">Pós-venda para empresas</a
             ><a href="/sobre">Quem somos</a
             ><a href="https://www.linkedin.com/company/novasyncbr/" rel="me noopener">LinkedIn</a

@@ -13,7 +13,7 @@ body.kp { background:#050609; overflow-x:clip; }
 .kp-hero h1 { font-size:clamp(36px,5.6vw,78px); font-weight:600; letter-spacing:-.055em; line-height:1.04; color:#f3eeff; }
 .kp-lead { margin-top:20px; max-width:60ch; color:#b9c2d8; font-size:clamp(15.5px,1.3vw,18px); line-height:1.65; }
 
-/* Simulador (mensal/anual + 1 a 10 máquinas) */
+/* Simulador (mensal/anual + 1 a 20 máquinas) */
 .kp-sim { margin-top:clamp(28px,4vw,44px); padding:clamp(20px,3vw,32px); border:1px solid #303752; border-radius:24px; background:linear-gradient(180deg,#0f1220,#090b13); display:grid; gap:24px; }
 .kp-controls { display:grid; grid-template-columns:auto minmax(0,1fr); gap:20px 36px; align-items:end; }
 .kp-sim fieldset { min-width:0; margin:0; padding:0; border:0; }
@@ -30,7 +30,7 @@ body.kp { background:#050609; overflow-x:clip; }
 .kp-seg-tag { padding:2px 8px; border-radius:99px; background:#4ade8024; color:#7ee0a6; font:700 11px/1.3 ui-monospace,monospace; letter-spacing:.04em; }
 .kp-seg input:checked + span .kp-seg-tag { background:#1014211f; color:#101421; }
 
-/* Seletor de máquinas (1 a 10) */
+/* Seletor de máquinas (1 a 20) */
 .kp-qty-top { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 16px; margin-bottom:8px; }
 .kp-qty-top output { font-size:clamp(22px,2.4vw,30px); font-weight:600; letter-spacing:-.04em; color:#fff; font-variant-numeric:tabular-nums; }
 .kp-qty-unit { color:#d7c5ff; font-size:14px; font-weight:600; font-variant-numeric:tabular-nums; }
@@ -40,7 +40,7 @@ body.kp { background:#050609; overflow-x:clip; }
 .kp-step-btn:disabled { opacity:.35; cursor:default; }
 .kp-step-btn:focus-visible, .kp-qty-row input:focus-visible { outline:3px solid #c0d1f5; outline-offset:3px; }
 .kp-qty-row input[type="range"] { width:100%; height:44px; margin:0; padding:0; border:0; background:transparent; accent-color:#9b83ee; cursor:pointer; }
-.kp-ticks { display:grid; grid-template-columns:repeat(10,1fr); margin-top:4px; padding-inline:56px; color:#8e99b3; font:12px ui-monospace,monospace; text-align:center; }
+.kp-ticks { display:grid; grid-template-columns:repeat(20,1fr); margin-top:4px; padding-inline:56px; color:#8e99b3; font:12px ui-monospace,monospace; text-align:center; }
 .kp-ticks i { font-style:normal; }
 .kp-ticks i.is-on { color:#fff; font-weight:700; }
 
@@ -88,6 +88,8 @@ body.kp { background:#050609; overflow-x:clip; }
 .kp-table-wrap:focus-visible { outline:3px solid #c0d1f5; outline-offset:3px; }
 .kp-table { width:100%; border-collapse:collapse; font-size:14.5px; font-variant-numeric:tabular-nums; }
 .kp-table caption { padding:16px 20px 8px; text-align:left; color:#9da7c0; font:600 12px ui-monospace,monospace; letter-spacing:.12em; text-transform:uppercase; }
+/* ✓ e — já se explicam: a legenda fica só para leitor de tela */
+.kp-comp caption { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .kp-table th, .kp-table td { padding:13px 18px; border-bottom:1px solid #181d2d; vertical-align:middle; }
 .kp-table thead th { color:#c3cde0; font-size:13px; font-weight:600; background:#0d101b; border-bottom-color:#262d42; }
 .kp-table tbody tr:last-child th, .kp-table tbody tr:last-child td { border-bottom:0; }
@@ -127,9 +129,8 @@ body.kp { background:#050609; overflow-x:clip; }
 .kp-note { margin-top:16px; color:#9da7c0; font-size:13.5px; line-height:1.6; max-width:74ch; }
 .kp-note a { color:#d7c5ff; text-decoration:underline; text-underline-offset:3px; }
 
-/* FAQ na página de preços */
-.kp .faq { margin-top:clamp(56px,7vw,92px); }
-.kp .faq details p a { color:#d7c5ff; text-decoration:underline; text-underline-offset:3px; }
+/* Links e espaçamento do contato */
+.kp .contact { margin-top:clamp(56px,7vw,92px); }
 .kp .contact p a { color:#d7c5ff; text-decoration:underline; text-underline-offset:3px; }
 .kp .contact-actions { display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px; }
 
@@ -140,6 +141,7 @@ body.kp { background:#050609; overflow-x:clip; }
 }
 @media (max-width:720px) {
   .kp-totals { grid-template-columns:1fr; }
+  .kp-ticks { display:none; }
   .kp-scroll-hint { display:block; }
   .kp-tiers th:first-child, .kp-comp tbody th { position:sticky; left:0; z-index:1; background:#080a11; }
   .kp-tiers thead th:first-child, .kp-comp thead th:first-child { position:sticky; left:0; z-index:2; background:#0d101b; }
@@ -153,7 +155,6 @@ body.kp { background:#050609; overflow-x:clip; }
   .kp-sim { padding:18px 16px; border-radius:18px; gap:18px; }
   .kp-seg { display:grid; grid-template-columns:1fr 1fr; width:100%; }
   .kp-seg label span { width:100%; padding:8px 10px; font-size:13px; gap:6px; flex-wrap:wrap; text-align:center; }
-  .kp-ticks { padding-inline:48px; font-size:11px; }
   .kp-totals > div { padding:14px 16px; }
   .kp-card { padding:22px 18px; border-radius:18px; }
   .kp-table th, .kp-table td { padding:11px 12px; font-size:13.5px; }

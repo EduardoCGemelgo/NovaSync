@@ -18,10 +18,10 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
     <link rel="stylesheet" href="novasync.css?v=ab91e219" />
     <link rel="stylesheet" href="kx.css?v=20261202" />
-    <link rel="stylesheet" href="konso-precos.css?v=20261202" />
+    <link rel="stylesheet" href="konso-precos.css?v=20261212" />
     <script defer src="novasync.js?v=1809cd50"></script>
-    <script defer src="sidenav.js?v=20261202"></script>
-    <script defer src="konso-precos.js?v=20261202"></script>
+    <script defer src="sidenav.js?v=20261211"></script>
+    <script defer src="konso-precos.js?v=20261212"></script>
     <link rel="canonical" href="https://nova-sync.net/konso-precos" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="NovaSync" />
@@ -55,7 +55,7 @@
           "@type": "BreadcrumbList",
           "itemListElement": [
             { "@type": "ListItem", "position": 1, "name": "NovaSync", "item": "https://nova-sync.net/" },
-            { "@type": "ListItem", "position": 2, "name": "Konso", "item": "https://nova-sync.net/konso" },
+            { "@type": "ListItem", "position": 2, "name": "Konso", "item": "https://nova-sync.net/#konso" },
             { "@type": "ListItem", "position": 3, "name": "Preços do Konso", "item": "https://nova-sync.net/konso-precos" }
           ]
         },
@@ -63,7 +63,7 @@
           "@type": "Product",
           "@id": "https://nova-sync.net/konso-precos#produto",
           "name": "Konso",
-          "description": "Programa de monitoramento e assistência técnica para máquinas Windows, Linux e Android, com plano Grátis (até 3 máquinas) e Plano por máquina (1 a 10 máquinas) com histórico, análise de IA, probabilidade de falha, chamados integrados e bônus de 10 créditos por máquina por mês.",
+          "description": "Programa de monitoramento e assistência técnica para máquinas Windows, Linux e Android, com plano Grátis (até 3 máquinas) e Plano por máquina (1 a 20 máquinas) com histórico, análise de IA, probabilidade de falha, chamados integrados e bônus de 20 créditos por máquina por mês.",
           "image": "https://nova-sync.net/midia/og-konso.jpg",
           "url": "https://nova-sync.net/konso-precos",
           "brand": {
@@ -85,36 +85,25 @@
             {
               "@type": "AggregateOffer",
               "name": "Konso Plano por máquina (mensal)",
-              "description": "De 1 a 10 máquinas: R$ 59,00 a R$ 39,00 por máquina por mês pela quantidade total da conta, com histórico, análise de IA, probabilidade de falha, chamados integrados e bônus de 10 créditos por máquina por mês.",
+              "description": "De 1 a 20 máquinas: R$ 59,00 a R$ 39,00 por máquina por mês pela quantidade total da conta, com histórico, análise de IA, probabilidade de falha, chamados integrados e bônus de 20 créditos por máquina por mês.",
               "lowPrice": "39.00",
               "highPrice": "59.00",
               "priceCurrency": "BRL",
-              "offerCount": 10,
+              "offerCount": 20,
               "availability": "https://schema.org/InStock",
               "url": "https://konso.nova-sync.net/konso/console/cadastro"
             },
             {
               "@type": "AggregateOffer",
               "name": "Konso Plano por máquina (anual)",
-              "description": "10% de desconto com cobrança única por ano: de R$ 637,20/ano (1 máquina) a R$ 4.212,00/ano (10 máquinas).",
+              "description": "10% de desconto com cobrança única por ano: de R$ 637,20/ano (1 máquina) a R$ 8.424,00/ano (20 máquinas).",
               "lowPrice": "637.20",
-              "highPrice": "4212.00",
+              "highPrice": "8424.00",
               "priceCurrency": "BRL",
-              "offerCount": 10,
+              "offerCount": 20,
               "availability": "https://schema.org/InStock",
               "url": "https://konso.nova-sync.net/konso/console/cadastro"
             }
-          ]
-        },
-        {
-          "@type": "FAQPage",
-          "@id": "https://nova-sync.net/konso-precos#faq",
-          "mainEntity": [
-            { "@type": "Question", "name": "O que acontece se eu cancelar o Plano por máquina?", "acceptedAnswer": { "@type": "Answer", "text": "Sua conta volta para o plano Grátis (até 3 máquinas ao vivo), sem perder o cadastro. Não há multa e você pode voltar a contratar quando quiser." } },
-            { "@type": "Question", "name": "Como funciona a cobrança por máquina?", "acceptedAnswer": { "@type": "Answer", "text": "A cobrança é por máquina contratada (de 1 a 10 máquinas). A conta inteira cai na faixa conforme a quantidade total: de R$ 59,00 por máquina com 1 máquina até R$ 39,00 por máquina com 10 máquinas. No plano anual há 10% de desconto, cobrado uma vez por ano." } },
-            { "@type": "Question", "name": "Preciso de CNPJ para contratar?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. O CNPJ é obrigatório para a emissão da nota fiscal de serviço ao contratar o Plano por máquina ou comprar pacotes de créditos pelo Financeiro do Konso." } },
-            { "@type": "Question", "name": "Quais formas de pagamento são aceitas?", "acceptedAnswer": { "@type": "Answer", "text": "Pix ou cartão. Nos pacotes de 1.000 e 3.000 créditos, o pagamento por Pix tem desconto em relação ao cartão." } },
-            { "@type": "Question", "name": "Onde vejo as regras completas do plano aberto?", "acceptedAnswer": { "@type": "Answer", "text": "As regras completas estão disponíveis na página de Termos de uso do plano aberto do Konso em https://nova-sync.net/termos-plano-aberto." } }
           ]
         }
       ]
@@ -129,18 +118,30 @@
           ><img src="logo-star.png" alt="" width="36" height="36" />NovaSync</a
         >
         <nav class="nav-links" aria-label="Navegação principal">
-          <a href="/#custo">Custo da parada</a><a href="/como-funciona">Como funciona</a><a href="/#horus">Konso e Horus</a><a href="/konso-precos" aria-current="page">Preços</a><a href="/cobertura">Cobertura</a><a href="/#parceiros">Marcas</a><a href="#faq">FAQ</a><a href="/contato">Contato</a>
+          <a href="/#custo">Custo da parada</a><a href="/#como-funciona">Como funciona</a><a href="/#konso">Konso</a><a href="/#horus">Horus</a><a href="/konso-precos" aria-current="page">Preços</a><a href="/#cobertura">Cobertura</a><a href="/#parceiros">Marcas</a><a href="/perguntas-frequentes">FAQ</a><a href="/#contato">Contato</a>
         </nav>
         <div class="nav-actions">
           <a href="/#cadastro" class="nav-tecnico" aria-label="Sou técnico: cadastro de técnico parceiro">Sou técnico</a
-          ><a href="https://konso.nova-sync.net">Entrar no Konso </a
-          ><a href="https://konso.nova-sync.net/konso/console/cadastro" class="button primary">Começar grátis </a>
+          ><a href="https://app.nova-sync.net">Área do cliente </a
+          ><a href="/diagnostico" class="button primary">Fazer o diagnóstico </a>
         </div>
-        <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">☰</button>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          ☰
+        </button>
       </div>
-      <nav id="mobile-menu" class="mobile-menu" aria-label="Navegação mobile" hidden>
-        <a href="/#custo">Custo da parada</a><a href="/como-funciona">Como funciona</a><a href="/#horus">Konso e Horus</a><a href="/konso-precos" aria-current="page">Preços</a><a href="/cobertura">Cobertura</a><a href="/#parceiros">Marcas</a><a href="#faq">FAQ</a><a href="/contato">Contato</a><a href="https://konso.nova-sync.net">Entrar no Konso </a
-        ><a href="https://konso.nova-sync.net/konso/console/cadastro">Começar grátis </a>
+      <nav
+        id="mobile-menu"
+        class="mobile-menu"
+        aria-label="Navegação mobile"
+        hidden
+      >
+        <a href="/#custo">Custo da parada</a><a href="/#como-funciona">Como funciona</a><a href="/#konso">Konso</a><a href="/#horus">Horus</a><a href="/konso-precos" aria-current="page">Preços</a><a href="/#cobertura">Cobertura</a><a href="/#parceiros">Marcas</a><a href="/perguntas-frequentes">FAQ</a><a href="/#contato">Contato</a><a href="https://app.nova-sync.net">Área do cliente </a><a href="/diagnostico">Fazer o diagnóstico </a>
       </nav>
     </header>
 
@@ -148,12 +149,12 @@
       <!-- Planos e simulador -->
       <section id="planos" class="kp-hero wrap" aria-labelledby="kp-title">
         <nav class="kp-crumb" aria-label="Caminho">
-          <a href="/">NovaSync</a><span aria-hidden="true">/</span><a href="/konso">Konso</a><span aria-hidden="true">/</span><span aria-current="page">Preços</span>
+          <a href="/">NovaSync</a><span aria-hidden="true">/</span><a href="/#konso">Konso</a><span aria-hidden="true">/</span><span aria-current="page">Preços</span>
         </nav>
         <div class="kp-hero-head">
-          <p class="eyebrow">Konso · Planos e preços</p>
-          <h1 id="kp-title">Comece grátis.<br /><span class="kx-grad">Pague por máquina quando precisar de mais.</span></h1>
-          <p class="kp-lead">Até 3 máquinas monitoradas ao vivo por R$ 0,00. Quando precisar de histórico, análise de IA, probabilidade de falha, chamados integrados e bônus de créditos, contrate de 1 a 10 máquinas.</p>
+          <p class="eyebrow">Planos e créditos</p>
+          <h1 id="kp-title">Preços do Konso</h1>
+          <p class="kp-lead">Até 3 máquinas monitoradas ao vivo por R$ 0,00. Quando precisar de histórico, análise de IA, probabilidade de falha, chamados integrados e bônus de créditos, contrate de 1 a 20 máquinas.</p>
         </div>
 
         <div class="kp-sim" aria-label="Simulador do Plano por máquina">
@@ -166,34 +167,34 @@
               </div>
             </fieldset>
             <fieldset>
-              <legend>Quantidade de máquinas (1 a 10)</legend>
+              <legend>Quantidade de máquinas (1 a 20)</legend>
               <div class="kp-qty-top">
                 <output id="kp-qty-out" for="kp-qty">3 máquinas</output>
-                <span id="kp-unit-out" class="kp-qty-unit">R$ 54,00 por máquina/mês no mensal</span>
+                <span id="kp-unit-out" class="kp-qty-unit">R$ 57,00 por máquina/mês no mensal</span>
               </div>
               <div class="kp-qty-row">
                 <button type="button" id="kp-minus" class="kp-step-btn" aria-label="Menos uma máquina">−</button>
-                <input type="range" id="kp-qty" min="1" max="10" step="1" value="3" aria-label="Quantidade de máquinas" aria-describedby="kp-unit-out" />
+                <input type="range" id="kp-qty" min="1" max="20" step="1" value="3" aria-label="Quantidade de máquinas" aria-describedby="kp-unit-out" />
                 <button type="button" id="kp-plus" class="kp-step-btn" aria-label="Mais uma máquina">+</button>
               </div>
-              <span class="kp-ticks" aria-hidden="true"><i>1</i><i>2</i><i class="is-on">3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i></span>
+              <span class="kp-ticks" aria-hidden="true"><i>1</i><i>2</i><i class="is-on">3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i><i>15</i><i>16</i><i>17</i><i>18</i><i>19</i><i>20</i></span>
             </fieldset>
           </div>
           <dl class="kp-totals" aria-live="polite">
             <div id="kp-box-mes" class="is-active">
               <dt>Total do mês</dt>
-              <dd id="kp-tot-mes">R$ 162,00</dd>
-              <small id="kp-tot-mes-sub">3 máquinas × R$ 54,00 por mês</small>
+              <dd id="kp-tot-mes">R$ 171,00</dd>
+              <small id="kp-tot-mes-sub">3 máquinas × R$ 57,00 por mês</small>
             </div>
             <div id="kp-box-ano">
               <dt>Total do ano</dt>
-              <dd id="kp-tot-ano">R$ 1.944,00</dd>
-              <small id="kp-tot-ano-sub">em 12 meses no mensal · no anual: R$ 1.749,60</small>
+              <dd id="kp-tot-ano">R$ 2.052,00</dd>
+              <small id="kp-tot-ano-sub">em 12 meses no mensal · no anual: R$ 1.846,80</small>
             </div>
             <div>
               <dt>Bônus de créditos</dt>
-              <dd id="kp-tot-bonus">30 créditos</dd>
-              <small id="kp-tot-bonus-sub">por mês (10 por máquina contratada)</small>
+              <dd id="kp-tot-bonus">60 créditos</dd>
+              <small id="kp-tot-bonus-sub">por mês (20 por máquina contratada)</small>
             </div>
           </dl>
         </div>
@@ -217,27 +218,27 @@
             </ul>
             <div class="kp-card-foot">
               <a class="button" href="https://konso.nova-sync.net/konso/console/cadastro">Começar grátis</a>
-              <p class="kp-card-hint">Baixe para Windows, Linux ou Android na <a href="/konso#baixar">página do Konso</a>.</p>
+              <p class="kp-card-hint">Baixe para Windows, Linux ou Android na <a href="/#baixar">página do Konso</a>.</p>
             </div>
           </article>
 
           <!-- Plano por máquina -->
           <article class="kp-card is-featured" aria-labelledby="plano-maquina-titulo">
             <div class="kp-card-head">
-              <span class="kp-kicker">1 a 10 máquinas</span>
+              <span class="kp-kicker">1 a 20 máquinas</span>
               <span class="kp-pill">Mensal ou anual</span>
             </div>
             <h2 id="plano-maquina-titulo">Plano por máquina</h2>
-            <p class="kp-card-price"><strong id="kp-card-price">R$ 54,00</strong><span id="kp-card-per">por máquina, por mês</span></p>
-            <p id="kp-card-total" class="kp-card-total" aria-live="polite">Total para 3 máquinas: R$ 162,00/mês (ou R$ 1.749,60/ano com 10% de desconto).</p>
-            <p class="kp-card-desc">De R$ 59,00 a R$ 39,00 por máquina/mês pela quantidade total da conta — todas as máquinas caem na mesma faixa.</p>
+            <p class="kp-card-price"><strong id="kp-card-price">R$ 57,00</strong><span id="kp-card-per">por máquina, por mês</span></p>
+            <p id="kp-card-total" class="kp-card-total" aria-live="polite">Total para 3 máquinas: R$ 171,00/mês (ou R$ 1.846,80/ano com 10% de desconto).</p>
+            <p class="kp-card-desc">Todas as máquinas pagam o preço da faixa correspondente à quantidade total da conta, de R$ 59,00 a R$ 39,00 por máquina por mês.</p>
             <ul class="kp-list">
               <li><span class="kp-yes" aria-hidden="true">✓</span><span>Tudo do plano Grátis</span></li>
               <li><span class="kp-yes" aria-hidden="true">✓</span><span>Histórico guardado de leituras e eventos</span></li>
               <li><span class="kp-yes" aria-hidden="true">✓</span><span>Análise de IA sobre os sinais da máquina</span></li>
               <li><span class="kp-yes" aria-hidden="true">✓</span><span>Probabilidade de falha</span></li>
               <li><span class="kp-yes" aria-hidden="true">✓</span><span>Chamados integrados com a análise</span></li>
-              <li><span class="kp-yes" aria-hidden="true">✓</span><span>Bônus de 10 créditos por máquina por mês (<strong id="kp-card-bonus">30 créditos/mês</strong>)</span></li>
+              <li><span class="kp-yes" aria-hidden="true">✓</span><span>Bônus de 20 créditos por máquina por mês (<strong id="kp-card-bonus">60 créditos/mês</strong>)</span></li>
             </ul>
             <div class="kp-card-foot">
               <a class="button primary" href="https://konso.nova-sync.net/konso/console/cadastro">Contratar</a>
@@ -245,13 +246,13 @@
             </div>
           </article>
 
-          <!-- Mais de 10 máquinas -->
+          <!-- 21 máquinas ou mais -->
           <article class="kp-card" aria-labelledby="plano-empresas-titulo">
             <div class="kp-card-head">
-              <span class="kp-kicker">Mais de 10 máquinas</span>
+              <span class="kp-kicker">21 máquinas ou mais</span>
             </div>
             <h2 id="plano-empresas-titulo">Empresas e contratos</h2>
-            <p class="kp-card-price"><strong>Sob proposta</strong><span>11 máquinas ou mais · redes e integradores</span></p>
+            <p class="kp-card-price"><strong>Sob proposta</strong><span>21 máquinas ou mais · redes e integradores</span></p>
             <p class="kp-card-desc">Para parques maiores, operações distribuídas ou máquinas instaladas em clientes de terceiros.</p>
             <ul class="kp-list">
               <li><span class="kp-yes" aria-hidden="true">✓</span><span>Tudo do Plano por máquina</span></li>
@@ -260,57 +261,18 @@
               <li><span class="kp-yes" aria-hidden="true">✓</span><span>Opção de pós-venda completo com a NovaSync</span></li>
             </ul>
             <div class="kp-card-foot">
-              <a class="button" href="https://wa.me/5511993287070?text=Ol%C3%A1!%20Tenho%20mais%20de%2010%20m%C3%A1quinas%20e%20quero%20uma%20proposta%20do%20Konso.">Fale com a NovaSync</a>
-              <p class="kp-card-hint">Fabricante, integrador ou rede? <a href="/pos-venda">Veja o pós-venda para empresas</a>.</p>
+              <a class="button" href="/pos-venda">Montar o meu pós-venda</a>
             </div>
           </article>
         </div>
-      </section>
-
-      <!-- Tabela por faixa de 1 a 10 máquinas -->
-      <section id="faixas" class="kp-sec wrap" aria-labelledby="faixas-title">
-        <header class="kp-sec-head">
-          <p class="kx-tag">Plano por máquina · 1 a 10 máquinas</p>
-          <h2 id="faixas-title">Quanto mais máquinas, menor o valor de todas.</h2>
-          <p>A conta inteira cai na faixa correspondente à quantidade contratada. No ciclo anual, o desconto é de 10% com pagamento único por ano.</p>
-        </header>
-        <div class="kp-table-wrap" tabindex="0" role="region" aria-label="Tabela de preços por quantidade de máquinas">
-          <table class="kp-table kp-tiers">
-            <caption>Faixas de 1 a 10 máquinas (clique em uma linha para simular acima)</caption>
-            <thead>
-              <tr>
-                <th scope="col">Máquinas</th>
-                <th scope="col">Mensal / máq.</th>
-                <th scope="col">Total mensal</th>
-                <th scope="col">Anual / máq. (eq.)</th>
-                <th scope="col">Total anual (−10%)</th>
-                <th scope="col">Bônus mensal</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row"><button type="button" class="kp-tier-btn" data-tier="1" aria-pressed="false">1 máquina</button></th><td>R$ 59,00</td><td>R$ 59,00</td><td>R$ 53,10</td><td>R$ 637,20</td><td>10 créditos</td></tr>
-              <tr><th scope="row"><button type="button" class="kp-tier-btn" data-tier="2" aria-pressed="false">2 máquinas</button></th><td>R$ 57,00</td><td>R$ 114,00</td><td>R$ 51,30</td><td>R$ 1.231,20</td><td>20 créditos</td></tr>
-              <tr class="is-on"><th scope="row"><button type="button" class="kp-tier-btn" data-tier="3" aria-pressed="true">3 máquinas</button></th><td>R$ 54,00</td><td>R$ 162,00</td><td>R$ 48,60</td><td>R$ 1.749,60</td><td>30 créditos</td></tr>
-              <tr><th scope="row"><button type="button" class="kp-tier-btn" data-tier="4" aria-pressed="false">4 máquinas</button></th><td>R$ 52,00</td><td>R$ 208,00</td><td>R$ 46,80</td><td>R$ 2.246,40</td><td>40 créditos</td></tr>
-              <tr><th scope="row"><button type="button" class="kp-tier-btn" data-tier="5" aria-pressed="false">5 máquinas</button></th><td>R$ 50,00</td><td>R$ 250,00</td><td>R$ 45,00</td><td>R$ 2.700,00</td><td>50 créditos</td></tr>
-              <tr><th scope="row"><button type="button" class="kp-tier-btn" data-tier="6" aria-pressed="false">6 máquinas</button></th><td>R$ 48,00</td><td>R$ 288,00</td><td>R$ 43,20</td><td>R$ 3.110,40</td><td>60 créditos</td></tr>
-              <tr><th scope="row"><button type="button" class="kp-tier-btn" data-tier="7" aria-pressed="false">7 máquinas</button></th><td>R$ 46,00</td><td>R$ 322,00</td><td>R$ 41,40</td><td>R$ 3.477,60</td><td>70 créditos</td></tr>
-              <tr><th scope="row"><button type="button" class="kp-tier-btn" data-tier="8" aria-pressed="false">8 máquinas</button></th><td>R$ 43,00</td><td>R$ 344,00</td><td>R$ 38,70</td><td>R$ 3.715,20</td><td>80 créditos</td></tr>
-              <tr><th scope="row"><button type="button" class="kp-tier-btn" data-tier="9" aria-pressed="false">9 máquinas</button></th><td>R$ 41,00</td><td>R$ 369,00</td><td>R$ 36,90</td><td>R$ 3.985,20</td><td>90 créditos</td></tr>
-              <tr><th scope="row"><button type="button" class="kp-tier-btn" data-tier="10" aria-pressed="false">10 máquinas</button></th><td>R$ 39,00</td><td>R$ 390,00</td><td>R$ 35,10</td><td>R$ 4.212,00</td><td>100 créditos</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="kp-scroll-hint" aria-hidden="true">Arraste a tabela para o lado para ver todas as colunas.</p>
-        <p class="kp-note">Cálculo do plano anual: preço mensal da faixa × máquinas × 12 × 0,9. Tem mais de 10 máquinas? <a href="https://wa.me/5511993287070?text=Ol%C3%A1!%20Tenho%20mais%20de%2010%20m%C3%A1quinas%20e%20quero%20uma%20proposta%20do%20Konso.">Fale com a NovaSync</a>.</p>
       </section>
 
       <!-- Tabela comparativa -->
       <section id="comparativo" class="kp-sec wrap" aria-labelledby="comparativo-title">
         <header class="kp-sec-head">
           <p class="kx-tag">Comparativo de recursos</p>
-          <h2 id="comparativo-title">O que tem e o que não tem em cada plano.</h2>
-          <p>Veja lado a lado o que está incluído no plano Grátis, no Plano por máquina e nos contratos acima de 10 máquinas.</p>
+          <h2 id="comparativo-title">Compare os recursos de cada plano</h2>
+          <p>Veja lado a lado o que está incluído no plano Grátis, no Plano por máquina e nos contratos para 21 máquinas ou mais.</p>
         </header>
         <div class="kp-table-wrap" tabindex="0" role="region" aria-label="Comparativo de recursos entre os planos do Konso">
           <table class="kp-table kp-comp">
@@ -319,16 +281,16 @@
               <tr>
                 <th scope="col">Recurso</th>
                 <th scope="col">Grátis<small>R$ 0,00</small></th>
-                <th scope="col" class="is-hl">Plano por máquina<small>R$ 39,00 a R$ 59,00/mês</small></th>
-                <th scope="col">Mais de 10 máquinas<small>Sob proposta</small></th>
+                <th scope="col" class="is-hl">Plano por máquina<small>R$ 39,00 a R$ 59,00 por máquina/mês</small></th>
+                <th scope="col">21 máquinas ou mais<small>Sob proposta</small></th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <th scope="row">Quantidade de máquinas</th>
                 <td>Até 3 máquinas</td>
-                <td class="is-hl">1 a 10 máquinas</td>
-                <td>11 ou mais</td>
+                <td class="is-hl">1 a 20 máquinas</td>
+                <td>21 ou mais</td>
               </tr>
               <tr>
                 <th scope="row">Monitoramento ao vivo (leitura a cada 10 minutos)</th>
@@ -385,7 +347,7 @@
                 <td><span class="kp-yes" aria-hidden="true">✓</span><span class="kx-sr">Incluído</span></td>
               </tr>
               <tr>
-                <th scope="row">Bônus de 10 créditos por máquina por mês</th>
+                <th scope="row">Bônus de 20 créditos por máquina por mês</th>
                 <td><span class="kp-no" aria-hidden="true">—</span><span class="kx-sr">Não incluído</span></td>
                 <td class="is-hl"><span class="kp-yes" aria-hidden="true">✓</span><span class="kx-sr">Incluído</span></td>
                 <td>Sob contrato</td>
@@ -412,8 +374,8 @@
       <section id="creditos" class="kp-sec wrap" aria-labelledby="creditos-title">
         <header class="kp-sec-head">
           <p class="kx-tag">Créditos para chamados</p>
-          <h2 id="creditos-title">Pacotes de créditos, nos dois planos.</h2>
-          <p>Tanto no plano Grátis quanto no Plano por máquina você pode comprar créditos para abrir chamados remotos ou visitas técnicas. O chamado mais em conta custa 50 créditos.</p>
+          <h2 id="creditos-title">Pacotes de créditos</h2>
+          <p>Tanto no plano Grátis quanto no Plano por máquina você pode comprar créditos para abrir chamados remotos ou visitas técnicas. Cada crédito vale R$ 1,00.</p>
         </header>
         <div class="kp-credits-grid">
           <div class="kp-table-wrap" tabindex="0" role="region" aria-label="Pacotes de créditos do Konso">
@@ -447,43 +409,14 @@
           </div>
           <aside class="kp-credits-aside" aria-label="Resumo sobre créditos">
             <h3>Como usar seus créditos</h3>
-            <p>O chamado mais em conta custa <strong>50 créditos</strong>. Você decide quando pedir atendimento remoto ou visita técnica no local.</p>
+            <p>O atendimento remoto custa <strong>50 créditos</strong> e a visita técnica, <strong>400 créditos</strong>, com deslocamento incluso. Se o caso não for resolvido, o custo é R$ 0,00.</p>
             <ul>
               <li><span class="kp-yes" aria-hidden="true">✓</span><span>Disponíveis no plano Grátis e no Plano por máquina</span></li>
-              <li><span class="kp-yes" aria-hidden="true">✓</span><span>No Plano por máquina, entram 10 créditos de bônus por máquina todo mês</span></li>
-              <li><span class="kp-yes" aria-hidden="true">✓</span><span>Compra direta pelo Financeiro do Konso, com Pix ou cartão e nota fiscal (CNPJ)</span></li>
+              <li><span class="kp-yes" aria-hidden="true">✓</span><span>No Plano por máquina, entram 20 créditos de bônus por máquina todo mês</span></li>
+              <li><span class="kp-yes" aria-hidden="true">✓</span><span>O crédito do plano vale 6 meses e o comprado, 12 meses</span></li>
+              <li><span class="kp-yes" aria-hidden="true">✓</span><span>Compra pelo Financeiro do Konso, com Pix ou cartão e nota fiscal (CNPJ obrigatório)</span></li>
             </ul>
           </aside>
-        </div>
-      </section>
-
-      <!-- FAQ -->
-      <section id="faq" class="section wrap faq reveal" style="border-top: 1px solid var(--line)" aria-labelledby="faq-title">
-        <div>
-          <div class="eyebrow">Preços / Perguntas frequentes</div>
-          <h2 id="faq-title">Dúvidas rápidas.</h2>
-        </div>
-        <div>
-          <details>
-            <summary><h3 class="faq-q">O que acontece se eu cancelar o Plano por máquina?</h3></summary>
-            <p>Sua conta volta para o plano Grátis (até 3 máquinas ao vivo), sem perder o cadastro. Não há multa e você pode voltar a contratar quando quiser.</p>
-          </details>
-          <details>
-            <summary><h3 class="faq-q">Como funciona a cobrança por máquina?</h3></summary>
-            <p>A cobrança é por máquina contratada, de 1 a 10 máquinas. A conta inteira cai na faixa pela quantidade total: de R$ 59,00 por máquina com 1 máquina até R$ 39,00 por máquina com 10 máquinas. No plano anual, há 10% de desconto com pagamento único por ano.</p>
-          </details>
-          <details>
-            <summary><h3 class="faq-q">Preciso de CNPJ para contratar?</h3></summary>
-            <p>Sim. O CNPJ é obrigatório para a emissão da nota fiscal ao contratar o Plano por máquina ou comprar pacotes de créditos pelo Financeiro do Konso.</p>
-          </details>
-          <details>
-            <summary><h3 class="faq-q">Quais formas de pagamento são aceitas?</h3></summary>
-            <p>Aceitamos Pix ou cartão. Nos pacotes de 1.000 e 3.000 créditos, o pagamento por Pix tem desconto em relação ao cartão.</p>
-          </details>
-          <details>
-            <summary><h3 class="faq-q">Onde vejo as regras completas do plano aberto?</h3></summary>
-            <p>Todas as regras de uso, créditos, atendimentos e cancelamento estão nos <a href="/termos-plano-aberto">Termos de uso do plano aberto</a>.</p>
-          </details>
         </div>
       </section>
 
@@ -496,10 +429,10 @@
               <h2>Comece grátis hoje<br /><em>ou contrate por máquina.</em></h2>
             </div>
             <div>
-              <p>Crie a conta grátis para até 3 máquinas e use o código dela na instalação. Para contratar o Plano por máquina, acesse o Financeiro do Konso com CNPJ. <a href="/konso#baixar">Baixar o Konso</a>.</p>
+              <p>Crie a conta grátis para até 3 máquinas e use o código dela na instalação. Para contratar o Plano por máquina, acesse o Financeiro do Konso com CNPJ. Consulte os <a href="/termos-plano-aberto">Termos de uso do plano aberto</a>.</p>
               <div class="contact-actions">
                 <a href="https://konso.nova-sync.net/konso/console/cadastro" class="button">Começar grátis</a>
-                <a href="/konso#baixar" class="kx-link">Ver downloads (Windows, Linux e Android) <span aria-hidden="true">→</span></a>
+                <a href="/#baixar" class="kx-link">Ver downloads (Windows, Linux e Android)</a>
               </div>
             </div>
           </div>
@@ -515,12 +448,11 @@
     <footer class="footer" role="contentinfo">
       <div class="wrap">
         <span>© 2026 NovaSync · Operação em campo. Em sincronia.</span>
-        <nav class="footer-links" aria-label="Institucional"><a href="/empresas-de-field-service">Guia de field service</a
+        <nav class="footer-links" aria-label="Institucional"><a href="/konso-precos">Preços do Konso</a><a href="/perguntas-frequentes">Perguntas frequentes</a><a href="/empresas-de-field-service">Guia de field service</a
         ><a href="/pos-venda">Pós-venda para empresas</a
         ><a href="/sobre">Quem somos</a
         ><a href="https://www.linkedin.com/company/novasyncbr/" rel="me noopener">LinkedIn</a
         ><a href="/politica-de-privacidade">Política de Privacidade</a
-        ><a href="/termos-plano-aberto">Termos do plano aberto</a
         ><a href="/#cadastro">Quero ser técnico parceiro</a
         ><a href="/">Voltar ao início</a></nav>
         <nav class="footer-setores" aria-label="Field service por setor"><a href="/field-service-varejo">Varejo</a><a href="/field-service-bancos">Bancos</a><a href="/field-service-saude">Saúde</a><a href="/field-service-industria">Indústria</a><a href="/field-service-telecom">Telecom</a><a href="/field-service-transporte">Transporte</a><a href="/field-service-eventos">Eventos</a></nav>
