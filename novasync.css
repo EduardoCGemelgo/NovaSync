@@ -2096,3 +2096,45 @@ html[data-motion='paused'] .brand-orbit .travel { animation:none; }
   .landing-art .nav .brand { font-size:19px; gap:6px; }
 }
 #technician-title:focus { outline:none; } /* o título só recebe o foco ao abrir no toque; não é clicável */
+
+/* Inscrição no blog, inclusive no rodapé institucional. */
+.blog-inscricao { min-width:0; color:var(--muted); }
+.landing-art .blog-inscricao-titulo {
+  margin:0 0 16px; color:#eef1ff; font-size:clamp(1.25rem,2.2vw,1.75rem);
+  font-weight:600; line-height:1.2; letter-spacing:-.025em;
+}
+.blog-inscricao label { display:block; margin-bottom:5px; font-size:.875rem; font-weight:600; }
+.blog-inscricao-campos { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.blog-inscricao input[type="email"] {
+  flex:1 1 11rem; min-width:0; max-width:100%; min-height:44px; padding:9px 14px;
+  color:#eef1ff; background:#101421; border:1px solid var(--line); border-radius:12px;
+}
+.landing-art .blog-inscricao .button, .blog-inscricao-pagina form .button {
+  min-height:44px; margin:0; padding:9px 18px; font-size:.875rem; transition:none;
+}
+.blog-inscricao .button:disabled, .blog-inscricao-pagina form .button:disabled {
+  cursor:wait; opacity:.65;
+}
+.blog-inscricao :focus-visible { outline:2px solid #c0d1f5; outline-offset:3px; }
+.blog-inscricao .blog-inscricao-armadilha {
+  position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden;
+}
+.landing-art .blog-inscricao-nota, .landing-art .blog-inscricao-status {
+  margin:8px 0 0; font-size:.875rem; line-height:1.5;
+}
+.blog-inscricao-status { color:#dbe6ff; }
+.blog-inscricao-status:empty { margin:0; }
+.blog-inscricao-status.is-error { color:var(--bl-red,#ffaaa4); }
+.blog-inscricao [aria-invalid="true"] { border-color:var(--bl-red,#ffaaa4); }
+.landing-art .blog-inscricao-nota a {
+  display:inline; padding:0; color:#dbe6ff; text-decoration:underline; text-underline-offset:3px;
+}
+.landing-art .footer .blog-inscricao {
+  grid-column:1 / -1; flex:0 0 100%; padding-top:16px; margin-top:8px; border-top:1px solid var(--line);
+}
+.landing-art .footer .blog-inscricao-titulo { margin-bottom:10px; font-size:1rem; }
+.footer .blog-inscricao-campos { max-width:30rem; }
+
+@media (max-width:360px) {
+  .blog-inscricao-campos > * { width:100%; }
+}
