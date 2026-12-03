@@ -7,12 +7,12 @@
   <title>Diagnóstico de assistência técnica em 5 passos | NovaSync</title>
 <meta name="description" content="Diga como você trabalha com máquinas, veja o que o equipamento parado causa e escolha o próximo passo com a NovaSync: comércio, fabricante ou operação em várias unidades.">
   <link rel="canonical" href="https://nova-sync.net/diagnostico">
-<link rel="stylesheet" href="novasync.css?v=6d6cf177">
+<link rel="stylesheet" href="novasync.css?v=e423aa7e">
 <link rel="stylesheet" href="utility-pages.css?v=041bdf8a">
 <link rel="stylesheet" href="diagnostico.css?v=caf6c44d">
 <script src="diagnostico.js?v=26615050" defer></script>
-<script src="novasync.js?v=e32c41c8" defer></script>
-    <script defer src="sidenav.js?v=74ff5174"></script>
+<script src="novasync.js?v=e198dbe6" defer></script>
+    <script defer src="sidenav.js?v=39187ff9"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
@@ -42,10 +42,11 @@
           ><img src="logo-star.png" alt="" width="36" height="36" />NovaSync</a
         >
         <nav class="nav-links" aria-label="Navegação principal">
-          <a href="/#custo">Custo da parada</a><a href="/como-funciona">Como funciona</a><a href="/#horus">Konso e Horus</a><a href="/#precos">Preços</a><a href="/cobertura">Cobertura</a><a href="/#parceiros">Marcas</a><a href="/faq">FAQ</a><a href="/contato">Contato</a>
+          <a href="/#custo">Custo da parada</a><a href="/#como-funciona">Como funciona</a><a href="/#horus">Konso e Horus</a><a href="/#precos">Preços</a><a href="/#cobertura">Cobertura</a><a href="/#parceiros">Marcas</a><a href="/perguntas-frequentes">FAQ</a><a href="/#contato">Contato</a>
         </nav>
         <div class="nav-actions">
-          <a href="https://app.nova-sync.net">Área do cliente </a
+          <a href="/#cadastro" class="nav-tecnico" aria-label="Sou técnico: cadastro de técnico parceiro">Sou técnico</a
+          ><a href="https://app.nova-sync.net">Área do cliente </a
           ><a href="/diagnostico" class="button primary">Fazer o diagnóstico </a>
         </div>
         <button
@@ -64,7 +65,7 @@
         aria-label="Navegação mobile"
         hidden
       >
-        <a href="/#custo">Custo da parada</a><a href="/como-funciona">Como funciona</a><a href="/#horus">Konso e Horus</a><a href="/#precos">Preços</a><a href="/cobertura">Cobertura</a><a href="/#parceiros">Marcas</a><a href="/faq">FAQ</a><a href="/contato">Contato</a><a href="https://app.nova-sync.net">Área do cliente </a
+        <a href="/#custo">Custo da parada</a><a href="/#como-funciona">Como funciona</a><a href="/#horus">Konso e Horus</a><a href="/#precos">Preços</a><a href="/#cobertura">Cobertura</a><a href="/#parceiros">Marcas</a><a href="/perguntas-frequentes">FAQ</a><a href="/#contato">Contato</a><a href="https://app.nova-sync.net">Área do cliente </a
         ><a href="/diagnostico">Fazer o diagnóstico </a>
       </nav>
     </header>
@@ -90,7 +91,7 @@
       <fieldset data-step="1" hidden>
         <legend class="sr">Passo 1: como você trabalha com máquinas</legend>
         <div class="diag-group"><b>Qual destas frases é a sua?</b><div class="chips stack" data-name="perfil"></div></div>
-        <div class="diag-group" id="d-comercio" hidden><p class="hint">Para o comércio não tem questionário. O Konso fica instalado no computador do caixa, avisa quando algo sai do normal e chama a NovaSync quando precisa. A partir de R$ 39 por máquina, por mês.</p><a class="button primary" href="/konso#planos">Ver o plano aberto do Konso</a></div>
+        <div class="diag-group" id="d-comercio" hidden><p class="hint">Para o comércio não tem questionário. O Konso fica instalado no computador do caixa, avisa quando algo sai do normal e chama a NovaSync quando precisa. A partir de R$ 39 por máquina, por mês.</p><a class="button primary" href="/#precos">Ver o plano aberto do Konso</a></div>
         <div class="diag-group" id="g-ramo" hidden><b>Ramo</b><div class="chips" data-name="ramo"></div></div>
         <div class="diag-group" id="g-unidades" hidden><b id="l-unidades"></b><div class="chips" data-name="unidades"></div></div>
         <div class="diag-group" id="g-estados" hidden><b>Em quantos estados</b><div class="chips" data-name="estados"></div></div>
@@ -135,7 +136,7 @@
 <footer class="footer" role="contentinfo">
       <div class="wrap">
         <span>© 2026 NovaSync · Operação em campo. Em sincronia.</span>
-        <nav class="footer-links" aria-label="Institucional"><a href="/empresas-de-field-service">Guia de field service</a
+        <nav class="footer-links" aria-label="Institucional"><a href="/konso-precos">Preços do Konso</a><a href="/perguntas-frequentes">Perguntas frequentes</a><a href="/empresas-de-field-service">Guia de field service</a
         ><a href="/pos-venda">Pós-venda para empresas</a
         ><a href="/sobre">Quem somos</a
         ><a href="https://www.linkedin.com/company/novasyncbr/" rel="me noopener">LinkedIn</a

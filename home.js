@@ -70,8 +70,12 @@
         if (y === end && !pins.has(a.at(-1))) a.pop();
       }
       const prev = a.at(-1);
-      if (!(prev >= held[0] && y <= held[1]) && y - prev > h * 1.2)
-        for (let n = Math.ceil((y - prev) / (h * .92)), i = 1; i < n; i++) a.push(Math.round(prev + (y - prev) * i / n));
+      if (!(prev >= held[0] && y <= held[1]) && y - prev > h + 24) {
+        // a última parada intermediária encosta o fim do trecho no pé da tela: nada de meia tela vazia
+        const last = y - h;
+        for (let v = prev + h * .92; v < last - h * .3; v += h * .92) a.push(Math.round(v));
+        a.push(Math.round(last));
+      }
       a.push(y);
     }
     return { a, beats };
@@ -333,36 +337,70 @@
   list.parentNode.after(row);
 })();
 
-// Preços: calculadora do plano aberto. Mesma tabela da conta do #custo; no anual, 10% a menos.
+// Preços: calculadora do plano aberto (1 a 20 máquinas, mensal ou anual -10%, bônus 20 créditos/máquina/mês).
 (() => {
   const box = document.getElementById('plano-calc');
   if (!box) return;
-  const PRECO = [59, 58, 57, 56, 55, 54, 53, 52, 51, 50, 48, 47, 46, 45, 44, 43, 42, 41, 40, 39]; // por máquina, por mês; todas pagam o valor da faixa
-  const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
-  const curto = (v) => (Number.isInteger(v) ? 'R$ ' + v : brl.format(v));
+  const PRECO = [59, 58, 57, 56, 55, 54, 53, 52, 51, 50, 48, 47, 46, 45, 44, 43, 42, 41, 40, 39];
+  const BONUS_POR_MAQ = 20;
+  const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const $ = (id) => document.getElementById(id);
+  const rows = [...document.querySelectorAll('.pc-tiers tbody tr')];
   const calc = () => {
     const n = Math.min(20, Math.max(1, +$('pc-n').value || 1));
     const anual = (box.querySelector('input[name="pc-p"]:checked') || {}).value === 'a';
     const base = PRECO[n - 1];
     const unit = anual ? Math.round(base * 90) / 100 : base;
-    const mes = Math.round(unit * n * 100) / 100;
+    const totalMensal = n * base;
+    const totalAnual = Math.round(totalMensal * 12 * 90) / 100;
+    const eqMesAnual = Math.round(totalAnual / 12 * 100) / 100;
+    const bonus = n * BONUS_POR_MAQ;
     const maq = n === 1 ? '1 máquina' : n + ' máquinas';
-    const [int, cent] = unit.toFixed(2).split('.'); // centavos menores, para o número grande não invadir o total
+    const [int, cent] = unit.toFixed(2).split('.');
     $('pc-n-out').innerHTML = '<b>' + n + '</b> ' + (n === 1 ? 'máquina' : 'máquinas');
-    $('pc-n').setAttribute('aria-valuetext', maq);
+    $('pc-n').setAttribute('aria-valuetext', `${maq}, ${brl.format(unit)} por máquina por mês`);
     $('pc-minus').disabled = n <= 1;
     $('pc-plus').disabled = n >= 20;
-    $('pc-unit').innerHTML = 'R$ ' + int + (cent === '00' ? '' : '<span>,' + cent + '</span>');
+    $('pc-unit').innerHTML = 'R$\u00a0' + int + (cent === '00' ? '' : '<span>,' + cent + '</span>');
     $('pc-total-l').textContent = anual ? 'Total por ano' : 'Total por mês';
-    $('pc-total').textContent = brl.format(anual ? mes * 12 : mes);
-    $('pc-total-s').textContent = anual ? 'Equivale a ' + brl.format(mes) + ' por mês' : maq + ' × ' + curto(base);
-    $('pc-cred').textContent = n * 20 + ' por mês';
-    const cta = $('pc-cta');
-    if (cta) cta.href = 'https://wa.me/5511993287070?text=' + encodeURIComponent('Olá. Quero o Konso para ' + maq + ', no plano ' + (anual ? 'anual' : 'mensal') + '.');
+    $('pc-total').textContent = anual ? brl.format(totalAnual) + '/ano' : brl.format(totalMensal) + '/mês';
+    $('pc-total-s').textContent = anual
+      ? `Equivale a ${brl.format(eqMesAnual)}/mês`
+      : `${maq} × ${brl.format(base)} · no anual: ${brl.format(totalAnual)}/ano`;
+    $('pc-cred').textContent = `${bonus} créditos`;
+    if ($('pc-card-price')) $('pc-card-price').textContent = brl.format(unit);
+    if ($('pc-card-per')) $('pc-card-per').textContent = anual ? 'por máquina/mês (cobrado por ano)' : 'por máquina, por mês';
+    if ($('pc-card-total')) $('pc-card-total').textContent = anual
+      ? `Total para ${maq}: ${brl.format(totalAnual)}/ano (equiv. ${brl.format(eqMesAnual)}/mês) · ${bonus} créditos/mês`
+      : `Total para ${maq}: ${brl.format(totalMensal)}/mês · ${bonus} créditos/mês`;
+    rows.forEach((tr, i) => {
+      const on = i === n - 1;
+      tr.classList.toggle('is-on', on);
+      const btn = tr.querySelector('.pc-tier-btn');
+      if (btn) btn.setAttribute('aria-pressed', String(on));
+    });
   };
   box.addEventListener('change', calc);
   box.addEventListener('input', calc);
   for (const [id, d] of [['pc-minus', -1], ['pc-plus', 1]]) $(id).addEventListener('click', () => { $('pc-n').value = +$('pc-n').value + d; calc(); });
+  rows.forEach((tr, i) => tr.addEventListener('click', () => { $('pc-n').value = String(i + 1); calc(); }));
   calc();
+})();
+
+// Downloads no hero: detecta o sistema do visitante e destaca o botão dele, mantendo os demais visíveis.
+(() => {
+  const dlBox = document.querySelector('[data-downloads]');
+  if (!dlBox) return;
+  const plat = (navigator.userAgentData?.platform || '').toLowerCase();
+  const ua = (navigator.userAgent || '').toLowerCase();
+  const np = (navigator.platform || '').toLowerCase();
+  let os = '';
+  if (plat.includes('android') || ua.includes('android')) os = 'android';
+  else if (plat.includes('win') || ua.includes('windows') || np.startsWith('win')) os = 'windows';
+  else if (plat.includes('linux') || (ua.includes('linux') && !ua.includes('android')) || np.includes('linux')) os = 'linux';
+  const match = os && dlBox.querySelector(`[data-dl-os="${os}"]`);
+  if (match) {
+    dlBox.classList.add('has-os');
+    match.classList.add('is-os');
+  }
 })();
