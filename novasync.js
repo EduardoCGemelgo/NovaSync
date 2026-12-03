@@ -164,16 +164,31 @@ const referenceCapacity={"AC":7,"AL":9,"AM":6,"AP":5,"BA":17,"CE":15,"DF":9,"ES"
 function updateCoverageCard(){if(!state||!state.value)return;document.getElementById("coverage-state-name").textContent=state.options[state.selectedIndex].text;const target=referenceCapacity[state.value]??0;const count=document.getElementById("coverage-count");count.dataset.target=String(target);count.textContent=String(target);const readable=document.getElementById("coverage-count-readable");if(readable)readable.textContent=String(target);document.dispatchEvent(new CustomEvent("novasync:coverage",{detail:target}));}
 state?.addEventListener("change",updateCoverageCard);if(document.getElementById("coverage-count"))updateCoverageCard();
 
-// Medição (Google Ads / Analytics). Só carrega depois do aceite no aviso de cookies.
+// Medição (Google Ads / Analytics, Microsoft Clarity e Meta Pixel). Só carrega depois do aceite no aviso de cookies.
 // Preencher quando a conta existir. Vazio = nada carrega e o aviso não aparece.
 const MEDICAO_IDS = ["G-ZFPHL9ZYF6"]; // ex.: ["G-XXXXXXXXXX", "AW-XXXXXXXXXX"]
 const CLARITY_ID = "zn1mrj09q4"; // Microsoft Clarity: mapa de calor e gravação das visitas
+const META_PIXEL_ID = "2240861599792853"; // Pixel da Meta (Facebook / Instagram)
 const MEDICAO_CONVERSAO_CONTATO = ""; // ex.: "AW-XXXXXXXXXX/rotulo-da-conversao"
+const MEDICAO_CONVERSAO_KONSO = ""; // ex.: "AW-XXXXXXXXXX/rotulo-da-conversao"
 (() => {
-  if (!MEDICAO_IDS.length && !CLARITY_ID) return;
+  if (!MEDICAO_IDS.length && !CLARITY_ID && !META_PIXEL_ID) return;
   const CHAVE = "ns-cookies";
   const ler = () => { try { return localStorage.getItem(CHAVE); } catch { return null; } };
   const gravar = (valor) => { try { localStorage.setItem(CHAVE, valor); } catch {} };
+
+  // Consent Mode v2: padrão negado antes de qualquer tag, sem carregar gtag.js antes do aceite.
+  if (MEDICAO_IDS.length) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag("consent", "default", {
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+      analytics_storage: "denied",
+      wait_for_update: 500,
+    });
+  }
 
   function ligarClarity() {
     if (!CLARITY_ID) return;
@@ -186,23 +201,77 @@ const MEDICAO_CONVERSAO_CONTATO = ""; // ex.: "AW-XXXXXXXXXX/rotulo-da-conversao
     document.head.append(tag);
   }
 
-  function ligar() {
-    ligarClarity();
-    if (!MEDICAO_IDS.length) return;
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag("js", new Date());
-    MEDICAO_IDS.forEach((id) => window.gtag("config", id));
+  function ligarMeta() {
+    if (!META_PIXEL_ID || window.fbq) return;
+    const fbq = (window.fbq = function () {
+      fbq.callMethod ? fbq.callMethod.apply(fbq, arguments) : fbq.queue.push(arguments);
+    });
+    if (!window._fbq) window._fbq = fbq;
+    fbq.push = fbq;
+    fbq.loaded = true;
+    fbq.version = "2.0";
+    fbq.queue = [];
     const tag = document.createElement("script");
     tag.async = true;
-    tag.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(MEDICAO_IDS[0]);
+    tag.src = "https://connect.facebook.net/en_US/fbevents.js";
     document.head.append(tag);
-    // Contato comercial = clique no WhatsApp ou no e-mail comercial. Cadastro de técnico não conta.
+    window.fbq("init", META_PIXEL_ID);
+    window.fbq("track", "PageView");
+  }
+
+  const DOWNLOADS_KONSO = {
+    "/konso/console/baixar/windows": "windows",
+    "/konso/console/baixar/linux": "linux",
+    "/konso/console/android": "android",
+  };
+
+  function ligar() {
+    ligarClarity();
+    ligarMeta();
+    if (MEDICAO_IDS.length) {
+      window.gtag("consent", "update", {
+        ad_storage: "granted",
+        ad_user_data: "granted",
+        ad_personalization: "granted",
+        analytics_storage: "granted",
+      });
+      window.gtag("js", new Date());
+      MEDICAO_IDS.forEach((id) => window.gtag("config", id));
+      const tag = document.createElement("script");
+      tag.async = true;
+      tag.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(MEDICAO_IDS[0]);
+      document.head.append(tag);
+    }
+    if (!MEDICAO_IDS.length && !META_PIXEL_ID) return;
+    // Eventos de clique: contato comercial (sem cadastro de técnico), cadastro e download do Konso.
     document.addEventListener("click", (e) => {
-      const link = e.target.closest?.('a[href*="wa.me"]:not(#technical-form-fallback a), a[href^="mailto:comercial"]');
+      const link = e.target.closest?.("a[href]");
       if (!link) return;
-      window.gtag("event", "contato_comercial", { canal: link.href.startsWith("mailto:") ? "email" : "whatsapp" });
-      if (MEDICAO_CONVERSAO_CONTATO) window.gtag("event", "conversion", { send_to: MEDICAO_CONVERSAO_CONTATO });
+      const temGtag = typeof window.gtag === "function";
+      const temFbq = typeof window.fbq === "function";
+      if (link.matches('a[href*="wa.me"]:not(#technical-form-fallback a), a[href^="mailto:comercial"]')) {
+        if (temGtag) {
+          window.gtag("event", "contato_comercial", { canal: link.href.startsWith("mailto:") ? "email" : "whatsapp" });
+          if (MEDICAO_CONVERSAO_CONTATO) window.gtag("event", "conversion", { send_to: MEDICAO_CONVERSAO_CONTATO });
+        }
+        if (temFbq) window.fbq("track", "Contact");
+        return;
+      }
+      if (link.hostname !== "konso.nova-sync.net") return;
+      const caminho = link.pathname.replace(/\/+$/, "");
+      if (caminho === "/konso/console/cadastro") {
+        if (temGtag) {
+          window.gtag("event", "konso_cadastro_clique", { pagina: location.pathname });
+          if (MEDICAO_CONVERSAO_KONSO) window.gtag("event", "conversion", { send_to: MEDICAO_CONVERSAO_KONSO });
+        }
+        if (temFbq) window.fbq("track", "Lead", { content_name: "konso_cadastro" });
+        return;
+      }
+      const sistema = DOWNLOADS_KONSO[caminho];
+      if (sistema) {
+        if (temGtag) window.gtag("event", "konso_download", { sistema });
+        if (temFbq) window.fbq("trackCustom", "KonsoDownload", { sistema });
+      }
     });
   }
 
@@ -212,7 +281,7 @@ const MEDICAO_CONVERSAO_CONTATO = ""; // ex.: "AW-XXXXXXXXXX/rotulo-da-conversao
     aviso.setAttribute("role", "region");
     aviso.setAttribute("aria-label", "Aviso de cookies");
     aviso.innerHTML =
-      '<p>Usamos cookies do Google e da Microsoft para medir visitas, o uso das páginas e o resultado dos nossos anúncios. <a href="/politica-de-privacidade#cookies-tecnologias">Saiba mais</a></p>' +
+      '<p>Usamos cookies do Google, da Microsoft e da Meta para medir visitas, o uso das páginas e o resultado dos nossos anúncios. <a href="/politica-de-privacidade#cookies-tecnologias">Saiba mais</a></p>' +
       '<div><button type="button" class="button" data-cookie="nao">Recusar</button><button type="button" class="button primary" data-cookie="sim">Aceitar</button></div>';
     aviso.addEventListener("click", (e) => {
       const escolha = e.target.closest("[data-cookie]")?.dataset.cookie;
@@ -237,4 +306,38 @@ const MEDICAO_CONVERSAO_CONTATO = ""; // ex.: "AW-XXXXXXXXXX/rotulo-da-conversao
   const escolha = ler();
   if (escolha === "sim") ligar();
   else if (escolha !== "nao") avisar();
+})();
+
+// Repasse de origem para o Konso: só copia parâmetros da URL nesta aba (sem cookie; independe do aceite).
+(() => {
+  const CHAVE = "ns-origem";
+  const PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "gbraid", "wbraid", "fbclid"];
+  const busca = new URLSearchParams(location.search);
+  const encontrados = {};
+  for (const chave of PARAMS) {
+    const valor = busca.get(chave);
+    if (valor) encontrados[chave] = valor;
+  }
+  if (Object.keys(encontrados).length) {
+    encontrados.pagina_entrada = location.pathname;
+    try { sessionStorage.setItem(CHAVE, JSON.stringify(encontrados)); } catch {}
+  }
+
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest?.("a[href]");
+    if (!link || link.hostname !== "konso.nova-sync.net") return;
+    let dados;
+    try { dados = JSON.parse(sessionStorage.getItem(CHAVE) || "null"); } catch { return; }
+    if (!dados || typeof dados !== "object") return;
+    const url = new URL(link.href);
+    let mudou = false;
+    for (const chave of PARAMS) {
+      const valor = dados[chave];
+      if (typeof valor === "string" && valor && !url.searchParams.has(chave)) {
+        url.searchParams.set(chave, valor);
+        mudou = true;
+      }
+    }
+    if (mudou) link.href = url.toString();
+  });
 })();
