@@ -161,15 +161,29 @@ state?.addEventListener("change",updateCoverageCard);if(document.getElementById(
 
 // Medição (Google Ads / Analytics). Só carrega depois do aceite no aviso de cookies.
 // Preencher quando a conta existir. Vazio = nada carrega e o aviso não aparece.
-const MEDICAO_IDS = []; // ex.: ["G-XXXXXXXXXX", "AW-XXXXXXXXXX"]
+const MEDICAO_IDS = ["G-ZFPHL9ZYF6"]; // ex.: ["G-XXXXXXXXXX", "AW-XXXXXXXXXX"]
+const CLARITY_ID = "zn1mrj09q4"; // Microsoft Clarity: mapa de calor e gravação das visitas
 const MEDICAO_CONVERSAO_CONTATO = ""; // ex.: "AW-XXXXXXXXXX/rotulo-da-conversao"
 (() => {
-  if (!MEDICAO_IDS.length) return;
+  if (!MEDICAO_IDS.length && !CLARITY_ID) return;
   const CHAVE = "ns-cookies";
   const ler = () => { try { return localStorage.getItem(CHAVE); } catch { return null; } };
   const gravar = (valor) => { try { localStorage.setItem(CHAVE, valor); } catch {} };
 
+  function ligarClarity() {
+    if (!CLARITY_ID) return;
+    // Nada do que é digitado em formulário (cadastro de técnico tem CPF) vai para a gravação.
+    document.querySelectorAll("form").forEach((f) => f.setAttribute("data-clarity-mask", "true"));
+    window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    const tag = document.createElement("script");
+    tag.async = true;
+    tag.src = "https://www.clarity.ms/tag/" + encodeURIComponent(CLARITY_ID);
+    document.head.append(tag);
+  }
+
   function ligar() {
+    ligarClarity();
+    if (!MEDICAO_IDS.length) return;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag("js", new Date());
@@ -193,7 +207,7 @@ const MEDICAO_CONVERSAO_CONTATO = ""; // ex.: "AW-XXXXXXXXXX/rotulo-da-conversao
     aviso.setAttribute("role", "region");
     aviso.setAttribute("aria-label", "Aviso de cookies");
     aviso.innerHTML =
-      '<p>Usamos cookies do Google para medir visitas e o resultado dos nossos anúncios. <a href="/politica-de-privacidade#cookies-tecnologias">Saiba mais</a></p>' +
+      '<p>Usamos cookies do Google e da Microsoft para medir visitas, o uso das páginas e o resultado dos nossos anúncios. <a href="/politica-de-privacidade#cookies-tecnologias">Saiba mais</a></p>' +
       '<div><button type="button" class="button" data-cookie="nao">Recusar</button><button type="button" class="button primary" data-cookie="sim">Aceitar</button></div>';
     aviso.addEventListener("click", (e) => {
       const escolha = e.target.closest("[data-cookie]")?.dataset.cookie;
