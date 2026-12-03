@@ -168,7 +168,7 @@ state?.addEventListener("change",updateCoverageCard);if(document.getElementById(
 // Preencher quando a conta existir. Vazio = nada carrega e o aviso não aparece.
 const MEDICAO_IDS = ["G-ZFPHL9ZYF6"]; // ex.: ["G-XXXXXXXXXX", "AW-XXXXXXXXXX"]
 const CLARITY_ID = "zn1mrj09q4"; // Microsoft Clarity: mapa de calor e gravação das visitas
-const META_PIXEL_ID = ""; // Pixel da Meta (Facebook / Instagram)
+const META_PIXEL_ID = "2240861599792853"; // Pixel da Meta (Facebook / Instagram)
 const MEDICAO_CONVERSAO_CONTATO = ""; // ex.: "AW-XXXXXXXXXX/rotulo-da-conversao"
 const MEDICAO_CONVERSAO_KONSO = ""; // ex.: "AW-XXXXXXXXXX/rotulo-da-conversao"
 (() => {
