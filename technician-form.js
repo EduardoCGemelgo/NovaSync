@@ -161,6 +161,7 @@
     const body = {consentimento: consent.checked, website: form.elements.namedItem('website')?.value || ''};
     for (const [pt, en] of Object.entries(PARA_API)) body[en] = form.elements.namedItem(pt).value;
     const turnstile = form.elements.namedItem('cf-turnstile-response');
+    const widget = form.querySelector('.cf-turnstile');
     if (turnstile) body['cf-turnstile-response'] = turnstile.value;
     const liberar = () => { form.removeAttribute('aria-busy'); submit.disabled = false; back.disabled = false; };
     fetch(API, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body), credentials: 'omit'})
@@ -172,7 +173,8 @@
       .then(result => {
         if (result.ok) { try { sessionStorage.removeItem(RASCUNHO); } catch {} location.href = new URL('/cadastro-enviado', location.href).href; return; }
         liberar();
-        if (result.falhou) { falhou(result.message || 'Não foi possível enviar agora. Tente novamente em instantes.'); window.turnstile?.reset(); return; }
+        if (turnstile) window.turnstile?.reset(widget);
+        if (result.falhou) { falhou(result.message || 'Não foi possível enviar agora. Tente novamente em instantes.'); return; }
         let primeiro = null;
         for (const [en, message] of Object.entries(result.errors || {})) {
           const field = form.elements.namedItem(DA_API[en] || en);
@@ -180,7 +182,6 @@
         }
         statusMessage(result.message || 'Não foi possível enviar agora. Tente novamente em instantes.');
         if (primeiro) { if (stepOf(primeiro) !== step) showStep(stepOf(primeiro), false); primeiro.focus(); }
-        window.turnstile?.reset();
       })
       .catch(() => { liberar(); falhou('Sem conexão com o servidor. Confira sua internet e tente novamente.'); });
   });

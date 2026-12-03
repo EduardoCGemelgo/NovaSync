@@ -334,3 +334,8 @@
 }
 html[data-motion='paused'] .bl-page *, html[data-motion='paused'] .bl-page *::before, html[data-motion='paused'] .bl-page *::after { animation:none!important; transition:none!important; }
 @media (max-width:640px) { .bl-q-acoes .button { padding-inline:18px; font-size:14px; } }
+
+.bl .blog-inscricao {
+  width:min(100%,680px); margin:clamp(40px,7vh,76px) auto 0;
+  padding-top:24px; border-top:1px solid var(--bl-line2);
+}
