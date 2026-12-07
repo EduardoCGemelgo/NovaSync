@@ -346,9 +346,12 @@
   const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const $ = (id) => document.getElementById(id);
   const rows = [...document.querySelectorAll('.pc-tiers tbody tr')];
+  const contratar = document.querySelectorAll('[data-pc-contratar]');
   const calc = () => {
     const n = Math.min(20, Math.max(1, +$('pc-n').value || 1));
     const anual = (box.querySelector('input[name="pc-p"]:checked') || {}).value === 'a';
+    const plano = new URLSearchParams({ maquinas: n, ciclo: anual ? 'anual' : 'mensal' });
+    contratar.forEach((link) => { link.search = plano; });
     const base = PRECO[n - 1];
     const unit = anual ? Math.round(base * 90) / 100 : base;
     const totalMensal = n * base;
