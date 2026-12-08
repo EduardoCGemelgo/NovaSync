@@ -75,87 +75,200 @@
     </header>
 
     <main id="conteudo">
-      <!-- Herói -->
-      <section class="ki-hero wrap" aria-labelledby="ki-title">
-        <div class="ki-hero-grid">
-          <div class="ki-hero-main">
+      <!-- 1. Herói tela cheia -->
+      <section id="ki-hero" class="ki-hero" aria-labelledby="ki-title">
+        <img
+          class="ki-hero-bg"
+          src="midia/kx-amanhecer.webp"
+          width="2048"
+          height="1153"
+          alt="Técnico dentro de uma loja ao amanhecer conferindo o terminal de autoatendimento com um tablet"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <div class="ki-hero-inner wrap">
+          <div class="ki-hero-copy">
             <h1 id="ki-title">
-              Indique o Konso para quem confia em você.<br />
-              <em>Receba 10% todo mês.</em>
+              Indique uma vez.<br />
+              <em>Receba todo mês.</em>
             </h1>
-            <p class="ki-lead">
-              Você já entra na loja, vê a máquina parar no meio do movimento e conhece o dono pelo nome. Indicar o Konso é deixar o cliente avisado antes da próxima parada — e receber 10% da mensalidade dele enquanto a conta continuar ativa.
+            <p class="ki-hero-lead">
+              10% da mensalidade do Konso enquanto o cliente pagar. Aberto a qualquer pessoa — cada loja soma.
             </p>
             <div class="ki-hero-actions">
               <a class="button primary ki-cta" href="https://wa.me/5511993287070?text=Ol%C3%A1!%20Quero%20indicar%20o%20Konso.">Quero indicar o Konso</a>
-              <a class="ki-jump" href="#simulador">Simular comissão</a>
+              <a class="ki-jump" href="#carteira">Montar minha carteira</a>
             </div>
           </div>
 
-          <aside class="ki-hero-anchor" aria-label="Resumo da comissão">
-            <p class="ki-rate"><strong>10%</strong><span>da mensalidade, igual para todos</span></p>
-            <ul class="ki-anchor-facts">
-              <li>Começa na 2ª fatura paga e segue todo mês enquanto o cliente pagar.</li>
-              <li>Aberto a qualquer pessoa: técnico, gente de TI, revenda de PDV ou quem quiser indicar.</li>
-              <li>Precisa de CNPJ (MEI serve) e chave PIX para receber seu código.</li>
-            </ul>
-          </aside>
-        </div>
-        <div class="ki-pulse-rule" aria-hidden="true"></div>
-      </section>
-
-      <!-- Por que você -->
-      <section id="por-que-voce" class="ki-sec wrap" aria-labelledby="porque-title">
-        <div class="ki-editorial">
-          <header class="ki-editorial-lead">
-            <h2 id="porque-title">Quem já cuida do cliente não precisa forçar venda</h2>
-            <p>
-              Dono de negócio não troca a tranquilidade do caixa ou da recepção por uma promessa de propaganda. Ele escuta quem já entrou lá dentro e resolveu quando precisou.
-            </p>
-          </header>
-
-          <div class="ki-editorial-body">
-            <article class="ki-entry">
-              <h3>Você já está onde a máquina para</h3>
-              <p>
-                Seja você técnico de campo, profissional de TI, revenda de PDV ou alguém que acompanha pequenas e médias empresas de perto: você enxerga antes de todo mundo quando um equipamento começa a dar sinal de cansaço.
-              </p>
-            </article>
-
-            <article class="ki-entry">
-              <h3>Indicar o Konso é proteger quem confia em você</h3>
-              <p>
-                O Konso monitora máquinas Windows, Linux e Android — lendo rede, disco, impressora e USB de dia e de noite — para avisar antes de parar. Nos planos pagos, traz histórico guardado, análise de IA, probabilidade de falha e chamados integrados com a NovaSync, que resolve à distância ou com um técnico da região.
-              </p>
-            </article>
-
-            <article class="ki-entry">
-              <h3>Uma conversa honesta que segue rendendo</h3>
-              <p>
-                Você indica uma vez, sem ter que revender todo mês. Quando o cliente passa a pagar, a sua comissão de 10% acompanha cada mensalidade a partir da 2ª fatura paga. Serve para contas de 1 a 20 máquinas e também para contratos sob proposta de 21 máquinas ou mais.
-              </p>
-            </article>
-          </div>
+          <a class="ki-hook" href="#carteira">
+            <span class="ki-hook-from">10 lojas</span>
+            <strong>R$ 500<small>/mês</small></strong>
+            <span class="ki-hook-note">Simulação: 10 máquinas por loja no plano mensal, a partir da 2ª fatura paga. Não é promessa de ganho.</span>
+          </a>
         </div>
       </section>
 
-      <!-- Simulador e contas de exemplo -->
-      <section id="simulador" class="ki-sec wrap" aria-labelledby="sim-title">
+      <!-- 2. Chamariz: Monte sua carteira -->
+      <section id="carteira" class="ki-wallet-sec wrap" aria-labelledby="carteira-title">
         <header class="ki-sec-head">
-          <h2 id="sim-title">Veja a conta na prática</h2>
-          <p>
-            No Plano por máquina (1 a 20 máquinas), todas as máquinas da conta pagam o preço da faixa — de R$ 59,00 a R$ 39,00 por máquina/mês. Ajuste abaixo para simular a fatura de um cliente e a sua comissão mensal.
-          </p>
+          <h2 id="carteira-title">Monte sua carteira.</h2>
+          <p>Adicione lojas e veja a comissão mensal empilhar.</p>
         </header>
 
-        <div class="ki-sim" aria-label="Simulador de comissão do Konso">
-          <div class="ki-sim-controls">
+        <div id="ki-wallet" class="ki-wallet" style="--load: 0.5; --maq-pct: 50%;" aria-label="Simulador Monte sua carteira">
+          <div class="ki-payout">
+            <span class="ki-out-label">Comissão por mês</span>
+            <div class="ki-money-row">
+              <strong id="ki-comissao-mes" class="ki-money">R$ 500,00</strong>
+              <span class="ki-per">/mês</span>
+            </div>
+            <p id="ki-formula" class="ki-formula">10 lojas × 10 máquinas · R$ 50,00/máq · 10%</p>
+            <p class="ki-disclaimer">
+              Simulação pela tabela do plano mensal. Não é promessa de ganho. <a href="/konso-precos">Tabela oficial</a>.
+            </p>
+            <p id="ki-live" class="ki-sr" aria-live="polite" aria-atomic="true"></p>
+          </div>
+
+          <div class="ki-shops-panel">
+            <div class="ki-shops-head">
+              <span class="ki-shops-count"><strong id="ki-lit-count">10</strong> de 20 lojas</span>
+              <span class="ki-shops-hint">Toque para acender</span>
+            </div>
+
+            <div class="ki-shops" role="group" aria-label="Carteira visual de 1 a 20 lojas">
+              <button type="button" class="ki-shop is-lit" data-shop="1" aria-label="1 loja na carteira" aria-pressed="false">
+                <span class="ki-shop-roof" aria-hidden="true"></span>
+                <span class="ki-shop-win" aria-hidden="true"><span class="ki-shop-id">01</span><span class="ki-shop-meter"><i></i></span></span>
+                <span class="ki-shop-gain">+R$ 50</span>
+              </button>
+              <button type="button" class="ki-shop is-lit" data-shop="2" aria-label="2 lojas na carteira" aria-pressed="false">
+                <span class="ki-shop-roof" aria-hidden="true"></span>
+                <span class="ki-shop-win" aria-hidden="true"><span class="ki-shop-id">02</span><span class="ki-shop-meter"><i></i></span></span>
+                <span class="ki-shop-gain">+R$ 50</span>
+              </button>
+              <button type="button" class="ki-shop is-lit" data-shop="3" aria-label="3 lojas na carteira" aria-pressed="false">
+                <span class="ki-shop-roof" aria-hidden="true"></span>
+                <span class="ki-shop-win" aria-hidden="true"><span class="ki-shop-id">03</span><span class="ki-shop-meter"><i></i></span></span>
+                <span class="ki-shop-gain">+R$ 50</span>
+              </button>
+              <button type="button" class="ki-shop is-lit" data-shop="4" aria-label="4 lojas na carteira" aria-pressed="false">
+                <span class="ki-shop-roof" aria-hidden="true"></span>
+                <span class="ki-shop-win" aria-hidden="true"><span class="ki-shop-id">04</span><span class="ki-shop-meter"><i></i></span></span>
+                <span class="ki-shop-gain">+R$ 50</span>
+              </button>
+              <button type="button" class="ki-shop is-lit" data-shop="5" aria-label="5 lojas na carteira" aria-pressed="false">
+                <span class="ki-shop-roof" aria-hidden="true"></span>
+                <span class="ki-shop-win" aria-hidden="true"><span class="ki-shop-id">05</span><span class="ki-shop-meter"><i></i></span></span>
+                <span class="ki-shop-gain">+R$ 50</span>
+              </button>
+              <button type="button" class="ki-shop is-lit" data-shop="6" aria-label="6 lojas na carteira" aria-pressed="false">
+                <span class="ki-shop-roof" aria-hidden="true"></span>
+                <span class="ki-shop-win" aria-hidden="true"><span class="ki-shop-id">06</span><span class="ki-shop-meter"><i></i></span></span>
+                <span class="ki-shop-gain">+R$ 50</span>
+              </button>
+              <button type="button" class="ki-shop is-lit" data-shop="7" aria-label="7 lojas na carteira" aria-pressed="false">
+                <span class="ki-shop-roof" aria-hidden="true"></span>
+                <span class="ki-shop-win" aria-hidden="true"><span class="ki-shop-id">07</span><span class="ki-shop-meter"><i></i></span></span>
+                <span class="ki-shop-gain">+R$ 50</span>
+              </button>
+              <button type="button" class="ki-shop is-lit" data-shop="8" aria-label="8 lojas na carteira" aria-pressed="false">
+                <span class="ki-shop-roof" aria-hidden="true"></span>
+                <span class="ki-shop-win" aria-hidden="true"><span class="ki-shop-id">08</span><span class="ki-shop-meter"><i></i></span></span>
+                <span class="ki-shop-gain">+R$ 50</span>
+              </button>
+              <button type="button" class="ki-shop is-lit" data-shop="9" aria-label="9 lojas na carteira" aria-pressed="false">
+                <span class="ki-shop-roof" aria-hidden="true"></span>
+                <span class="ki-shop-win" aria-hidden="true"><span class="ki-shop-id">09</span><span class="ki-shop-meter"><i></i></span></span>
+                <span class="ki-shop-gain">+R$ 50</span>
+              </button>
+              <button type="button" class="ki-shop is-lit" data-shop="10" aria-label="10 lojas na carteira" aria-pressed="true">
+                <span class="ki-shop-roof" aria-hidden="true"></span>
+                <span class="ki-shop-win" aria-hidden="true"><span class="ki-shop-id">10</span><span class="ki-shop-meter"><i></i></span></span>
+                <span class="ki-shop-gain">+R$ 50</span>
+              </button>
+              <button type="button" class="ki-shop" data-shop="11" aria-label="11 lojas na carteira" aria-pressed="false">
+                <span class="ki-shop-roof" aria-hidden="true"></span>
+                <span class="ki-shop-win" aria-hidden="true"><span class="ki-shop-id">11</span><span class="ki-shop-meter"><i></i></span></span>
+                <span class="ki-shop-gain">—</span>
+              </button>
+              <button type="button" class="ki-shop" data-shop="12" aria-label="12 lojas na carteira" aria-pressed="false">
+                <span class="ki-shop-roof" aria-hidden="true"></span>
+                <span class="ki-shop-win" aria-hidden="true"><span class="ki-shop-id">12</span><span class="ki-shop-meter"><i></i></span></span>
+                <span class="ki-shop-gain">—</span>
+              </button>
+              <button type="button" class="ki-shop" data-shop="13" aria-label="13 lojas na carteira" aria-pressed="false">
+                <span class="ki-shop-roof" aria-hidden="true"></span>
+                <span class="ki-shop-win" aria-hidden="true"><span class="ki-shop-id">13</span><span class="ki-shop-meter"><i></i></span></span>
+                <span class="ki-shop-gain">—</span>
+              </button>
+              <button type="button" class="ki-shop" data-shop="14" aria-label="14 lojas na carteira" aria-pressed="false">
+                <span class="ki-shop-roof" aria-hidden="true"></span>
+                <span class="ki-shop-win" aria-hidden="true"><span class="ki-shop-id">14</span><span class="ki-shop-meter"><i></i></span></span>
+                <span class="ki-shop-gain">—</span>
+              </button>
+              <button type="button" class="ki-shop" data-shop="15" aria-label="15 lojas na carteira" aria-pressed="false">
+                <span class="ki-shop-roof" aria-hidden="true"></span>
+                <span class="ki-shop-win" aria-hidden="true"><span class="ki-shop-id">15</span><span class="ki-shop-meter"><i></i></span></span>
+                <span class="ki-shop-gain">—</span>
+              </button>
+              <button type="button" class="ki-shop" data-shop="16" aria-label="16 lojas na carteira" aria-pressed="false">
+                <span class="ki-shop-roof" aria-hidden="true"></span>
+                <span class="ki-shop-win" aria-hidden="true"><span class="ki-shop-id">16</span><span class="ki-shop-meter"><i></i></span></span>
+                <span class="ki-shop-gain">—</span>
+              </button>
+              <button type="button" class="ki-shop" data-shop="17" aria-label="17 lojas na carteira" aria-pressed="false">
+                <span class="ki-shop-roof" aria-hidden="true"></span>
+                <span class="ki-shop-win" aria-hidden="true"><span class="ki-shop-id">17</span><span class="ki-shop-meter"><i></i></span></span>
+                <span class="ki-shop-gain">—</span>
+              </button>
+              <button type="button" class="ki-shop" data-shop="18" aria-label="18 lojas na carteira" aria-pressed="false">
+                <span class="ki-shop-roof" aria-hidden="true"></span>
+                <span class="ki-shop-win" aria-hidden="true"><span class="ki-shop-id">18</span><span class="ki-shop-meter"><i></i></span></span>
+                <span class="ki-shop-gain">—</span>
+              </button>
+              <button type="button" class="ki-shop" data-shop="19" aria-label="19 lojas na carteira" aria-pressed="false">
+                <span class="ki-shop-roof" aria-hidden="true"></span>
+                <span class="ki-shop-win" aria-hidden="true"><span class="ki-shop-id">19</span><span class="ki-shop-meter"><i></i></span></span>
+                <span class="ki-shop-gain">—</span>
+              </button>
+              <button type="button" class="ki-shop" data-shop="20" aria-label="20 lojas na carteira" aria-pressed="false">
+                <span class="ki-shop-roof" aria-hidden="true"></span>
+                <span class="ki-shop-win" aria-hidden="true"><span class="ki-shop-id">20</span><span class="ki-shop-meter"><i></i></span></span>
+                <span class="ki-shop-gain">—</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="ki-controls">
             <div class="ki-control">
               <div class="ki-control-head">
-                <label for="ki-maq">Máquinas por cliente</label>
+                <label for="ki-cli">Lojas na carteira</label>
+                <output id="ki-cli-out" for="ki-cli">10 lojas</output>
+              </div>
+              <div class="ki-range-row">
+                <button type="button" id="ki-cli-minus" class="ki-step-btn" aria-label="Menos uma loja">−</button>
+                <input
+                  type="range"
+                  id="ki-cli"
+                  name="clientes"
+                  min="1"
+                  max="20"
+                  step="1"
+                  value="10"
+                  style="--fill: 47.37%"
+                  aria-valuetext="10 lojas"
+                />
+                <button type="button" id="ki-cli-plus" class="ki-step-btn" aria-label="Mais uma loja">+</button>
+              </div>
+            </div>
+
+            <div class="ki-control">
+              <div class="ki-control-head">
+                <label for="ki-maq">Máquinas por loja</label>
                 <div class="ki-control-vals">
-                  <output id="ki-maq-out" for="ki-maq">3 máquinas</output>
-                  <span id="ki-faixa-out" class="ki-faixa">R$ 57,00 por máquina/mês</span>
+                  <output id="ki-maq-out" for="ki-maq">10 máquinas</output>
+                  <span id="ki-faixa-out" class="ki-faixa">R$ 50/máq</span>
                 </div>
               </div>
               <div class="ki-range-row">
@@ -167,252 +280,150 @@
                   min="1"
                   max="20"
                   step="1"
-                  value="3"
-                  style="--fill: 10.5%"
+                  value="10"
+                  style="--fill: 47.37%"
                   aria-describedby="ki-faixa-out"
+                  aria-valuetext="10 máquinas, R$ 50,00 por máquina por mês"
                 />
                 <button type="button" id="ki-maq-plus" class="ki-step-btn" aria-label="Mais uma máquina">+</button>
               </div>
-              <div class="ki-scale" aria-hidden="true">
-                <span>1</span><span>5</span><span>10</span><span>15</span><span>20</span>
-              </div>
             </div>
 
-            <div class="ki-control">
-              <div class="ki-control-head">
-                <label for="ki-cli">Quantidade de clientes</label>
-                <div class="ki-control-vals">
-                  <output id="ki-cli-out" for="ki-cli">1 cliente</output>
-                </div>
-              </div>
-              <div class="ki-range-row">
-                <button type="button" id="ki-cli-minus" class="ki-step-btn" aria-label="Menos um cliente" disabled>−</button>
-                <input
-                  type="range"
-                  id="ki-cli"
-                  name="clientes"
-                  min="1"
-                  max="20"
-                  step="1"
-                  value="1"
-                  style="--fill: 0%"
-                />
-                <button type="button" id="ki-cli-plus" class="ki-step-btn" aria-label="Mais um cliente">+</button>
-              </div>
-              <div class="ki-scale" aria-hidden="true">
-                <span>1</span><span>5</span><span>10</span><span>15</span><span>20</span>
-              </div>
-            </div>
+            <p class="ki-enterprise">21+ máquinas sob proposta também entram.</p>
           </div>
 
-          <div class="ki-sim-output" aria-live="polite">
-            <div class="ki-payout">
-              <span class="ki-out-label">Sua comissão por mês</span>
-              <strong id="ki-comissao-mes" class="ki-money">R$ 17,10</strong>
-              <p id="ki-formula" class="ki-formula">1 cliente × 3 máquinas × R$ 57,00 × 10%</p>
-            </div>
-
-            <dl class="ki-invoice">
-              <div>
-                <dt>Fatura por cliente</dt>
-                <dd id="ki-fatura-cliente">R$ 171,00</dd>
-              </div>
-              <div>
-                <dt>Preço por máquina</dt>
-                <dd id="ki-preco-faixa">R$ 57,00</dd>
-              </div>
-            </dl>
-
-            <p class="ki-sim-note">
-              Simulação pela tabela do plano mensal, não promessa de ganho. A comissão vale sobre a mensalidade paga a partir da 2ª fatura. Fonte oficial: <a href="/konso-precos">tabela de preços do Konso</a>.
-            </p>
+          <div class="ki-presets" role="group" aria-label="Cenários de simulação">
+            <button type="button" class="ki-sc-btn" data-cli="10" data-maq="3" aria-pressed="false">
+              <span>10 lojas × 3 máq.</span>
+              <strong>R$ 171</strong>
+            </button>
+            <button type="button" class="ki-sc-btn" data-cli="10" data-maq="8" aria-pressed="false">
+              <span>10 lojas × 8 máq.</span>
+              <strong>R$ 416</strong>
+            </button>
+            <button type="button" class="ki-sc-btn is-on" data-cli="10" data-maq="10" aria-pressed="true">
+              <span>10 lojas × 10 máq.</span>
+              <strong>R$ 500</strong>
+            </button>
           </div>
-        </div>
-
-        <div class="ki-examples">
-          <div class="ki-examples-head">
-            <h3>Exemplos por cliente no plano mensal</h3>
-            <p>
-              Valores retirados da <a href="/konso-precos">tabela oficial do Konso</a>. Escolha uma linha para carregar no simulador.
-            </p>
-          </div>
-
-          <table class="ki-table">
-            <thead>
-              <tr>
-                <th scope="col">Conta do cliente</th>
-                <th scope="col">Fatura mensal</th>
-                <th scope="col">Comissão (10%)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr data-preset="1">
-                <th scope="row"><button type="button" class="ki-preset-btn" data-maq="1" aria-pressed="false">1 máquina</button></th>
-                <td>R$ 59,00</td>
-                <td class="ki-money-cell">R$ 5,90</td>
-              </tr>
-              <tr data-preset="3" class="is-on">
-                <th scope="row"><button type="button" class="ki-preset-btn" data-maq="3" aria-pressed="true">3 máquinas</button></th>
-                <td>R$ 171,00</td>
-                <td class="ki-money-cell">R$ 17,10</td>
-              </tr>
-              <tr data-preset="10">
-                <th scope="row"><button type="button" class="ki-preset-btn" data-maq="10" aria-pressed="false">10 máquinas</button></th>
-                <td>R$ 500,00</td>
-                <td class="ki-money-cell">R$ 50,00</td>
-              </tr>
-              <tr data-preset="20">
-                <th scope="row"><button type="button" class="ki-preset-btn" data-maq="20" aria-pressed="false">20 máquinas</button></th>
-                <td>R$ 780,00</td>
-                <td class="ki-money-cell">R$ 78,00</td>
-              </tr>
-            </tbody>
-          </table>
-
-          <p class="ki-enterprise-note">
-            <strong>21 máquinas ou mais (empresas e pós-venda):</strong> contratação sob proposta — também entra no programa, com 10% sobre a mensalidade do contrato. Consulte as condições em <a href="/konso-precos">Preços do Konso</a>.
-          </p>
         </div>
       </section>
 
-      <!-- Como funciona -->
-      <section id="como-funciona-indicacao" class="ki-sec wrap" aria-labelledby="passos-title">
-        <div class="ki-steps-layout">
-          <header class="ki-steps-head">
-            <h2 id="passos-title">Como funciona, passo a passo</h2>
-            <p>
-              Hoje a entrada no programa é feita direto com a nossa equipe pelo WhatsApp.
-            </p>
-          </header>
-
-          <ol class="ki-steps">
-            <li>
-              <span class="ki-step-num" aria-hidden="true">01</span>
-              <div>
-                <h3>Peça o seu código pelo WhatsApp</h3>
-                <p>
-                  Fale com a gente pelo botão desta página. Antes de emitir o seu código de indicação, pedimos seu CNPJ (MEI serve) e a sua chave PIX.
-                </p>
-              </div>
-            </li>
-            <li>
-              <span class="ki-step-num" aria-hidden="true">02</span>
-              <div>
-                <h3>Apresente o Konso para quem precisa</h3>
-                <p>
-                  Indique para os clientes que já confiam no seu trabalho usando o seu código. Eles podem começar no plano Grátis (até 3 máquinas) para conhecer o monitoramento ao vivo ou já contratar o plano pago.
-                </p>
-              </div>
-            </li>
-            <li>
-              <span class="ki-step-num" aria-hidden="true">03</span>
-              <div>
-                <h3>O cliente passa para o plano pago</h3>
-                <p>
-                  Contas no plano Grátis não geram comissão. Quando o cliente contrata o Plano por máquina (1 a 20 máquinas) ou fecha um contrato sob proposta (21 máquinas ou mais), a conta entra na sua base de indicações.
-                </p>
-              </div>
-            </li>
-            <li>
-              <span class="ki-step-num" aria-hidden="true">04</span>
-              <div>
-                <h3>Comissão todo mês a partir da 2ª fatura paga</h3>
-                <p>
-                  A partir da 2ª fatura paga pelo cliente, você recebe 10% da mensalidade todo mês na sua chave PIX, enquanto ele continuar pagando. Se o cliente cancelar, a comissão para. Para receber, você emite nota de serviço com o seu CNPJ.
-                </p>
-              </div>
-            </li>
-          </ol>
-        </div>
+      <!-- 3. Três passos numa linha do tempo -->
+      <section id="como-funciona-indicacao" class="ki-timeline-sec wrap" aria-labelledby="passos-title">
+        <h2 id="passos-title">Três passos para começar.</h2>
+        <ol class="ki-timeline">
+          <li>
+            <span class="ki-node" aria-hidden="true">01</span>
+            <h3>Peça seu código</h3>
+            <p>Chame no WhatsApp com CNPJ (MEI serve) e PIX.</p>
+          </li>
+          <li>
+            <span class="ki-node" aria-hidden="true">02</span>
+            <h3>Indique o Konso</h3>
+            <p>O cliente assina de 1 a 20 máquinas ou sob proposta.</p>
+          </li>
+          <li class="is-pay">
+            <span class="ki-node" aria-hidden="true">03</span>
+            <h3>Receba todo mês</h3>
+            <p>Da 2ª fatura paga em diante: 10% no PIX, com nota do CNPJ.</p>
+          </li>
+        </ol>
       </section>
 
-      <!-- Regras claras e honestas -->
-      <section id="regras" class="ki-sec wrap" aria-labelledby="regras-title">
-        <header class="ki-sec-head">
-          <h2 id="regras-title">Regras claras desde o começo</h2>
+      <!-- 4. Por que o lojista agradece -->
+      <section id="lojista" class="ki-story-band" aria-labelledby="lojista-title">
+        <img
+          class="ki-band-bg ki-story-bg"
+          src="midia/drama-loja.webp"
+          width="2200"
+          height="1237"
+          alt="Maquininha de cartão sobre o balcão de uma loja exibindo a tela Offline em vermelho"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="ki-story-inner wrap">
+          <h2 id="lojista-title">Por que o lojista agradece.</h2>
           <p>
-            Preferimos deixar tudo combinado antes da primeira indicação. Isso protege a sua relação com o cliente e a sua relação com a NovaSync.
+            O Konso vigia rede, disco, impressora e USB a cada 10 minutos, avisa antes de parar e a NovaSync resolve à distância ou com técnico da região.
           </p>
-        </header>
-
-        <div class="ki-rules">
-          <div class="ki-rule-col">
-            <h3>O que entra na comissão</h3>
-            <ul class="ki-rule-list">
-              <li>
-                <span class="ki-mark-ok" aria-hidden="true">✓</span>
-                <span><strong>10% igual para todos:</strong> o percentual é o mesmo para qualquer indicador, sobre a mensalidade do cliente indicado.</span>
-              </li>
-              <li>
-                <span class="ki-mark-ok" aria-hidden="true">✓</span>
-                <span><strong>Vale do pequeno ao grande:</strong> entra tanto o Plano por máquina (1 a 20 máquinas) quanto contratos sob proposta para 21 máquinas ou mais.</span>
-              </li>
-              <li>
-                <span class="ki-mark-ok" aria-hidden="true">✓</span>
-                <span><strong>Comissão contínua:</strong> começa na 2ª fatura paga e segue mês a mês enquanto o cliente continuar pagando.</span>
-              </li>
-              <li>
-                <span class="ki-mark-ok" aria-hidden="true">✓</span>
-                <span><strong>Aberto a qualquer pessoa:</strong> técnico, gente de TI, revenda de PDV ou quem quiser indicar — com CNPJ (MEI serve) e chave PIX cadastrados antes do código. O pagamento é por PIX, com nota do seu CNPJ.</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="ki-rule-col">
-            <h3>O que não entra e cuidados ao indicar</h3>
-            <ul class="ki-rule-list">
-              <li>
-                <span class="ki-mark-no" aria-hidden="true">—</span>
-                <span><strong>Só sobre a mensalidade:</strong> não há comissão sobre créditos comprados, visitas técnicas, horas extras nem chamado acima do teto.</span>
-              </li>
-              <li>
-                <span class="ki-mark-no" aria-hidden="true">—</span>
-                <span><strong>Plano Grátis não comissiona:</strong> contas no plano Grátis (até 3 máquinas) não geram comissão até passarem a pagar.</span>
-              </li>
-              <li>
-                <span class="ki-mark-no" aria-hidden="true">—</span>
-                <span><strong>Cancelou, parou:</strong> se o cliente encerrar o plano pago, a comissão daquela conta também para.</span>
-              </li>
-              <li>
-                <span class="ki-mark-no" aria-hidden="true">—</span>
-                <span><strong>Não prometa o que o Grátis não faz:</strong> o Grátis monitora até 3 máquinas ao vivo e permite abrir chamados pagos avulsos. Histórico guardado, análise de IA, probabilidade de falha e chamados integrados são dos planos pagos.</span>
-              </li>
-            </ul>
-          </div>
         </div>
       </section>
 
-      <!-- Chamada final -->
-      <section id="quero-indicar" class="ki-close wrap" aria-labelledby="close-title">
-        <div class="ki-close-box">
-          <div class="ki-close-copy">
-            <h2 id="close-title">Quer começar a indicar o Konso?</h2>
-            <p>
-              Ainda não existe formulário nem painel de indicador: a liberação do seu código é feita direto com a nossa equipe pelo WhatsApp. Tenha em mãos seu CNPJ (MEI serve) e sua chave PIX.
-            </p>
-            <div class="ki-close-actions">
-              <a class="button primary ki-cta" href="https://wa.me/5511993287070?text=Ol%C3%A1!%20Quero%20indicar%20o%20Konso.">Quero indicar o Konso</a>
-              <a class="ki-jump" href="/konso-precos">Ver tabela de preços do Konso</a>
+      <!-- 5. Regras completas recolhidas -->
+      <section id="regras" class="ki-rules-sec wrap" aria-labelledby="regras-title">
+        <h2 id="regras-title" class="ki-sr">Regras do programa de indicação</h2>
+        <details class="ki-details">
+          <summary class="ki-details-summary">
+            <span class="ki-details-title">
+              <strong>Ler todas as regras do programa</strong>
+              <small>O que entra, o que não entra e cuidados ao indicar</small>
+            </span>
+            <span class="ki-details-ico" aria-hidden="true"></span>
+          </summary>
+
+          <div class="ki-details-body">
+            <div class="ki-rule-col">
+              <h3>Como funciona a comissão</h3>
+              <ul>
+                <li><strong>10% igual para todos:</strong> o percentual é o mesmo para qualquer indicador, sobre a mensalidade do cliente indicado.</li>
+                <li><strong>Começa na 2ª fatura paga:</strong> segue todo mês enquanto o cliente continuar pagando. Se cancelar, a comissão daquela conta para.</li>
+                <li><strong>Aberto a qualquer pessoa:</strong> exige CNPJ (MEI serve) e chave PIX cadastrados antes de emitir seu código.</li>
+                <li><strong>Pagamento por PIX com nota:</strong> você emite nota de serviço do seu CNPJ para receber. Não há formulário nem painel — tudo é liberado pelo WhatsApp.</li>
+                <li><strong>Planos incluídos:</strong> Plano por máquina (1 a 20 máquinas, de R$ 59,00 a R$ 39,00 por máquina/mês — veja a <a href="/konso-precos">tabela oficial de preços</a>) e contratos sob proposta para 21 máquinas ou mais.</li>
+              </ul>
+            </div>
+
+            <div class="ki-rule-col">
+              <h3>Limites e cuidados ao apresentar</h3>
+              <ul>
+                <li><strong>Só sobre a mensalidade:</strong> não há comissão sobre compra de créditos, visitas técnicas, horas extras nem chamado acima do teto.</li>
+                <li><strong>Plano Grátis não comissiona:</strong> contas no plano Grátis (até 3 máquinas) não geram comissão até passarem para um plano pago.</li>
+                <li><strong>O que o Konso faz:</strong> vigia máquinas Windows, Linux e Android, lê rede, disco, impressora e USB a cada 10 minutos e avisa antes de parar; a NovaSync resolve à distância ou com técnico da região.</li>
+                <li><strong>Não prometa o que o Grátis não faz:</strong> histórico, análise de IA, probabilidade de falha e chamados integrados são exclusivos dos planos pagos.</li>
+              </ul>
             </div>
           </div>
+        </details>
+      </section>
 
-          <div class="ki-close-links">
-            <div>
-              <span>WhatsApp</span>
-              <a href="https://wa.me/5511993287070?text=Ol%C3%A1!%20Quero%20indicar%20o%20Konso.">(11) 99328-7070</a>
-            </div>
-            <div>
-              <span>Comercial</span>
-              <!--email_off--><a href="mailto:comercial@nova-sync.net">comercial@nova-sync.net</a><!--/email_off-->
-            </div>
-            <div>
-              <span>Tabela oficial</span>
-              <a href="/konso-precos">Preços do Konso</a>
-            </div>
+      <!-- 6. Chamada final -->
+      <section id="quero-indicar" class="ki-close" aria-labelledby="close-title">
+        <img
+          class="ki-band-bg ki-close-bg"
+          src="midia/home-hero.webp"
+          width="2048"
+          height="1144"
+          alt="Profissional com maleta caminhando por uma rua comercial ao entardecer"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="ki-close-inner wrap">
+          <h2 id="close-title">Comece sua carteira hoje.</h2>
+          <p class="ki-close-lead">
+            Sem formulário nem painel. Liberação direta no WhatsApp com CNPJ (MEI serve) e PIX.
+          </p>
+          <div class="ki-close-actions">
+            <a class="button primary ki-cta" href="https://wa.me/5511993287070?text=Ol%C3%A1!%20Quero%20indicar%20o%20Konso.">Quero indicar o Konso</a>
+            <a class="ki-jump" href="/konso-precos">Tabela de preços</a>
           </div>
         </div>
       </section>
     </main>
+
+    <!-- Barra fixa mobile: aparece só depois do herói e some antes da chamada final e do rodapé -->
+    <div id="ki-mob-bar" class="ki-mob-bar" aria-hidden="true">
+      <div class="ki-mob-val">
+        <strong id="ki-mob-money">R$ 500,00</strong>
+        <span>/mês · simulação</span>
+      </div>
+      <a
+        id="ki-mob-cta"
+        class="button primary ki-mob-cta"
+        href="https://wa.me/5511993287070?text=Ol%C3%A1!%20Quero%20indicar%20o%20Konso."
+        tabindex="-1"
+      >Quero indicar o Konso</a>
+    </div>
 
     <footer class="footer" role="contentinfo">
       <div class="wrap">

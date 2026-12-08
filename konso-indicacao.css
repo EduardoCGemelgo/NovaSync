@@ -1,6 +1,6 @@
 /* Programa de indicação do Konso (/konso-indicacao).
    Carrega depois de novasync.css e kx.css.
-   Paleta: fundo #050609, lilás #d7c5ff, violeta #9b83ee, azul claro #c0d1f5, verde #4ade80 só para dinheiro/confirmação. */
+   Paleta: fundo #050609, lilás #d7c5ff, violeta #9b83ee, azul claro #c0d1f5, verde #4ade80 só para dinheiro. */
 
 body.ki {
   background: #050609;
@@ -8,7 +8,6 @@ body.ki {
   overflow-x: clip;
 }
 
-/* Remove a animação de fundo genérica do novasync.css para manter um único momento de movimento deliberado. */
 body.ki::before {
   display: none;
 }
@@ -22,19 +21,32 @@ body.ki::before {
   min-width: 0;
 }
 
+.ki-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 .ki a:focus-visible,
-.ki button:focus-visible {
+.ki button:focus-visible,
+.ki summary:focus-visible {
   outline: 3px solid #c0d1f5;
   outline-offset: 3px;
 }
 
-/* Botão principal e link de apoio */
+/* Botões e links de apoio */
 .ki-cta {
-  min-height: 52px;
-  padding: 14px 28px;
-  font-size: 15px;
+  min-height: 54px;
+  padding: 15px 30px;
+  font-size: 15.5px;
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 
 .ki-jump {
@@ -46,7 +58,7 @@ body.ki::before {
   font-size: 15px;
   font-weight: 600;
   border-bottom: 1px solid #9b83ee80;
-  transition: color 0.16s, border-color 0.16s;
+  transition: color 0.18s, border-color 0.18s;
 }
 
 .ki-jump:hover {
@@ -54,26 +66,70 @@ body.ki::before {
   border-bottom-color: #d7c5ff;
 }
 
-/* Herói assimétrico editorial */
+/* ==========================================================================
+   1. HERÓI TELA CHEIA — foto ao amanhecer, título monumental, respiro
+   ========================================================================== */
 .ki-hero {
-  padding-top: clamp(128px, 14vw, 176px);
-  padding-bottom: 0;
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  background: #050609;
 }
 
-.ki-hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
-  gap: clamp(32px, 5vw, 72px);
-  align-items: end;
+.ki-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 78% 48%;
+  animation: ki-bg-settle 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes ki-bg-settle {
+  from {
+    transform: scale(1.05);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.ki-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #050609 0%, #050609d9 30%, #05060973 56%, #05060900 100%),
+    linear-gradient(180deg, #050609cc 0%, #05060900 22%, #05060900 66%, #050609 100%);
+}
+
+.ki-hero-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: clamp(36px, 6svh, 72px);
+  padding-top: clamp(132px, 16svh, 180px);
+  padding-bottom: clamp(36px, 5.5svh, 64px);
+}
+
+.ki-hero-copy {
+  max-width: 860px;
 }
 
 .ki-hero h1 {
-  font-size: clamp(36px, 5.2vw, 72px);
+  font-size: clamp(44px, 6.6vw, 94px);
   font-weight: 600;
-  letter-spacing: -0.055em;
-  line-height: 1.05;
-  color: #f3eeff;
-  max-width: 17ch;
+  letter-spacing: -0.058em;
+  line-height: 0.98;
+  color: #f5f2ff;
+  animation: ki-rise 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 .ki-hero h1 em {
@@ -81,195 +137,223 @@ body.ki::before {
   font-style: normal;
 }
 
-.ki-lead {
-  margin-top: 24px;
-  max-width: 54ch;
-  color: #c2cadc;
-  font-size: clamp(16px, 1.35vw, 18.5px);
-  line-height: 1.7;
+.ki-hero-lead {
+  margin-top: clamp(18px, 2.5svh, 28px);
+  max-width: 46ch;
+  color: #d2d9ec;
+  font-size: clamp(16.5px, 1.4vw, 20px);
+  line-height: 1.55;
+  animation: ki-rise 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s both;
 }
 
 .ki-hero-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px 26px;
-  margin-top: 34px;
+  gap: 14px 28px;
+  margin-top: clamp(26px, 3.6svh, 38px);
+  animation: ki-rise 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) 0.18s both;
 }
 
-/* Coluna âncora do herói */
-.ki-hero-anchor {
-  padding-left: clamp(22px, 2.8vw, 36px);
-  border-left: 1px solid #2a3047;
+.ki-hook {
+  align-self: stretch;
   display: grid;
-  gap: 20px;
+  grid-template-columns: auto auto minmax(0, 34ch);
+  justify-content: start;
+  align-items: center;
+  gap: 10px 32px;
+  padding-top: clamp(18px, 2.6svh, 26px);
+  border-top: 1px solid #ffffff24;
+  font-variant-numeric: tabular-nums;
+  animation: ki-rise 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) 0.26s both;
 }
 
-.ki-rate {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin: 0;
+.ki-hook-from {
+  color: #f5f2ff;
+  font-size: clamp(24px, 2.8vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
 }
 
-.ki-rate strong {
+.ki-hook strong {
   color: #4ade80;
-  font-size: clamp(54px, 6vw, 84px);
+  font-size: clamp(56px, 7vw, 104px);
   font-weight: 700;
   letter-spacing: -0.06em;
-  line-height: 0.95;
-  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
 }
 
-.ki-rate span {
-  color: #eef1ff;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.35;
+.ki-hook small {
+  font-size: 0.28em;
+  letter-spacing: -0.02em;
 }
 
-.ki-anchor-facts {
-  margin: 0;
-  padding: 18px 0 0;
-  list-style: none;
-  border-top: 1px solid #1e2336;
-  display: grid;
-  gap: 12px;
-  color: #b7c0d6;
-  font-size: 14.5px;
-  line-height: 1.55;
+.ki-hook-note {
+  color: #c8d0e4;
+  font-size: 13.5px;
+  line-height: 1.5;
 }
 
-.ki-anchor-facts li {
-  position: relative;
-  padding-left: 16px;
+@media (max-width: 760px) {
+  .ki-hook {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
 }
 
-.ki-anchor-facts li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.62em;
-  width: 6px;
-  height: 1px;
-  background: #9b83ee;
+@keyframes ki-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-/* Único momento de movimento da página: traço luminoso contínuo na linha do herói */
-.ki-pulse-rule {
-  position: relative;
-  height: 1px;
-  margin-top: clamp(48px, 6vw, 76px);
-  background: #232838;
-  overflow: hidden;
-}
-
-.ki-pulse-rule::after {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 28%;
-  background: linear-gradient(90deg, transparent, #9b83ee 45%, #d7c5ff 78%, transparent);
-  transform: translateX(-110%);
-  animation: ki-trace 8s ease-in-out infinite;
-}
-
-@keyframes ki-trace {
-  0% { transform: translateX(-110%); }
-  65%, 100% { transform: translateX(420%); }
-}
-
-/* Ritmo de seções */
-.ki-sec {
-  padding-top: clamp(68px, 8.5vw, 118px);
+/* ==========================================================================
+   2. CHAMARIZ: MONTE SUA CARTEIRA
+   ========================================================================== */
+.ki-wallet-sec {
+  padding-block: clamp(88px, 11vw, 152px);
 }
 
 .ki-sec-head {
-  max-width: 720px;
-  margin-bottom: clamp(28px, 3.6vw, 44px);
+  max-width: 640px;
+  margin-bottom: clamp(32px, 4.2vw, 52px);
 }
 
 .ki-sec-head h2,
-.ki-editorial-lead h2,
-.ki-steps-head h2 {
-  font-size: clamp(30px, 4vw, 52px);
+.ki-timeline-sec h2 {
+  font-size: clamp(34px, 4.6vw, 64px);
   font-weight: 600;
-  letter-spacing: -0.05em;
-  line-height: 1.08;
-  color: #f3eeff;
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+  color: #f5f2ff;
 }
 
-.ki-sec-head p,
-.ki-editorial-lead p,
-.ki-steps-head p {
-  margin-top: 16px;
+.ki-sec-head p {
+  margin-top: 14px;
   color: #bcc5da;
-  font-size: 16px;
-  line-height: 1.7;
-  max-width: 58ch;
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.55;
 }
 
-/* Por que você — layout editorial em duas colunas sem grade de cards */
-.ki-editorial {
+.ki-wallet {
+  --load: 0.5;
+  --maq-pct: 50%;
+  position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: clamp(32px, 5vw, 80px);
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  grid-template-areas:
+    "shops   payout"
+    "presets controls";
+  gap: clamp(24px, 3.2vw, 40px) clamp(24px, 4vw, 52px);
+  padding: clamp(24px, 3.8vw, 44px);
+  border: 1px solid #282f48;
+  border-radius: 28px;
+  background: #080b13;
+  overflow: hidden;
   align-items: start;
 }
 
-.ki-editorial-lead {
-  position: sticky;
-  top: 112px;
+/* Brilho ambiental que intensifica conforme a carteira acende */
+.ki-wallet::before {
+  content: "";
+  position: absolute;
+  inset: -20% -10% auto;
+  height: 70%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(50% 60% at 24% 30%, #9b83ee33, transparent 72%),
+    radial-gradient(42% 55% at 80% 24%, #c0d1f518, transparent 70%);
+  opacity: calc(0.28 + var(--load) * 0.72);
+  transition: opacity 0.4s ease;
 }
 
-.ki-editorial-body {
-  border-top: 1px solid #232838;
+/* Valor mensal GIGANTE */
+.ki-payout {
+  grid-area: payout;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #1e2438;
+  display: grid;
+  gap: 8px;
 }
 
-.ki-entry {
-  padding-block: clamp(24px, 3vw, 34px);
-  border-bottom: 1px solid #232838;
-}
-
-.ki-entry h3 {
-  font-size: clamp(20px, 2vw, 25px);
+.ki-out-label {
+  color: #c0d1f5;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.25;
-  color: #f3eeff;
+  letter-spacing: -0.01em;
 }
 
-.ki-entry p {
-  margin-top: 12px;
-  color: #bcc5da;
-  font-size: 15.5px;
-  line-height: 1.72;
-  max-width: 56ch;
+.ki-money-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
 }
 
-/* Simulador — peça central */
-.ki-sim {
+.ki-money {
+  color: #4ade80;
+  font-size: clamp(46px, 5.4vw, 76px);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 0.96;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: text-shadow 0.25s ease;
+}
+
+.ki-money.is-active {
+  text-shadow: 0 0 36px #4ade8040;
+}
+
+.ki-per {
+  color: #a9b4ce;
+  font-size: clamp(18px, 1.8vw, 24px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.ki-formula {
+  margin-top: 4px;
+  color: #c8d0e4;
+  font-size: 14px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.ki-disclaimer {
+  margin-top: 6px;
+  color: #a4afc9;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ki-disclaimer a {
+  color: #d7c5ff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.ki-disclaimer a:hover {
+  color: #ffffff;
+}
+
+/* Grade visual das 20 lojas (vitrines que acendem) */
+.ki-shops-panel {
+  grid-area: shops;
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  gap: clamp(24px, 4vw, 48px);
-  padding: clamp(24px, 3.6vw, 40px);
-  border: 1px solid #2d344e;
-  border-radius: 24px;
-  background: #0a0d16;
-  align-items: start;
+  gap: 14px;
 }
 
-.ki-sim-controls {
-  display: grid;
-  gap: 30px;
-}
-
-.ki-control {
-  display: grid;
-  gap: 10px;
-}
-
-.ki-control-head {
+.ki-shops-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -277,23 +361,209 @@ body.ki::before {
   gap: 6px 16px;
 }
 
+.ki-shops-count {
+  color: #c8d0e4;
+  font-size: 14.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ki-shops-count strong {
+  color: #f5f2ff;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.ki-shops-hint {
+  color: #9ba6c2;
+  font-size: 13px;
+}
+
+.ki-shops {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ki-shop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 82px;
+  padding: 0 8px 8px;
+  border: 1px solid #1d2336;
+  border-radius: 14px;
+  background: #0b0e18;
+  color: #8f9ab8;
+  text-align: left;
+  overflow: hidden;
+  transition:
+    transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.28s ease;
+}
+
+.ki-shop:hover {
+  border-color: #6a56b8;
+  transform: translateY(-2px);
+}
+
+/* Toldo arquitetônico da vitrine */
+.ki-shop-roof {
+  display: block;
+  height: 7px;
+  margin-inline: -8px;
+  background: repeating-linear-gradient(
+    90deg,
+    #181e30 0 8px,
+    #121726 8px 16px
+  );
+  border-bottom: 1px solid #222940;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+/* Janela da loja com número da unidade e barra de máquinas acesas */
+.ki-shop-win {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5px;
+  min-height: 36px;
+  padding: 5px 6px;
+  border-radius: 6px;
+  border: 1px solid #1a2033;
+  background: #070910;
+  transition: border-color 0.25s ease, background 0.28s ease, box-shadow 0.28s ease;
+}
+
+.ki-shop-meter {
+  display: block;
+  width: 100%;
+  height: 4px;
+  border-radius: 99px;
+  background: #171c2c;
+  overflow: hidden;
+}
+
+.ki-shop-meter i {
+  display: block;
+  width: 18%;
+  height: 100%;
+  border-radius: 99px;
+  background: #2f3854;
+  transition: width 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.25s ease;
+}
+
+.ki-shop-id {
+  font: 600 10.5px/1 ui-monospace, monospace;
+  color: #8f9ab8;
+  font-variant-numeric: tabular-nums;
+}
+
+.ki-shop-gain {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #828dab;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Estado ACESO da vitrine */
+.ki-shop.is-lit {
+  border-color: #6f59c9;
+  background: linear-gradient(180deg, #16122c 0%, #0d0e1c 100%);
+  box-shadow: 0 10px 26px -14px #9b83ee80;
+}
+
+.ki-shop.is-lit .ki-shop-roof {
+  background: repeating-linear-gradient(
+    90deg,
+    #9b83ee 0 8px,
+    #6a52be 8px 16px
+  );
+  border-bottom-color: #d7c5ff66;
+}
+
+.ki-shop.is-lit .ki-shop-win {
+  border-color: #9b83ee59;
+  background: radial-gradient(120% 100% at 50% 0%, #d7c5ff38, #141129 75%);
+  box-shadow: inset 0 1px 0 #d7c5ff40;
+}
+
+.ki-shop.is-lit .ki-shop-meter {
+  background: #221d42;
+}
+
+.ki-shop.is-lit .ki-shop-meter i {
+  width: max(12%, var(--maq-pct));
+  background: #d7c5ff;
+}
+
+.ki-shop.is-lit .ki-shop-id {
+  color: #c8d0e4;
+}
+
+.ki-shop.is-lit .ki-shop-gain {
+  color: #4ade80;
+}
+
+.ki-shop.is-pop {
+  animation: ki-shop-pop 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes ki-shop-pop {
+  0% {
+    transform: scale(0.94);
+  }
+  60% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* Controles do simulador */
+.ki-controls {
+  grid-area: controls;
+  display: grid;
+  gap: 22px;
+}
+
+.ki-control {
+  display: grid;
+  gap: 8px;
+}
+
+.ki-control-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
 .ki-control-head label {
   color: #c0d1f5;
   font-size: 14px;
   font-weight: 600;
-  letter-spacing: -0.01em;
 }
 
 .ki-control-vals {
-  display: flex;
-  flex-wrap: wrap;
+  display: inline-flex;
   align-items: baseline;
-  gap: 4px 12px;
+  gap: 10px;
 }
 
-.ki-control-vals output {
+.ki-control-head output {
   color: #ffffff;
-  font-size: clamp(22px, 2.3vw, 28px);
+  font-size: clamp(20px, 2vw, 25px);
   font-weight: 700;
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
@@ -301,7 +571,7 @@ body.ki::before {
 
 .ki-faixa {
   color: #d7c5ff;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -310,16 +580,16 @@ body.ki::before {
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr) 44px;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .ki-step-btn {
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid #3c4462;
+  border: 1px solid #394262;
   border-radius: 12px;
-  background: #101422;
+  background: #101424;
   color: #eef1ff;
   font: 600 22px/1 Manrope, system-ui, sans-serif;
   display: grid;
@@ -328,7 +598,7 @@ body.ki::before {
 }
 
 .ki-step-btn:hover:not(:disabled) {
-  background: #1c2238;
+  background: #1b223a;
   border-color: #9b83ee;
 }
 
@@ -337,9 +607,8 @@ body.ki::before {
   cursor: default;
 }
 
-/* Override dos estilos gerais de input do novasync.css */
 .landing-art .ki-range-row input[type="range"] {
-  --fill: 10%;
+  --fill: 47.37%;
   appearance: none;
   -webkit-appearance: none;
   width: 100%;
@@ -366,7 +635,7 @@ body.ki::before {
 .ki-range-row input[type="range"]::-webkit-slider-runnable-track {
   height: 6px;
   border-radius: 99px;
-  background: linear-gradient(90deg, #9b83ee var(--fill), #23283d var(--fill));
+  background: linear-gradient(90deg, #9b83ee var(--fill), #232940 var(--fill));
 }
 
 .ki-range-row input[type="range"]::-webkit-slider-thumb {
@@ -376,14 +645,14 @@ body.ki::before {
   margin-top: -9px;
   border-radius: 50%;
   background: #d7c5ff;
-  border: 3px solid #0a0d16;
+  border: 3px solid #080b13;
   box-shadow: 0 0 0 1px #9b83ee;
 }
 
 .ki-range-row input[type="range"]::-moz-range-track {
   height: 6px;
   border-radius: 99px;
-  background: #23283d;
+  background: #232940;
 }
 
 .ki-range-row input[type="range"]::-moz-range-progress {
@@ -397,483 +666,670 @@ body.ki::before {
   height: 22px;
   border-radius: 50%;
   background: #d7c5ff;
-  border: 3px solid #0a0d16;
+  border: 3px solid #080b13;
   box-shadow: 0 0 0 1px #9b83ee;
 }
 
-.ki-scale {
-  display: flex;
-  justify-content: space-between;
-  padding-inline: 56px;
-  color: #9da7c0;
-  font: 12px/1 ui-monospace, monospace;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Painel de resultado do simulador */
-.ki-sim-output {
-  padding: clamp(22px, 2.8vw, 30px);
-  border: 1px solid #262c42;
-  border-radius: 18px;
-  background: #06080f;
-  display: grid;
-  gap: 20px;
-}
-
-.ki-payout {
-  display: grid;
-  gap: 6px;
-}
-
-.ki-out-label {
-  color: #c0d1f5;
+.ki-enterprise {
+  color: #a4afc9;
   font-size: 13.5px;
-  font-weight: 600;
+  line-height: 1.45;
 }
 
-.ki-money {
-  color: #4ade80;
-  font-size: clamp(36px, 4.2vw, 56px);
+/* 3 Atalhos de cenário */
+.ki-presets {
+  grid-area: presets;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ki-sc-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  min-height: 58px;
+  padding: 10px 14px;
+  border: 1px solid #262d45;
+  border-radius: 14px;
+  background: #0c101c;
+  color: #c8d0e4;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 0.18s, background-color 0.18s, transform 0.18s;
+}
+
+.ki-sc-btn:hover {
+  border-color: #7d66d4;
+  background: #12152a;
+}
+
+.ki-sc-btn span {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #b4bfd8;
+  line-height: 1.2;
+}
+
+.ki-sc-btn strong {
+  font-size: 18px;
   font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #4ade80;
+  line-height: 1.1;
+}
+
+.ki-sc-btn.is-on {
+  border-color: #9b83ee;
+  background: #17122e;
+  box-shadow: inset 0 1px 0 #d7c5ff33;
+}
+
+.ki-sc-btn.is-on span {
+  color: #f5f2ff;
+}
+
+/* ==========================================================================
+   3. TRÊS PASSOS NUMA LINHA DO TEMPO
+   ========================================================================== */
+.ki-timeline-sec {
+  padding-bottom: clamp(88px, 11vw, 152px);
+}
+
+.ki-timeline {
+  position: relative;
+  margin: clamp(36px, 4.8vw, 60px) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3.6vw, 48px);
+}
+
+/* Trilho horizontal contínuo ligando os 3 passos */
+.ki-timeline::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  right: 22px;
+  height: 1px;
+  background: linear-gradient(90deg, #323a57 0%, #9b83ee 55%, #d7c5ff 100%);
+}
+
+.ki-timeline li {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.ki-node {
+  position: relative;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #3c4566;
+  background: #080b13;
+  color: #d7c5ff;
+  font: 700 13px/1 ui-monospace, monospace;
+  letter-spacing: 0.04em;
+  display: grid;
+  place-items: center;
+  margin-bottom: 10px;
+}
+
+.ki-timeline li.is-pay .ki-node {
+  border-color: #d7c5ff;
+  background: #17122e;
+  color: #ffffff;
+  box-shadow: 0 0 0 6px #9b83ee24;
+}
+
+.ki-timeline h3 {
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  color: #f5f2ff;
+}
+
+.ki-timeline p {
+  max-width: 34ch;
+  color: #c2cadf;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+/* ==========================================================================
+   4. POR QUE O LOJISTA AGRADECE — faixa cinematográfica com maquininha offline
+   ========================================================================== */
+.ki-story-band {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(440px, 60svh, 660px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #050609;
+}
+
+.ki-band-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ki-story-bg {
+  object-position: 68% 52%;
+}
+
+.ki-story-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #050609 0%, #050609ed 36%, #05060985 62%, #05060926 100%),
+    linear-gradient(180deg, #050609 0%, #05060900 22%, #05060900 78%, #050609 100%);
+}
+
+.ki-story-inner {
+  padding-block: clamp(64px, 8vw, 110px);
+}
+
+.ki-story-inner h2 {
+  max-width: 13ch;
+  font-size: clamp(34px, 4.8vw, 68px);
+  font-weight: 600;
   letter-spacing: -0.055em;
   line-height: 1.02;
-  font-variant-numeric: tabular-nums;
+  color: #f5f2ff;
 }
 
-.ki-formula {
-  color: #b9c2d8;
-  font-size: 13.5px;
-  line-height: 1.5;
-  font-variant-numeric: tabular-nums;
+.ki-story-inner p {
+  margin-top: 20px;
+  max-width: 66ch;
+  color: #d6ddef;
+  font-size: clamp(16.5px, 1.35vw, 19px);
+  line-height: 1.56;
 }
 
-.ki-invoice {
+/* ==========================================================================
+   5. REGRAS NUM <details> RECOLHIDO
+   ========================================================================== */
+.ki-rules-sec {
+  padding-block: clamp(56px, 7vw, 96px);
+}
+
+.ki-details {
+  border: 1px solid #262d45;
+  border-radius: 22px;
+  background: #090c15;
+  transition: border-color 0.2s ease;
+}
+
+.ki-details[open] {
+  border-color: #46407a;
+}
+
+.ki-details-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 76px;
+  padding: 20px clamp(20px, 3vw, 32px);
+  cursor: pointer;
+}
+
+.ki-details-summary::-webkit-details-marker {
+  display: none;
+}
+
+.ki-details-title {
+  display: grid;
+  gap: 4px;
+}
+
+.ki-details-title strong {
+  color: #f5f2ff;
+  font-size: clamp(18px, 1.8vw, 22px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.ki-details-title small {
+  color: #a4afc9;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.ki-details-ico {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #353e5c;
+  border-radius: 50%;
+  background: #0e1220;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.ki-details-ico::before,
+.ki-details-ico::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 2px;
+  background: #d7c5ff;
+  transform: translate(-50%, -50%);
+  transition: transform 0.24s ease;
+}
+
+.ki-details-ico::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.ki-details[open] .ki-details-ico {
+  border-color: #9b83ee;
+  background: #17122e;
+}
+
+.ki-details[open] .ki-details-ico::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.ki-details-body {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px 20px;
-  margin: 0;
-  padding-top: 18px;
-  border-top: 1px solid #1e2336;
+  gap: clamp(24px, 4vw, 52px);
+  padding: clamp(22px, 3vw, 32px);
+  border-top: 1px solid #1d2336;
 }
 
-.ki-invoice dt {
-  color: #9da7c0;
-  font-size: 13px;
-}
-
-.ki-invoice dd {
-  margin: 4px 0 0;
-  color: #eef1ff;
-  font-size: clamp(19px, 2vw, 24px);
+.ki-rule-col h3 {
+  font-size: 18px;
   font-weight: 600;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: #d7c5ff;
+  margin-bottom: 14px;
 }
 
-.ki-sim-note {
-  padding-top: 16px;
-  border-top: 1px solid #1e2336;
-  color: #a9b3ca;
-  font-size: 13px;
-  line-height: 1.6;
+.ki-rule-col ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 14px;
 }
 
-.ki-sim-note a,
-.ki-examples-head a,
-.ki-enterprise-note a {
+.ki-rule-col li {
+  position: relative;
+  padding-left: 16px;
+  color: #c4cde2;
+  font-size: 14.5px;
+  line-height: 1.62;
+}
+
+.ki-rule-col li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.68em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #9b83ee;
+}
+
+.ki-rule-col strong {
+  color: #f5f2ff;
+  font-weight: 600;
+}
+
+.ki-rule-col a {
   color: #d7c5ff;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-.ki-sim-note a:hover,
-.ki-examples-head a:hover,
-.ki-enterprise-note a:hover {
+.ki-rule-col a:hover {
   color: #ffffff;
 }
 
-/* Tabela das 4 contas de exemplo */
-.ki-examples {
-  margin-top: clamp(30px, 4vw, 44px);
-}
-
-.ki-examples-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 24px;
-  margin-bottom: 16px;
-}
-
-.ki-examples-head h3 {
-  font-size: clamp(20px, 2vw, 24px);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  color: #f3eeff;
-}
-
-.ki-examples-head p {
-  color: #aeb8cd;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.ki-table {
-  width: 100%;
-  border-collapse: collapse;
-  border-top: 1px solid #2b324a;
-  border-bottom: 1px solid #2b324a;
-  font-variant-numeric: tabular-nums;
-}
-
-.ki-table th,
-.ki-table td {
-  padding: 12px 16px;
-  border-bottom: 1px solid #1a1f30;
-  text-align: left;
-  vertical-align: middle;
-}
-
-.ki-table tbody tr:last-child th,
-.ki-table tbody tr:last-child td {
-  border-bottom: 0;
-}
-
-.ki-table thead th {
-  color: #a9b3ca;
-  font-size: 13px;
-  font-weight: 600;
-  background: #090b13;
-}
-
-.ki-table th:not(:first-child),
-.ki-table td {
-  text-align: right;
-  white-space: nowrap;
-}
-
-.ki-table tbody td {
-  color: #d8dff0;
-  font-size: 15.5px;
-  font-weight: 500;
-}
-
-.ki-table tbody td.ki-money-cell {
-  color: #4ade80;
-  font-weight: 700;
-}
-
-.ki-table tbody tr {
-  transition: background 0.15s;
-}
-
-.ki-table tbody tr:hover {
-  background: #0d111e;
-}
-
-.ki-table tbody tr.is-on {
-  background: #141129;
-}
-
-.ki-preset-btn {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  width: 100%;
-  padding: 4px 0;
-  border: 0;
-  background: transparent;
-  color: #f3eeff;
-  font-size: 15.5px;
-  font-weight: 600;
-  text-align: left;
-}
-
-.ki-table tbody tr.is-on .ki-preset-btn {
-  color: #d7c5ff;
-}
-
-.ki-enterprise-note {
-  margin-top: 18px;
-  color: #bcc5da;
-  font-size: 14.5px;
-  line-height: 1.65;
-  max-width: 72ch;
-}
-
-.ki-enterprise-note strong {
-  color: #f3eeff;
-}
-
-/* Como funciona — passos numerados */
-.ki-steps-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: clamp(32px, 5vw, 80px);
-  align-items: start;
-}
-
-.ki-steps {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid #232838;
-}
-
-.ki-steps li {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
-  gap: 20px;
-  padding-block: clamp(22px, 2.8vw, 30px);
-  border-bottom: 1px solid #232838;
-  align-items: baseline;
-}
-
-.ki-step-num {
-  color: #9b83ee;
-  font: 700 14px/1 ui-monospace, monospace;
-  letter-spacing: 0.06em;
-  font-variant-numeric: tabular-nums;
-}
-
-.ki-steps h3 {
-  font-size: clamp(19px, 1.9vw, 23px);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  color: #f3eeff;
-  line-height: 1.25;
-}
-
-.ki-steps p {
-  margin-top: 10px;
-  color: #bcc5da;
-  font-size: 15px;
-  line-height: 1.7;
-  max-width: 54ch;
-}
-
-/* Regras claras — ledger em duas colunas */
-.ki-rules {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(28px, 4.5vw, 64px);
-  padding-top: 28px;
-  border-top: 1px solid #232838;
-}
-
-.ki-rule-col h3 {
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  color: #f3eeff;
-  margin-bottom: 18px;
-}
-
-.ki-rule-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 16px;
-}
-
-.ki-rule-list li {
-  display: grid;
-  grid-template-columns: 20px minmax(0, 1fr);
-  gap: 12px;
-  align-items: start;
-  color: #c2cadc;
-  font-size: 15px;
-  line-height: 1.65;
-}
-
-.ki-rule-list strong {
-  color: #f3eeff;
-  font-weight: 600;
-}
-
-.ki-mark-ok {
-  color: #4ade80;
-  font-weight: 700;
-  line-height: 1.5;
-}
-
-.ki-mark-no {
-  color: #9da7c0;
-  font-weight: 700;
-  line-height: 1.5;
-}
-
-/* Chamada final */
+/* ==========================================================================
+   6. CHAMADA FINAL — foto de rua ao entardecer e CTA direto
+   ========================================================================== */
 .ki-close {
-  padding-block: clamp(72px, 9vw, 120px) clamp(56px, 7vw, 88px);
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(480px, 66svh, 720px);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: #050609;
 }
 
-.ki-close-box {
-  padding: clamp(28px, 4.5vw, 56px);
-  border: 1px solid #2d344e;
-  border-radius: 28px;
-  background: #0a0d16;
-  display: grid;
-  gap: clamp(28px, 4vw, 44px);
+.ki-close-bg {
+  object-position: 50% 42%;
 }
 
-.ki-close-copy {
-  max-width: 680px;
+.ki-close::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, #050609 0%, #0506094d 28%, #050609bf 68%, #050609 100%),
+    linear-gradient(90deg, #050609d9 0%, #05060980 55%, #05060926 100%);
 }
 
-.ki-close-copy h2 {
-  font-size: clamp(32px, 4.4vw, 58px);
+.ki-close-inner {
+  padding-block: clamp(80px, 10vw, 130px) clamp(56px, 7vw, 92px);
+}
+
+.ki-close-inner h2 {
+  max-width: 14ch;
+  font-size: clamp(38px, 5.4vw, 76px);
   font-weight: 600;
   letter-spacing: -0.055em;
-  line-height: 1.06;
-  color: #f3eeff;
+  line-height: 1;
+  color: #f5f2ff;
 }
 
-.ki-close-copy p {
+.ki-close-lead {
   margin-top: 18px;
-  color: #bcc5da;
-  font-size: 16px;
-  line-height: 1.7;
-  max-width: 54ch;
+  max-width: 48ch;
+  color: #d6ddef;
+  font-size: clamp(16.5px, 1.4vw, 19.5px);
+  line-height: 1.55;
 }
 
 .ki-close-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px 26px;
-  margin-top: 28px;
+  gap: 14px 28px;
+  margin-top: 30px;
 }
 
-.ki-close-links {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px 28px;
-  padding-top: 26px;
-  border-top: 1px solid #232838;
-}
-
-.ki-close-links span {
-  display: block;
-  color: #9da7c0;
-  font-size: 12.5px;
-  font-weight: 600;
-  margin-bottom: 4px;
-}
-
-.ki-close-links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: #c0d1f5;
-  font-size: 15px;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-
-.ki-close-links a:hover {
-  color: #ffffff;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-/* Rodapé no mesmo fundo #050609 */
+/* Rodapé fundido no mesmo preto */
 .ki .footer {
   background: #050609;
 }
 
-/* Responsivo */
-@media (max-width: 960px) {
-  .ki-hero-grid,
-  .ki-editorial,
-  .ki-sim,
-  .ki-steps-layout,
-  .ki-rules {
-    grid-template-columns: 1fr;
-  }
+/* ==========================================================================
+   BARRA FIXA MOBILE (só aparece após o herói e some antes do final/rodapé)
+   ========================================================================== */
+.ki-mob-bar {
+  display: none;
+}
 
-  .ki-hero-anchor {
-    padding-left: 0;
-    padding-top: 26px;
-    border-left: 0;
-    border-top: 1px solid #2a3047;
-  }
-
-  .ki-editorial-lead {
-    position: static;
-  }
-
-  .ki-close-links {
-    grid-template-columns: 1fr;
+@media (max-width: 768px) {
+  .ki-mob-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 35;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     gap: 12px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: #080b14f2;
+    border-top: 1px solid #2b334f;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transform: translateY(105%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.24s ease;
+  }
+
+  .ki-mob-bar.is-visible {
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .ki-mob-val {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ki-mob-val strong {
+    color: #4ade80;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .ki-mob-val span {
+    color: #a4afc9;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .ki-mob-cta {
+    min-height: 46px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVO
+   ========================================================================== */
+@media (max-width: 960px) {
+  .ki-wallet {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "payout"
+      "shops"
+      "controls"
+      "presets";
+  }
+
+  .ki-details-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 820px) {
+  .ki-timeline {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .ki-timeline::before {
+    top: 22px;
+    bottom: 22px;
+    left: 21px;
+    right: auto;
+    width: 1px;
+    height: auto;
+    background: linear-gradient(180deg, #323a57 0%, #9b83ee 55%, #d7c5ff 100%);
+  }
+
+  .ki-timeline li {
+    grid-template-columns: 44px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 18px;
+    row-gap: 6px;
+    align-items: start;
+  }
+
+  .ki-node {
+    grid-row: 1 / span 2;
+    margin-bottom: 0;
+  }
+
+  .ki-timeline h3,
+  .ki-timeline p {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .ki-hero-bg {
+    object-position: 82% 38%;
+  }
+
+  .ki-hero::before {
+    background:
+      linear-gradient(180deg, #050609a6 0%, #05060980 34%, #050609f0 70%, #050609 100%),
+      linear-gradient(90deg, #050609cc 0%, #05060940 70%, #0506091a 100%);
+  }
+
+  .ki-hero-inner {
+    padding-top: 120px;
+    padding-bottom: 36px;
+    gap: 28px;
+  }
+
+  .ki-hero h1 {
+    font-size: clamp(38px, 10.6vw, 54px);
+  }
+
+  .ki-story-bg {
+    object-position: 72% 45%;
+  }
+
+  .ki-story-band::before {
+    background:
+      linear-gradient(180deg, #050609 0%, #05060999 35%, #050609e6 78%, #050609 100%);
+  }
+
+  .ki-close-bg {
+    object-position: 52% 38%;
   }
 }
 
 @media (max-width: 560px) {
-  body.ki {
-    --art-gutter: 16px;
-  }
-
-  .ki-hero {
-    padding-top: 102px;
-  }
-
   .ki-hero-actions,
   .ki-close-actions {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .ki-cta {
+  .ki-hero-actions .ki-cta,
+  .ki-close-actions .ki-cta {
     width: 100%;
+    text-align: center;
+  }
+
+  .ki-hero-actions .ki-jump,
+  .ki-close-actions .ki-jump {
     justify-content: center;
+    align-self: center;
   }
 
-  .ki-jump {
-    align-self: flex-start;
-  }
-
-  .ki-sim {
+  .ki-wallet {
     padding: 20px 16px;
-    border-radius: 20px;
+    border-radius: 22px;
+    gap: 22px;
   }
 
-  .ki-sim-output {
-    padding: 18px 16px;
+  .ki-money {
+    font-size: clamp(40px, 11.5vw, 54px);
   }
 
-  .ki-scale {
-    padding-inline: 52px;
+  .ki-shops {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
   }
 
-  .ki-table th,
-  .ki-table td {
-    padding: 10px 10px;
-    font-size: 14px;
+  .ki-shop {
+    min-height: 68px;
+    padding: 0 6px 6px;
+    border-radius: 11px;
   }
 
-  .ki-preset-btn {
-    font-size: 14px;
+  .ki-shop-roof {
+    height: 5px;
+    margin-inline: -6px;
   }
 
-  .ki-steps li {
-    grid-template-columns: 32px minmax(0, 1fr);
-    gap: 14px;
+  .ki-shop-win {
+    min-height: 30px;
+    padding: 4px 5px;
   }
 
-  .ki-close-box {
-    padding: 24px 18px;
-    border-radius: 20px;
+  .ki-shop-id {
+    font-size: 9.5px;
+  }
+
+  .ki-shop-gain {
+    font-size: 11px;
+  }
+
+  .ki-presets {
+    gap: 7px;
+  }
+
+  .ki-sc-btn {
+    padding: 9px 8px;
+    min-height: 54px;
+  }
+
+  .ki-sc-btn span {
+    font-size: 11px;
+    text-wrap: balance;
+  }
+
+  .ki-sc-btn strong {
+    font-size: 16px;
+  }
+
+  .ki-details-summary {
+    padding: 16px 18px;
+  }
+
+  .ki-details-body {
+    padding: 18px;
   }
 }
 
+/* Movimento reduzido */
 @media (prefers-reduced-motion: reduce) {
-  .ki-pulse-rule::after {
-    animation: none;
-    transform: translateX(0);
-    width: 100%;
-    background: linear-gradient(90deg, #232838, #9b83ee55 50%, #232838);
+  .ki-hero-bg,
+  .ki-hero h1,
+  .ki-hero-lead,
+  .ki-hero-actions,
+  .ki-hook,
+  .ki-shop.is-pop {
+    animation: none !important;
   }
+
+  .ki-shop,
+  .ki-shop-roof,
+  .ki-shop-win,
+  .ki-shop-meter i,
+  .ki-wallet::before,
+  .ki-mob-bar,
+  .ki-details-ico::after {
+    transition: none !important;
+  }
+}
+
+.ki-close-bg {
+  filter: brightness(1.45);
 }
