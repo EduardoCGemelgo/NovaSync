@@ -52,6 +52,7 @@
     $('kp-tot-bonus-sub').textContent = `por mês (${BONUS_POR_MAQ} por máquina contratada)`;
 
     // Cartão do Plano por máquina acompanha a seleção.
+    $('kp-contratar').search = new URLSearchParams({ maquinas: n, ciclo: anual ? 'anual' : 'mensal' });
     $('kp-card-price').textContent = brl.format(anual ? pmAnual : pmMensal);
     $('kp-card-per').textContent = anual ? 'por máquina/mês (cobrado por ano)' : 'por máquina, por mês';
     $('kp-card-total').textContent = anual
