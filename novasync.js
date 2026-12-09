@@ -94,6 +94,7 @@ dialog?.addEventListener("close", () => {
   const ir = (id, behavior) => {
     const el = id ? document.getElementById(id) : null;
     if (id && !el) return false;
+    if (id === "horus" && window.irHorus) { window.irHorus(); return true; } // a seção abre no Konso; o link leva à tela do Horus (home.js)
     if (el) el.scrollIntoView({ behavior }); else scrollTo({ top: 0, behavior });
     if (id === "conteudo") { el.tabIndex = -1; el.focus({ preventScroll: true }); } // link "pular para o conteúdo"
     return true;
