@@ -99,6 +99,12 @@
     to?.focus({ preventScroll: true });
   }));
 
+  // Link "Horus" (menu, rodapé, endereço com #horus): novasync.js chama isto em vez de rolar ao início da seção, que abre no Konso.
+  window.irHorus = () => {
+    const shot = stories[1].shots[1];
+    if (still()) shot.scrollIntoView(); else scrollTo({ top: stops().beats[1][1], behavior: 'instant' });
+  };
+
   // 2. Topo: painel do Konso. A cada leitura o relógio anda; na 3ª o Totem 2 vira aviso, depois volta ao normal.
   const live = $('.hm-live');
   if (live) {
