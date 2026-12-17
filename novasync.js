@@ -176,7 +176,9 @@ const MEDICAO_CONVERSAO_KONSO = "AW-18610338625/P-RXCP7gzsQdEMH2jKpF"; // ex.: "
   if (!MEDICAO_IDS.length && !CLARITY_ID && !META_PIXEL_ID) return;
   const CHAVE = "ns-cookies";
   const ler = () => { try { return localStorage.getItem(CHAVE); } catch { return null; } };
-  const gravar = (valor) => { try { localStorage.setItem(CHAVE, valor); } catch {} };
+  // A escolha também vai num cookie de .nova-sync.net: o servidor do Konso (konso.nova-sync.net) só manda conversão à Meta e ao Google com "sim".
+  const cookieDaEscolha = (valor) => { try { document.cookie = `${CHAVE}=${valor}; Domain=.nova-sync.net; Path=/; Max-Age=${valor ? 31536000 : 0}; SameSite=Lax; Secure`; } catch {} };
+  const gravar = (valor) => { try { localStorage.setItem(CHAVE, valor); } catch {} cookieDaEscolha(valor); };
 
   // Consent Mode v2: padrão negado antes de qualquer tag, sem carregar gtag.js antes do aceite.
   if (MEDICAO_IDS.length) {
@@ -300,11 +302,13 @@ const MEDICAO_CONVERSAO_KONSO = "AW-18610338625/P-RXCP7gzsQdEMH2jKpF"; // ex.: "
     rever.hidden = false;
     rever.addEventListener("click", () => {
       try { localStorage.removeItem(CHAVE); } catch {}
+      cookieDaEscolha("");
       location.reload();
     });
   }
 
   const escolha = ler();
+  if (escolha === "sim" || escolha === "nao") cookieDaEscolha(escolha); // quem escolheu antes deste cookie existir
   if (escolha === "sim") ligar();
   else if (escolha !== "nao") avisar();
 })();
