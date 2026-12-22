@@ -160,6 +160,7 @@
     status.classList.remove('is-error'); status.textContent = 'Enviando cadastro…';
     const body = {consentimento: consent.checked, website: form.elements.namedItem('website')?.value || ''};
     for (const [pt, en] of Object.entries(PARA_API)) body[en] = form.elements.namedItem(pt).value;
+    try { body.origem = sessionStorage.getItem('ns-canal') || undefined; } catch {}
     const turnstile = form.elements.namedItem('cf-turnstile-response');
     const widget = form.querySelector('.cf-turnstile');
     if (turnstile) body['cf-turnstile-response'] = turnstile.value;

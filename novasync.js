@@ -309,6 +309,22 @@ const MEDICAO_CONVERSAO_KONSO = "AW-18610338625/P-RXCP7gzsQdEMH2jKpF"; // ex.: "
   else if (escolha !== "nao") avisar();
 })();
 
+// Origem do cadastro de técnico: campanha (utm), anúncio do Google ou só o domínio de onde a visita veio. Fica nesta
+// aba (sem cookie, sem código de clique; independe do aceite) e só sai do navegador se a pessoa enviar o cadastro.
+(() => {
+  const busca = new URLSearchParams(location.search);
+  const utm = ["utm_source", "utm_medium", "utm_campaign"].map((c) => busca.get(c)).filter(Boolean).join(" / ");
+  const anuncio = ["gclid", "gbraid", "wbraid"].some((c) => busca.has(c)) ? "google ads" : "";
+  let veioDe = "";
+  try { veioDe = new URL(document.referrer).hostname.replace(/^www\./, ""); } catch {}
+  const interna = veioDe === location.hostname.replace(/^www\./, "");
+  const canal = (utm || anuncio || (interna ? "" : veioDe)).slice(0, 120);
+  try {
+    if (canal) sessionStorage.setItem("ns-canal", canal);
+    else if (!interna && !sessionStorage.getItem("ns-canal")) sessionStorage.setItem("ns-canal", "direto");
+  } catch {}
+})();
+
 // Repasse de origem para o Konso: só copia parâmetros da URL nesta aba (sem cookie; independe do aceite).
 (() => {
   const CHAVE = "ns-origem";
