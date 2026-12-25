@@ -18,7 +18,7 @@
   }
   const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
 
-  // Paradas da trava: mesma conta do konso.js (pontos de cada cena, início dos blocos e fim).
+  // Paradas da trava: pontos de cada cena, início dos blocos e fim.
   const root = document.documentElement;
   const blocks = [...document.querySelectorAll('main > section:not([data-scene])')];
   trava(() => {
