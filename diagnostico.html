@@ -4,26 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="MnqBIFDmxXtR1ftUqHm-EqZQVk6Md9OFMd__nM3XZEA">
-  <title>Diagnóstico de assistência técnica em 5 passos | NovaSync</title>
+  <title>Diagnóstico da sua operação em 5 passos | NovaSync</title>
 <meta name="description" content="Diga como você trabalha com máquinas, veja o que o equipamento parado causa e escolha o próximo passo com a NovaSync: comércio, fabricante ou operação em várias unidades.">
   <link rel="canonical" href="https://nova-sync.net/diagnostico">
 <link rel="preload" href="/midia/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/modelo.css?v=df38044f">
+<link rel="stylesheet" href="/modelo.css?v=f9638516">
 <link rel="stylesheet" href="/paginas.css?v=3ce05209">
 <link rel="stylesheet" href="diagnostico.css?v=73a81905">
 <script src="diagnostico.js?v=26615050" defer></script>
-<script src="novasync.js?v=ceac73c8" defer></script>
+<script src="novasync.js?v=2e2a5f1f" defer></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NovaSync">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Diagnóstico de assistência técnica em 5 passos | NovaSync">
+<meta property="og:title" content="Diagnóstico da sua operação em 5 passos | NovaSync">
 <meta property="og:description" content="Diga como você trabalha com máquinas, veja o que o equipamento parado causa e escolha o próximo passo com a NovaSync: comércio, fabricante ou operação em várias unidades.">
-<meta property="og:image" content="https://nova-sync.net/midia/og-home.jpg">
+<meta property="og:image" content="https://nova-sync.net/midia/og/novasync.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="NovaSync">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Diagnóstico de assistência técnica em 5 passos | NovaSync">
+<meta name="twitter:title" content="Diagnóstico da sua operação em 5 passos | NovaSync">
 <meta name="twitter:description" content="Diga como você trabalha com máquinas, veja o que o equipamento parado causa e escolha o próximo passo com a NovaSync: comércio, fabricante ou operação em várias unidades.">
-<meta name="twitter:image" content="https://nova-sync.net/midia/og-home.jpg">
+<meta name="twitter:image" content="https://nova-sync.net/midia/og/novasync.jpg">
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
@@ -35,22 +37,35 @@
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo">
   <a class="marca" href="/" aria-label="NovaSync, início"><img src="/midia/estrela.png" alt="" width="30" height="30"><span>NovaSync</span></a>
-  <nav aria-label="Principal">
+  <button class="abre-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Principal">
     <a href="/#servicos">Serviços</a>
     <a href="/#konso">Konso</a>
-    <a href="/#precos">Preços</a>
-    <a href="/#comecar">Como começar</a>
-    <a href="/#duvidas">Dúvidas</a>
+    <a href="/horus">Horus</a>
+    <a href="/pos-venda">Pós-venda</a>
+    <a href="/konso-precos">Preços</a>
+    <details class="setores"><summary>Setores</summary>
+      <ul>
+        <li><a href="/field-service-varejo">Varejo</a></li>
+        <li><a href="/field-service-bancos">Bancos</a></li>
+        <li><a href="/field-service-saude">Saúde</a></li>
+        <li><a href="/field-service-industria">Indústria</a></li>
+        <li><a href="/field-service-telecom">Telecom</a></li>
+        <li><a href="/field-service-transporte">Transporte</a></li>
+        <li><a href="/field-service-eventos">Eventos</a></li>
+      </ul>
+    </details>
     <a href="/#cadastro">Sou técnico</a>
+    <a class="so-celular" href="https://konso.nova-sync.net/konso/console/">Entrar no Konso</a>
+    <a class="so-celular" href="https://app.nova-sync.net/">Entrar no Horus</a>
   </nav>
   <details class="entrar"><summary>Entrar</summary>
     <ul>
       <li><a href="https://konso.nova-sync.net/konso/console/"><b>Konso</b> Ver as minhas máquinas</a></li>
       <li><a href="https://app.nova-sync.net/"><b>Horus</b> Acompanhar chamados e atendimentos</a></li>
-      <li class="no-celular"><a href="/#cadastro"><b>Sou técnico</b> Fazer o cadastro</a></li>
     </ul>
   </details>
-  <a class="botao" href="https://konso.nova-sync.net/konso/console/cadastro">Konso grátis</a>
+  <a class="botao" href="https://konso.nova-sync.net/konso/console/cadastro">Começar grátis</a>
 </header>
 <main id="conteudo" class="diag">
   <form id="diag" class="dg" novalidate onsubmit="return false;" hidden>
@@ -117,7 +132,7 @@
   <p class="diag-fallback wrap" id="d-nojs">Para fazer o diagnóstico, ative o JavaScript. Se preferir, fale direto pelo <a href="https://wa.me/5511993287070">WhatsApp</a> ou por <!--email_off--><a href="mailto:comercial@nova-sync.net">comercial@nova-sync.net</a><!--/email_off-->.</p>
 </main>
 <footer class="rodape">
-  <p class="por"><img src="/midia/estrela.png" alt="" width="30" height="30"><strong>NovaSync</strong><br>Assistência técnica para todo negócio, em todo o Brasil.</p>
+  <p class="por"><img src="/midia/estrela.png" alt="" width="30" height="30"><strong>NovaSync</strong><br>Monitoramento e field service de TI em todo o Brasil.</p>
   <p><a href="https://wa.me/5511993287070">(11) 99328-7070</a><br><a href="mailto:comercial@nova-sync.net">comercial@nova-sync.net</a></p>
   <ul>
     <li><a href="https://konso.nova-sync.net/konso/console/">Entrar no Konso</a></li>

@@ -2,13 +2,13 @@
    Cada [data-scene] recebe --p (0 a 1) do horus.js conforme a rolagem atravessa a cena. */
 body.hx { background:#0b0b0b; overflow-x:clip }
 .hx [data-scene] { --p:0; position:relative }
-.hx .hx-stick { position:sticky; top:0; height:100svh; overflow:hidden }
+.hx .hx-stick { position:sticky; top:0; height:calc(100svh - var(--aviso,0px)); overflow:hidden }
 
 .hx em { font-style:normal }
 
 .hx-dim { color:#666664 }
 
-.hx-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.875rem 1.75rem; margin-top:2.25rem }
+.hx-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.875rem 1.75rem; margin-top:clamp(2.25rem,5.6vh,4.5rem) }
 
 /* Mockups: desenhados em tamanho fixo e escalados para caber (--s vem do ResizeObserver) */
 .hx-fit { position:relative; width:100%; overflow:hidden }

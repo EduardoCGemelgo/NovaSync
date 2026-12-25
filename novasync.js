@@ -1,9 +1,22 @@
-// Entrar: a lista fecha com Esc, com um toque fora ou ao escolher.
-const entrar = document.querySelector(".entrar");
-if (entrar) {
-  addEventListener("click", (e) => { if (!entrar.contains(e.target) || e.target.closest("a")) entrar.open = false; });
-  addEventListener("keydown", (e) => { if (e.key === "Escape" && entrar.open) { entrar.open = false; entrar.querySelector("summary").focus(); } });
-}
+// Menu (telas menores), Setores e Entrar: fecham com Esc, com um toque fora ou ao escolher.
+(() => {
+  const abre = document.querySelector(".abre-menu");
+  if (!abre) return;
+  const topo = abre.closest(".topo"), listas = [...topo.querySelectorAll("details")];
+  const menu = (v) => abre.setAttribute("aria-expanded", v), aberto = () => abre.getAttribute("aria-expanded") === "true";
+  abre.addEventListener("click", () => menu(!aberto()));
+  addEventListener("click", (e) => {
+    const link = e.target.closest("a");
+    listas.forEach((d) => { if (link || !d.contains(e.target)) d.open = false; });
+    if (link || !e.target.closest(".abre-menu, #menu")) menu(false);
+  });
+  addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const lista = listas.find((d) => d.open);
+    if (lista) { lista.open = false; lista.querySelector("summary").focus(); }
+    else if (aberto()) { menu(false); abre.focus(); }
+  });
+})();
 
 // Endereços sem "#": cada seção da home tem endereço próprio (nova-sync.net/cobertura), que o Caddy da VPS responde
 // com a home (infra/vps/caddy/Caddyfile do novasync-app) e este trecho rola até a seção. Nos demais links de seção,
@@ -173,16 +186,22 @@ const MEDICAO_CONVERSAO_KONSO = "AW-18610338625/P-RXCP7gzsQdEMH2jKpF"; // ex.: "
     aviso.setAttribute("role", "region");
     aviso.setAttribute("aria-label", "Aviso de cookies");
     aviso.innerHTML =
-      '<p>Usamos cookies do Google, da Microsoft e da Meta para medir visitas, o uso das páginas e o resultado dos nossos anúncios. <a href="/politica-de-privacidade#cookies-tecnologias">Saiba mais</a></p>' +
+      '<p>Usamos cookies do Google, da Microsoft e da Meta para medir as visitas e os nossos anúncios. <a href="/politica-de-privacidade#cookies-tecnologias">Saiba mais</a></p>' +
       '<div><button type="button" class="button primary" data-cookie="sim">Aceitar</button><button type="button" class="button" data-cookie="nao">Recusar</button></div>';
     aviso.addEventListener("click", (e) => {
       const escolha = e.target.closest("[data-cookie]")?.dataset.cookie;
       if (!escolha) return;
       gravar(escolha);
+      medida.disconnect();
       aviso.remove();
+      raiz.removeProperty("--aviso");
       if (escolha === "sim") ligar();
     });
     document.body.append(aviso);
+    // A página desconta a altura da barra (modelo.css), para ela não cobrir botão nem rodapé.
+    const raiz = document.documentElement.style;
+    const medida = new ResizeObserver(() => raiz.setProperty("--aviso", aviso.offsetHeight + "px"));
+    medida.observe(aviso);
   }
 
   // Botão "Rever minha escolha" da política de privacidade.

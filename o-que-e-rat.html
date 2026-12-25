@@ -7,20 +7,22 @@
   <meta name="description" content="RAT é o relatório de atendimento técnico: registra quem atendeu, onde, quando, o que foi feito e as peças usadas. Veja o que ele deve ter e como validar.">
   <title>O que é RAT (relatório de atendimento técnico) | NovaSync</title>
 <link rel="preload" href="/midia/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/modelo.css?v=df38044f">
+<link rel="stylesheet" href="/modelo.css?v=f9638516">
 <link rel="stylesheet" href="/paginas.css?v=3ce05209">
-<script src="novasync.js?v=ceac73c8" defer></script>
+<script src="novasync.js?v=2e2a5f1f" defer></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NovaSync">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="O que é RAT (relatório de atendimento técnico) | NovaSync">
 <meta property="og:description" content="RAT é o relatório de atendimento técnico: registra quem atendeu, onde, quando, o que foi feito e as peças usadas. Veja o que ele deve ter e como validar.">
-<meta property="og:image" content="https://nova-sync.net/logo-transparent-cropped.png">
+<meta property="og:image" content="https://nova-sync.net/midia/og/novasync.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="NovaSync">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="O que é RAT (relatório de atendimento técnico) | NovaSync">
 <meta name="twitter:description" content="RAT é o relatório de atendimento técnico: registra quem atendeu, onde, quando, o que foi feito e as peças usadas. Veja o que ele deve ter e como validar.">
-<meta name="twitter:image" content="https://nova-sync.net/logo-transparent-cropped.png">
+<meta name="twitter:image" content="https://nova-sync.net/midia/og/novasync.jpg">
 <link rel="canonical" href="https://nova-sync.net/o-que-e-rat">
 <meta property="og:url" content="https://nova-sync.net/o-que-e-rat">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://nova-sync.net/o-que-e-rat#artigo", "headline": "O que é RAT e o que o relatório de atendimento técnico deve ter", "description": "RAT é o relatório de atendimento técnico: registra quem atendeu, onde, quando, o que foi feito e as peças usadas. Veja o que ele deve ter e como validar.", "inLanguage": "pt-BR", "datePublished": "2026-10-14", "dateModified": "2026-10-14", "mainEntityOfPage": "https://nova-sync.net/o-que-e-rat", "url": "https://nova-sync.net/o-que-e-rat", "author": {"@id": "https://nova-sync.net/#org"}, "publisher": {"@id": "https://nova-sync.net/#org"}, "about": [{"@type": "Thing", "name": "Relatório de atendimento técnico (RAT)"}, {"@type": "Thing", "name": "Field service de TI"}], "citation": ["https://www2.camara.leg.br/legin/fed/medpro/2001/medidaprovisoria-2200-2-24-agosto-2001-391394-normaatualizada-pe.html", "https://legis.senado.leg.br/norma/32811080/publicacao/32814172", "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-normaatualizada-pl.html", "https://www.salesforce.com/news/stories/field-service-agentic-ai-transformation/"], "speakable": {"@type": "SpeakableSpecification", "cssSelector": ["h1", ".intro"]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "NovaSync", "item": "https://nova-sync.net/"}, {"@type": "ListItem", "position": 2, "name": "O que é RAT", "item": "https://nova-sync.net/o-que-e-rat"}]}, {"@type": "FAQPage", "@id": "https://nova-sync.net/o-que-e-rat#faq", "mainEntity": [{"@type": "Question", "name": "O que significa RAT?", "acceptedAnswer": {"@type": "Answer", "text": "RAT significa relatório de atendimento técnico. É o documento que registra uma visita técnica: local, horário, o que foi encontrado, o que foi feito, peças usadas e a confirmação de quem acompanhou o serviço."}}, {"@type": "Question", "name": "Qual a diferença entre RAT e ordem de serviço?", "acceptedAnswer": {"@type": "Answer", "text": "A ordem de serviço (OS) descreve o que deve ser feito e autoriza a visita. A RAT registra o que foi feito de fato. Em muitas empresas os dois ficam no mesmo documento: a OS é aberta antes e a RAT é preenchida no fim do atendimento."}}, {"@type": "Question", "name": "A RAT precisa ser assinada?", "acceptedAnswer": {"@type": "Answer", "text": "É o recomendado. A assinatura de quem acompanhou a visita mostra que o serviço foi aceito no local. Em RAT digital, a assinatura na tela do celular, com data e hora registradas pelo sistema, costuma ser aceita quando o contrato não exige outro tipo de assinatura; confirme antes do primeiro atendimento."}}, {"@type": "Question", "name": "Quanto tempo devo guardar a RAT?", "acceptedAnswer": {"@type": "Answer", "text": "Pelo menos durante a garantia do serviço e a vigência do contrato, ou pelo prazo maior que o contrato ou o fornecedor exigir. Guardar em sistema, ligado ao chamado e ao número de série, facilita achar depois."}}]}]}</script>
@@ -36,22 +38,35 @@
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo">
   <a class="marca" href="/" aria-label="NovaSync, início"><img src="/midia/estrela.png" alt="" width="30" height="30"><span>NovaSync</span></a>
-  <nav aria-label="Principal">
+  <button class="abre-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Principal">
     <a href="/#servicos">Serviços</a>
     <a href="/#konso">Konso</a>
-    <a href="/#precos">Preços</a>
-    <a href="/#comecar">Como começar</a>
-    <a href="/#duvidas">Dúvidas</a>
+    <a href="/horus">Horus</a>
+    <a href="/pos-venda">Pós-venda</a>
+    <a href="/konso-precos">Preços</a>
+    <details class="setores"><summary>Setores</summary>
+      <ul>
+        <li><a href="/field-service-varejo">Varejo</a></li>
+        <li><a href="/field-service-bancos">Bancos</a></li>
+        <li><a href="/field-service-saude">Saúde</a></li>
+        <li><a href="/field-service-industria">Indústria</a></li>
+        <li><a href="/field-service-telecom">Telecom</a></li>
+        <li><a href="/field-service-transporte">Transporte</a></li>
+        <li><a href="/field-service-eventos">Eventos</a></li>
+      </ul>
+    </details>
     <a href="/#cadastro">Sou técnico</a>
+    <a class="so-celular" href="https://konso.nova-sync.net/konso/console/">Entrar no Konso</a>
+    <a class="so-celular" href="https://app.nova-sync.net/">Entrar no Horus</a>
   </nav>
   <details class="entrar"><summary>Entrar</summary>
     <ul>
       <li><a href="https://konso.nova-sync.net/konso/console/"><b>Konso</b> Ver as minhas máquinas</a></li>
       <li><a href="https://app.nova-sync.net/"><b>Horus</b> Acompanhar chamados e atendimentos</a></li>
-      <li class="no-celular"><a href="/#cadastro"><b>Sou técnico</b> Fazer o cadastro</a></li>
     </ul>
   </details>
-  <a class="botao" href="https://konso.nova-sync.net/konso/console/cadastro">Konso grátis</a>
+  <a class="botao" href="https://konso.nova-sync.net/konso/console/cadastro">Começar grátis</a>
 </header>
 <main id="conteudo" class="wrap policy-page">
     <h1>O que é RAT e o que o relatório de atendimento técnico deve ter</h1>
@@ -76,7 +91,7 @@
     </form>
 </main>
 <footer class="rodape">
-  <p class="por"><img src="/midia/estrela.png" alt="" width="30" height="30"><strong>NovaSync</strong><br>Assistência técnica para todo negócio, em todo o Brasil.</p>
+  <p class="por"><img src="/midia/estrela.png" alt="" width="30" height="30"><strong>NovaSync</strong><br>Monitoramento e field service de TI em todo o Brasil.</p>
   <p><a href="https://wa.me/5511993287070">(11) 99328-7070</a><br><a href="mailto:comercial@nova-sync.net">comercial@nova-sync.net</a></p>
   <ul>
     <li><a href="https://konso.nova-sync.net/konso/console/">Entrar no Konso</a></li>
