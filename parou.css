@@ -39,12 +39,14 @@
 .t1-lado .acoes{gap:4px 28px}
 .t1-lado .botao{white-space:normal;text-align:center;line-height:1.2;padding-block:.5em}
 /* números e marcas: ficam no chão da cena, à direita do técnico */
-.feitos{right:var(--m);left:calc(50% - var(--q)*.07);bottom:calc(clamp(24px,3.4svh,46px) - min(var(--aviso,0px),14px));isolation:isolate;display:grid;gap:clamp(8px,1.6vh,24px)}
+.feitos{right:var(--m);left:calc(50% - var(--q)*.07);bottom:calc(clamp(24px,3.4svh,46px) - min(var(--aviso,0px),1.7svh + 6px));isolation:isolate;display:grid;gap:clamp(6px,3.6vh - 19px,10px)}
 .feitos::before{content:"";position:absolute;z-index:-1;inset:-40px calc(-1*var(--m)) -60px -60px;background:radial-gradient(closest-side,#0b0b0bc7,#0b0b0b00)}
 .feitos dl{display:flex;justify-content:space-between;gap:16px;margin:0}
 .feitos dl div{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:.6em}
-.feitos dd{margin:0;font-size:clamp(28px,2.7vw,60px);font-weight:800;letter-spacing:-.05em;line-height:1}
+.feitos dd{margin:0;font-size:clamp(28px,min(2.7vw,4.2vh),60px);font-weight:800;letter-spacing:-.05em;line-height:1}
 .feitos dt{max-width:8.4em;font-size:clamp(13px,.9vw,20px);font-weight:600;line-height:1.2}
+.feitos h2{max-width:none;font-size:clamp(13px,1.06vw,20px);font-weight:500;letter-spacing:0;line-height:1.2}
+.feitos h2 b{font-weight:800}
 .feitos ul{display:flex;justify-content:space-between;align-items:center;gap:clamp(10px,1.3vw,40px)}
 .feitos img{height:clamp(15px,1.4vw,34px);width:auto;filter:brightness(0) invert(.92)}
 .t2,.t4,.t3{left:var(--m);font-weight:700;letter-spacing:-.035em;line-height:1.06}
@@ -305,7 +307,7 @@ blockquote footer{margin-top:14px;color:var(--cinza)}
   .t1-lado{gap:4px;font-size:13px}
   .t1-lado .botao{min-height:44px}
   .t1-lado .acoes{gap:0 20px}
-  .feitos{left:var(--m);bottom:14px;grid-template-columns:auto 1fr;align-items:center;gap:20px 4vw}
+  .feitos{left:var(--m);bottom:14px}
   .t3 strong{font-size:88px}
   .aparelhos h2{font-size:27px}
   .vitrine,.cenario{--q:max(100vw,1210px)}
@@ -337,6 +339,7 @@ blockquote footer{margin-top:14px;color:var(--cinza)}
   .feitos dl div{flex-direction:column-reverse;align-items:flex-start;gap:4px}
   .feitos dd{font-size:clamp(34px,10.4vw,84px)}
   .feitos dt{max-width:7.4em;font-size:clamp(13px,3.4vw,22px)}
+  .feitos h2{margin-bottom:-8px;font-size:clamp(15px,4vw,24px);line-height:1.25;text-wrap:balance}
   .feitos ul{flex-wrap:wrap;justify-content:flex-start;gap:16px 14px}
   .feitos img{height:clamp(14px,4.2vw,34px)}
   .t2{width:min(80%,12em);bottom:5svh;font-size:clamp(26px,7.4vw,56px)}
