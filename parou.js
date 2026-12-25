@@ -152,11 +152,6 @@ mostrar(0);
 const chegar = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vista'); chegar.unobserve(e.target); } }), { threshold: .15 });
 [$('#impressao'), ...$$('.passo')].forEach(e => chegar.observe(e));
 
-/* ---------- Entrar: a lista fecha com Esc, com um toque fora ou ao escolher ---------- */
-const entrar = $('.entrar');
-addEventListener('click', e => { if (!entrar.contains(e.target) || e.target.closest('a')) entrar.open = false; });
-addEventListener('keydown', e => { if (e.key === 'Escape' && entrar.open) { entrar.open = false; $('summary', entrar).focus(); } });
-
 /* ---------- Cobertura: o mapa e a lista escolhem o mesmo estado ---------- */
 const uf = $('#uf'), estados = $$('#mapa path');
 function escolherEstado() {
