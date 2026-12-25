@@ -51,7 +51,7 @@
 /* ===== Cena: a virada (tudo converge para um lugar só) ===== */
 .hx-one { --c:clamp(0,calc((var(--p) - .06) * 1.1),1); height:230vh }
 .hx-one .hx-stick { display:grid; place-items:center }
-.one-eye { position:absolute; z-index:3; top:calc(4.875rem + 3svh); left:0; right:0; text-align:center; justify-content:center }
+.one-eye { opacity:var(--c); position:absolute; z-index:3; top:calc(4.875rem + 3svh); left:0; right:0; text-align:center; justify-content:center }
 .one-chip, .one-mark, .one-glow { position:absolute; left:50%; top:40% }
 .one-chip { z-index:2; display:flex; align-items:center; gap:.625rem; padding:.6875rem 1.125rem; border:1px solid #333333; border-radius:3px; background:#121212f0; color:#ecece7; font-size:clamp(.8125rem,1.2vw,1.0625rem); font-weight:600; white-space:nowrap; box-shadow:0 1.25rem 3.125rem -1.25rem #000; transform:translate(-50%,-50%) translate(calc((1 - var(--c)) * var(--x) * var(--kx,1)),calc((1 - var(--c)) * var(--y))) rotate(calc((1 - var(--c)) * var(--r))) scale(calc(1 - var(--c) * .55)); opacity:clamp(0,calc(1.25 - var(--c) * 1.4),1) }
 .one-chip i { width:.5625rem; height:.5625rem; border-radius:50%; background:var(--k,#a0a09d); box-shadow:0 0 .75rem var(--k,#a0a09d) }
@@ -188,8 +188,9 @@
   .one-eye, .one-chip, .one-mark, .one-glow, .one-txt, .one-pre { position:relative; left:auto; top:auto; transform:none }
   .one-chip, .one-pre, .one-glow { display:none }
   .one-mark { display:block; margin:1.875rem auto; opacity:1 }
-  .one-txt { padding:0 }
+  .one-txt { padding:0 var(--m) }
   .one-fin { opacity:1; transform:none }
+  .one-eye { opacity:1 }
   .lv-grid { display:block; height:auto; padding-top:0 }
   .lv-caps { display:block; min-height:0 }
   .lv-cap { opacity:1; transform:none; margin-bottom:1.625rem }
@@ -259,7 +260,7 @@
   .st-phone { left:auto; right:4%; width:19% }
   .st-list li { padding:.375rem .625rem; grid-template-columns:1.625rem 1fr; gap:.5rem } .st-list strong { font-size:.9375rem } .st-list p { font-size:.875rem; line-height:1.45 }
 }
-@media (prefers-reduced-motion:reduce) { .hx-duo.hx-cc { height:auto } .hx-duo.hx-cc .hx-stick { position:relative; height:auto; min-height:100svh } .st-list li { opacity:1 } .st-list p { max-height:none; margin-top:.375rem } }
+@media (prefers-reduced-motion:reduce) { :is(.st-shots,.st-phone) img.is-on:not([data-at="2"]) { opacity:0 } .hx-duo.hx-cc { height:auto } .hx-duo.hx-cc .hx-stick { position:relative; height:auto; min-height:100svh } .st-list li { opacity:1 } .st-list p { max-height:none; margin-top:.375rem } }
 html.still .hx-duo.hx-cc { height:auto }
 html.still .hx-duo.hx-cc .hx-stick { position:relative; height:auto; min-height:100svh }
 html.still .st-list li { opacity:1 } html.still .st-list p { max-height:none; margin-top:.375rem }
@@ -287,3 +288,5 @@ html.still .st-list li { opacity:1 } html.still .st-list p { max-height:none; ma
   .tr-desk .tr-screen { border:1px solid #303030; border-radius:6px }
   .tr-lid::before, .tr-desk .tr-base, .tr-pin { display:none }
 }
+/* sem movimento, cada recorte segura a própria imagem */
+@media (max-width:600px) and (prefers-reduced-motion:reduce) { .tr-desk .tr-shot, .tr-report .tr-shot { position:relative; aspect-ratio:1 } .tr-report .tr-shot { aspect-ratio:680/367 } }

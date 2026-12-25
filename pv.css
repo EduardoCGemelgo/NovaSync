@@ -43,6 +43,7 @@
 .pv-ponte p{max-width:26em;font-size:clamp(20px,1.9vw,50px);line-height:1.35;letter-spacing:-.02em}
 
 @media (max-width:900px){
+  .pv-hero::after{background:linear-gradient(#0b0b0b8c,#0b0b0ba6 55%,var(--preto))}
   .pv-cena-ui{padding-top:84px}
   .pv-cena h2 span{display:none}
   .pv-falas{min-height:clamp(330px,56vh,460px)}

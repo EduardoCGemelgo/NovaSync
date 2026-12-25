@@ -85,7 +85,7 @@ body.hx { background:#0b0b0b; overflow-x:clip }
 }
 @media (prefers-reduced-motion:reduce) {
   .hx-hero, .hx-statement, .hx-rat { height:auto }
-  .hx .hx-stick { position:static; height:auto; padding-block:8.125rem 3.75rem; overflow:visible }
+  .hx .hx-stick { position:relative; height:auto; padding-block:8.125rem 3.75rem; overflow:visible }
   .hx-hero-copy, .hx-device { position:relative; inset:auto; left:auto; top:auto; opacity:1; transform:none }
   .hx-device { margin:4.375rem auto 0 }
 

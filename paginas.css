@@ -132,3 +132,4 @@ em{font-style:normal}
   .contact-links{grid-template-columns:1fr;gap:1rem}
 }
 @media (max-width:560px){.policy-toc ol{columns:1}.blog-inscricao-campos>*{width:100%}}
+.contact .fio{white-space:normal}

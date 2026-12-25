@@ -7,7 +7,7 @@
 /* abertura */
 .st-topo{position:relative;display:grid;grid-template-columns:min(46%,13em) min(33%,27em);justify-content:space-between;align-content:start;min-height:max(calc(100*var(--vh)),620px);padding:clamp(92px,13vh,190px) var(--m) 0;font-size:inherit;overflow:hidden}
 .st-topo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--fx,50%) 50%}
-.st-topo::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(#0b0b0bcc,#0b0b0b66 34%,#0b0b0b00 56%,#0b0b0b66 82%,var(--preto))}
+.st-topo::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(#0b0b0be0,#0b0b0bb3 32%,#0b0b0b00 62%,#0b0b0b66 82%,var(--preto))}
 .st-topo>div,.st-topo h1{position:relative;z-index:2}
 .st-topo h1{font-size:clamp(34px,3.7vw,92px);width:max-content;max-width:min(42vw,10.5em)}
 .st-topo .eyebrow{margin-bottom:.6em;color:var(--claro)}
@@ -44,7 +44,7 @@
 .st-pill.is-on::before{background:var(--verde)}
 .ch-ex{margin-left:auto}
 .ch h3{margin:.7em 0 .8em;font-size:clamp(28px,2.9vw,72px);line-height:1.04}
-.ch .ph{color:#7d7d78}
+.ch .ph{color:#8a8a85}
 .ch dl>*{line-height:1.4}
 .ch dt{padding-top:.8em;border-top:1px solid var(--linha);color:var(--cinza);font-size:.9em}
 .ch dd{margin:0;padding-bottom:.8em;font-weight:700}
@@ -75,7 +75,7 @@
   .st-topo{display:flex;flex-direction:column;justify-content:flex-start;gap:20px;min-height:calc(100*var(--vh));padding-top:86px;padding-bottom:calc((100vw - 2*var(--m))/var(--k) + 25vh)}
   .st-topo>img{inset:auto 0 0;height:min(68%,150vw);-webkit-mask-image:linear-gradient(#0000,#000 34%);mask-image:linear-gradient(#0000,#000 34%)}
   .st-topo h1{width:auto;max-width:none;font-size:clamp(31px,8.8vw,68px)}
-  .st-topo::before{background:linear-gradient(#0b0b0b00 78%,var(--preto))}
+  .st-topo::before{--t:calc(100% - (100vw - 2*var(--m))/var(--k) - 25vh);background:linear-gradient(#0b0b0b00 30%,#0b0b0bcc calc(var(--t) - 130px),#0b0b0bcc var(--t),#0b0b0b00 calc(var(--t) + 13vh),#0b0b0b00 82%,var(--preto))}
   .setor main>.st-win{padding:0}
   .st-win figure{grid-column:1;grid-row:auto;height:118vw;margin-bottom:34px}
   .st-win>:not(figure){margin-inline:var(--m)}
