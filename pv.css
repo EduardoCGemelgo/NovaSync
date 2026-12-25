@@ -1,53 +1,67 @@
-/* Pós-venda para empresas. Carrega depois de novasync.css e kx.css. */
-.pv-hero { position:relative; isolation:isolate; display:grid; align-items:end; min-height:100svh; padding-block:clamp(130px,18vh,200px) clamp(48px,8vh,96px); overflow:hidden; }
-.pv-hero-bg { position:absolute; z-index:-2; inset:0; width:100%; height:100%; object-fit:cover; filter:brightness(.5) saturate(.8); }
-.pv-hero::after { content:""; position:absolute; z-index:-1; inset:0; background:linear-gradient(90deg,#050609f2 0,#050609b3 55%,#05060966 100%),linear-gradient(#05060900 55%,#050609 100%); }
-.pv-hero h1 { margin-top:18px; font-size:clamp(40px,6.4vw,104px); font-weight:600; letter-spacing:-.06em; line-height:1.02; }
-.pv-lead { max-width:56ch; margin-top:26px; color:#c3cadb; font-size:clamp(16px,1.4vw,20px); line-height:1.6; }
-.pv-hero .kx-actions { justify-content:flex-start; margin-top:34px; }
-.pv-quem { display:flex; flex-wrap:wrap; gap:10px; margin:clamp(36px,6vh,64px) 0 0; padding:0; list-style:none; }
-.pv-quem li { padding:8px 16px; border:1px solid #3a4160; border-radius:99px; background:#0b0d16b3; color:#cfd6e6; font-size:13.5px; }
+/* Pós-venda para empresas (/pos-venda). Carrega depois de modelo.css e paginas.css. */
+.pv-hero{position:relative;isolation:isolate;display:grid;align-items:end;min-height:calc(100*var(--vh));padding:clamp(120px,18vh,220px) 0 clamp(40px,8vh,110px);overflow:hidden}
+.pv-hero-bg{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover}
+.pv-hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#0b0b0bd9,#0b0b0b80 55%,#0b0b0b1a),linear-gradient(#0b0b0b00 55%,var(--preto))}
+.pv-hero h1{font-size:clamp(40px,6.9vw,220px);letter-spacing:-.05em;line-height:.96}
+.pv-hero .eyebrow{color:var(--claro)}
+.pv-lead{max-width:30em;margin:1.3em 0;font-size:clamp(18px,1.4vw,34px);line-height:1.42}
+.pv-quem{display:flex;flex-wrap:wrap;gap:.2em 2.2em;margin-top:clamp(28px,6vh,72px);padding-top:1.1em;border-top:1px solid #ffffff40;font-weight:700}
 
-/* Cenas presas: uma imagem por parada, a fala troca com a rolagem (pv.js põe --p e .is-on) */
-.pv-cena { height:calc(var(--n) * 105vh + 100vh); }
-.pv-cena .kx-stick::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#050609e6 0%,#05060980 42%,#05060900 78%),linear-gradient(#05060966,#05060900 30%,#050609cc 100%); }
-.pv-cena-ui { position:relative; z-index:2; height:100%; display:grid; grid-template-rows:auto 1fr auto; padding-top:120px; padding-bottom:34px; }
-.pv-falas { position:relative; align-self:end; min-height:clamp(250px,40vh,380px); }
-.pv-falas article { position:absolute; inset:auto 0 0; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.8fr); gap:6px clamp(24px,4vw,70px); align-items:end; opacity:0; transform:translateY(16px); transition:opacity .45s,transform .45s; pointer-events:none; }
-.pv-falas article.is-on { opacity:1; transform:none; pointer-events:auto; }
-.pv-falas article > * { grid-column:1; }
-.pv-falas small { color:#ffd9a0; font:12px ui-monospace,monospace; letter-spacing:.14em; text-transform:uppercase; }
-.pv-falas h3 { font-size:clamp(34px,5vw,84px); font-weight:600; letter-spacing:-.06em; line-height:1; }
-.pv-falas p { max-width:50ch; margin-top:12px; color:#c3cde0; font-size:clamp(15px,1.3vw,18px); line-height:1.6; }
-.pv-falas .kx-term { grid-column:2; grid-row:1 / span 3; align-self:end; margin:0; background:#080a11d9; backdrop-filter:blur(10px); }
-.pv-passos { position:relative; display:grid; grid-template-columns:repeat(var(--n),1fr); margin:26px 0 0; padding:14px 0 0; list-style:none; border-top:1px solid #ffffff2a; color:#7c86a0; font:12px ui-monospace,monospace; letter-spacing:.1em; text-transform:uppercase; }
-.pv-passos::after { content:""; position:absolute; top:-1px; left:0; height:2px; width:calc(var(--p) * 100%); background:linear-gradient(90deg,var(--vio),#ffc46b); }
-.pv-passos li.is-on { color:#eef1ff; }
+/* cenas presas: uma foto por parada, a fala troca com a rolagem (pv.js põe --p e .is-on) */
+.pv-cena{--p:0;position:relative;height:calc(var(--n)*105vh + 100vh)}
+.pv-tela{position:sticky;top:0;height:100svh;overflow:hidden}
+.pv-fotos{position:absolute;inset:0}
+.pv-fotos>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s}
+.pv-fotos>.is-on{opacity:1}
+.pv-tela::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0b0be0,#0b0b0b73 42%,#0b0b0b00 78%),linear-gradient(#0b0b0b66,#0b0b0b00 30%,#0b0b0bd9)}
+.pv-cena-ui{position:relative;z-index:2;height:100%;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(92px,13vh,170px) var(--m) clamp(22px,4vh,48px)}
+.pv-cena h2{font-size:clamp(26px,2.5vw,66px);line-height:1.08}
+.pv-cena h2 span{color:#d2d2cd}
+.pv-falas{position:relative;align-self:end;min-height:clamp(250px,40vh,480px)}
+.pv-falas article{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 7vw;opacity:0;transform:translateY(16px);transition:opacity .45s,transform .45s;pointer-events:none}
+.pv-falas article.is-on{opacity:1;transform:none;pointer-events:auto}
+.pv-falas article>*{grid-column:1}
+.pv-falas small{font-size:1em;font-weight:600}
+.pv-falas h3{margin-top:.2em;font-size:clamp(38px,6.2vw,190px);letter-spacing:-.05em;line-height:.96}
+.pv-falas p{max-width:30em;margin-top:1.1em}
+/* exemplo do que o Konso mostra: papel, como o recibo da página inicial */
+.pv-falas .pv-ficha{grid-column:2;grid-row:1/span 3;align-self:end;margin:0;padding:1.3em 1.4em;background:var(--papel);color:#171717;font:600 .95em/1.65 Manrope,sans-serif;white-space:pre-wrap;tab-size:6em;overflow-wrap:anywhere}
+.pv-passos{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);margin-top:clamp(20px,3.4vh,40px);padding-top:.9em;border-top:1px solid #ffffff40;color:#c4c4bf}
+.pv-passos::after{content:"";position:absolute;top:-2px;left:0;width:calc(var(--p)*100%);height:3px;background:var(--claro)}
+.pv-passos .is-on{color:var(--claro);font-weight:800}
 
-.pv-cta { margin-top:34px; text-align:center; }
-.pv-ponte p { max-width:60ch; margin:0 auto; padding:clamp(22px,3vw,34px); border:1px dashed #2c3248; border-radius:20px; color:#b9c1d3; text-align:center; font-size:clamp(15px,1.3vw,18px); }
-.pv-ponte a { color:#d7c5ff; text-decoration:underline; text-underline-offset:4px; }
-.pv .kx-planos b { font-size:clamp(30px,3.2vw,44px); }
+.pv-abre{display:grid;gap:2em;justify-items:start}
+.pv-abre h2{max-width:7.5em}
+.pv-itens li{display:grid;grid-template-columns:1fr 1.1fr;gap:.5em 3vw;align-items:baseline}
+.pv-numeros h2{margin-bottom:clamp(36px,7vh,90px)}
+.pv-numeros dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 4vw;margin:0}
+.pv-numeros dl>div{display:flex;flex-direction:column;padding-top:1.1em;border-top:1px solid var(--linha)}
+.pv-numeros dt{order:1;margin-top:.8em;font-weight:700}
+.pv-numeros dd{margin:0;font-size:clamp(62px,8.4vw,250px);font-weight:800;letter-spacing:-.06em;line-height:.85;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pv-numeros dd small{margin-left:.12em;font-size:.32em;letter-spacing:-.03em}
+.pv-numeros p{order:2;max-width:19em;margin-top:.3em;color:var(--cinza)}
+.pv-ponte p{max-width:26em;font-size:clamp(20px,1.9vw,50px);line-height:1.35;letter-spacing:-.02em}
 
-@media (max-width:900px) {
-  .pv-falas article { grid-template-columns:1fr; }
-  .pv-falas .kx-term { grid-column:1; grid-row:auto; margin-top:14px; display:block; }
-  .pv-falas { min-height:clamp(330px,56vh,460px); }
-  .pv-cena-ui { padding-top:96px; padding-bottom:22px; }
-  .pv-cena .kx-head h2 .kx-dim { display:none; }
-  .pv-passos { font-size:10px; letter-spacing:.04em; }
-  #maquina .kx-layers img { object-position:68% 50%; } /* o totem fica à direita do quadro */
+@media (max-width:900px){
+  .pv-hero::after{background:linear-gradient(#0b0b0b8c,#0b0b0ba6 55%,var(--preto))}
+  .pv-cena-ui{padding-top:84px}
+  .pv-cena h2 span{display:none}
+  .pv-falas{min-height:clamp(330px,56vh,460px)}
+  .pv-falas article{grid-template-columns:minmax(0,1fr)}
+  .pv-falas .pv-ficha{grid-column:1;grid-row:auto;margin-top:1.2em;padding:.9em 1em;font-size:.88em;line-height:1.5}
+  .pv-passos{font-size:.8rem}
+  #maquina .pv-fotos img{object-position:68% 50%} /* o totem fica à direita do quadro */
+  .pv-numeros dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:6vh 6vw}
 }
-/* Movimento reduzido: sem cena presa; as falas viram uma lista sobre a primeira imagem */
-@media (prefers-reduced-motion:reduce) {
-  .pv-cena { height:auto; }
-  .pv-cena-ui { display:block; }
-  .pv-falas { min-height:0; }
-  .pv-falas article { position:static; opacity:1; transform:none; pointer-events:auto; margin-top:34px; }
-  .pv-cena .kx-layers > :first-child { opacity:.35; }
-  .pv-passos { display:none; }
-}
-@media (max-width:700px) {
-  .pv-hero { min-height:0; padding-top:120px; }
-  .pv-hero h1 { font-size:clamp(34px,10.4vw,48px); }
+@media (max-width:700px){.pv-itens li{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px) and (max-height:600px){.pv-falas .pv-ficha{display:none}}
+/* movimento reduzido: sem cena presa; as falas viram uma lista sobre a primeira foto */
+@media (prefers-reduced-motion:reduce){
+  .pv-cena{height:auto}
+  .pv-tela{position:static;height:auto;overflow:visible}
+  .pv-fotos{display:none}
+  .pv-cena-ui{display:block;height:auto}
+  .pv-falas{min-height:0}
+  .pv-falas article{position:static;opacity:1;transform:none;margin-top:3em}
+  .pv-passos{display:none}
 }

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="solido">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,16 +7,12 @@
 <meta name="google-site-verification" content="MnqBIFDmxXtR1ftUqHm-EqZQVk6Md9OFMd__nM3XZEA">
     <title>Field Service de TI para Varejo: PDV e lojas | NovaSync</title>
 <meta name="description" content="Suporte de TI para lojas, PDVs e periféricos. A NovaSync coordena instalações e atendimentos em campo conforme a rotina da sua rede.">
-    <link rel="stylesheet" href="novasync.css?v=68100c07" />
-    <link rel="stylesheet" href="setor.css?v=a8ab6564" />
-    <link rel="stylesheet" href="wow.css?v=c6e85c91" />
-    <script defer src="novasync.js?v=a937d798"></script>
-    <script defer src="sidenav.js?v=c56e08e9"></script>
-    <script defer src="setor.js?v=80677d09"></script>
-    <script defer src="wow.js?v=bf684344"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+    <link rel="preload" href="/midia/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/modelo.css?v=df38044f">
+<link rel="stylesheet" href="/paginas.css?v=3ce05209">
+    <link rel="stylesheet" href="setor.css?v=c86ec544" />
+    <script defer src="novasync.js?v=ceac73c8"></script>
+    <script defer src="setor.js?v=bb88ee55"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NovaSync">
 <meta property="og:locale" content="pt_BR">
@@ -121,65 +117,46 @@
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script src="blog-inscricao.js?v=98d59cd3" defer></script>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   </head>
-  <body class="landing-art setor">
-    <a href="#conteudo" class="skip">Pular para o conteúdo</a>
-    <header class="nav">
-      <div class="wrap">
-        <a href="/" class="brand" aria-label="NovaSync — início"
-          ><img src="logo-star.png" alt="" width="36" height="36" />NovaSync</a
-        >
-        <nav class="nav-links" aria-label="Navegação principal">
-          <a href="/#custo">Custo</a><a href="/#como-funciona">Como funciona</a><a href="/#horus">Konso e Horus</a><a href="/konso-precos">Preços</a><a href="/#cobertura">Cobertura</a><a href="/#parceiros">Marcas</a><a href="/perguntas-frequentes">FAQ</a><a href="/blog">Blog</a><a href="/#contato">Contato</a>
-        </nav>
-        <div class="nav-actions">
-          <a href="/#cadastro" class="nav-tecnico" aria-label="Sou técnico: cadastro de técnico parceiro">Sou técnico</a
-          ><a href="https://konso.nova-sync.net/konso/console/">Área do cliente </a
-          ><a href="/diagnostico" class="button primary">Fazer o diagnóstico </a>
-        </div>
-        <button
-          class="menu-toggle"
-          type="button"
-          aria-label="Abrir menu"
-          aria-expanded="false"
-          aria-controls="mobile-menu"
-        >
-          ☰
-        </button>
-      </div>
-      <nav
-        id="mobile-menu"
-        class="mobile-menu"
-        aria-label="Navegação mobile"
-        hidden
-      >
-        <a href="/#custo">Custo</a><a href="/#como-funciona">Como funciona</a><a href="/#horus">Konso e Horus</a><a href="/konso-precos">Preços</a><a href="/#cobertura">Cobertura</a><a href="/#parceiros">Marcas</a><a href="/perguntas-frequentes">FAQ</a><a href="/blog">Blog</a><a href="/#contato">Contato</a><a href="https://konso.nova-sync.net/konso/console/">Área do cliente </a
-        ><a href="/diagnostico">Fazer o diagnóstico </a>
-      </nav>
-    </header>
-    <main id="conteudo" class="st-split">
-      <aside class="st-photo" aria-hidden="true">
+  <body class="setor">
+    <a href="#conteudo" class="pular">Pular para o conteúdo</a>
+    <header class="topo">
+  <a class="marca" href="/" aria-label="NovaSync, início"><img src="/midia/estrela.png" alt="" width="30" height="30"><span>NovaSync</span></a>
+  <nav aria-label="Principal">
+    <a href="/#servicos">Serviços</a>
+    <a href="/#konso">Konso</a>
+    <a href="/#precos">Preços</a>
+    <a href="/#comecar">Como começar</a>
+    <a href="/#duvidas">Dúvidas</a>
+    <a href="/#cadastro">Sou técnico</a>
+  </nav>
+  <details class="entrar"><summary>Entrar</summary>
+    <ul>
+      <li><a href="https://konso.nova-sync.net/konso/console/"><b>Konso</b> Ver as minhas máquinas</a></li>
+      <li><a href="https://app.nova-sync.net/"><b>Horus</b> Acompanhar chamados e atendimentos</a></li>
+      <li class="no-celular"><a href="/#cadastro"><b>Sou técnico</b> Fazer o cadastro</a></li>
+    </ul>
+  </details>
+  <a class="botao" href="https://konso.nova-sync.net/konso/console/cadastro">Konso grátis</a>
+</header>
+    <main id="conteudo">
+      <header class="st-topo" style="--k:3.517">
         <img src="midia/setor-varejo-hero.webp" alt="" style="--fx:48%" width="2048" height="1143" fetchpriority="high" />
-        <img class="st-photo-b" src="midia/setor-varejo-win.webp" alt="" style="--fx:50%" width="1600" height="2000" loading="lazy" />
-        <div class="st-photo-cap"><small data-a="Equipamento parado" data-b="Chamado resolvido">Equipamento parado</small><b>Varejo</b></div>
-      </aside>
-
-      <div class="st-flow">
-        <header class="st-intro">
-          <div class="eyebrow">Field service · Varejo</div>
-          <h1>Mais lojas operando. Menos tempo parado no ponto de venda.</h1>
+        <h1>Mais lojas operando. Menos tempo parado no ponto de venda.</h1>
+        <div>
+          <p class="eyebrow">Field service · Varejo</p>
           <p class="st-lead">Atendimento técnico para lojas, centros de distribuição e quiosques, conectando chamados, técnicos e evidências em uma operação distribuída.</p>
-          <div class="st-actions">
+          <div class="acoes">
             <a class="button primary" href="#chamado">Abrir um chamado de teste</a
-            ><a class="st-link" href="/diagnostico">Fazer o diagnóstico <span aria-hidden="true">→</span></a>
+            ><a class="fio" href="/diagnostico">Fazer o diagnóstico <span aria-hidden="true">→</span></a>
           </div>
-        </header>
+        </div>
+        <div class="st-nome" aria-hidden="true">VAREJO</div>
+      </header>
 
-        <section class="st-cost" aria-labelledby="custo-title">
+        <section class="st-cost duas" aria-labelledby="custo-title">
           <h2 id="custo-title">O que acontece quando espera.</h2>
-          <ol><li><h3>Loja sem PDV</h3><p>Com o caixa parado, a venda espera ou vai para o concorrente. Em loja de rua, quem desiste da fila costuma não voltar no mesmo dia.</p></li><li><h3>Equipe improvisando</h3><p>Enquanto o equipamento não volta, alguém da loja deixa de vender para resolver, ligar e cobrar.</p></li><li><h3>Cada loja, um fornecedor</h3><p>Sem um registro único, a rede não sabe o que foi feito, quando e por quem em cada unidade.</p></li></ol>
+          <ol class="linhas"><li><h3>Loja sem PDV</h3><p>Com o caixa parado, a venda espera ou vai para o concorrente. Em loja de rua, quem desiste da fila costuma não voltar no mesmo dia.</p></li><li><h3>Equipe improvisando</h3><p>Enquanto o equipamento não volta, alguém da loja deixa de vender para resolver, ligar e cobrar.</p></li><li><h3>Cada loja, um fornecedor</h3><p>Sem um registro único, a rede não sabe o que foi feito, quando e por quem em cada unidade.</p></li></ol>
         </section>
 
         <section class="st-win" aria-labelledby="win-title">
@@ -192,7 +169,7 @@
         <section class="st-sim" id="chamado" aria-labelledby="sim-title">
           <p class="st-tag">Veja como seria</p>
           <h2 id="sim-title">Abra um chamado de varejo.<br /><em>De mentira, por enquanto.</em></h2>
-          <p class="st-note">Escolha o que aconteceu. O chamado se monta logo abaixo, do jeito que o Horus mostra para a sua equipe. Nada é enviado até você clicar no botão do WhatsApp.</p>
+          <p class="st-note">Escolha o que aconteceu. O chamado se monta na hora, do jeito que o Horus mostra para a sua equipe. Nada é enviado até você clicar no botão do WhatsApp.</p>
           <form class="sim" id="sim" data-setor="Varejo" onsubmit="return false">
             <fieldset><legend>O que parou?</legend><div class="chips"><label><input type="radio" name="o" value="PDV / caixa" /><span>PDV / caixa</span></label><label><input type="radio" name="o" value="Impressora" /><span>Impressora</span></label><label><input type="radio" name="o" value="Coletor ou leitor" /><span>Coletor ou leitor</span></label><label><input type="radio" name="o" value="Rede ou Wi-Fi" /><span>Rede ou Wi-Fi</span></label><label><input type="radio" name="o" value="Outro equipamento" /><span>Outro equipamento</span></label></div></fieldset>
             <fieldset><legend>Quando?</legend><div class="chips"><label><input type="radio" name="q" value="Agora" /><span>Agora</span></label><label><input type="radio" name="q" value="Hoje" /><span>Hoje</span></label><label><input type="radio" name="q" value="Nesta semana" /><span>Nesta semana</span></label></div></fieldset>
@@ -204,20 +181,18 @@
             <h3 data-t>Escolha o que parou.</h3>
             <dl><dt>Local</dt><dd data-local></dd><dt>Prazo padrão</dt><dd data-prazo></dd><dt>Técnico</dt><dd data-tec></dd></dl>
             <ol class="ch-line" aria-label="Etapas do chamado"><li>Aberto</li><li>Técnico designado</li><li>Em atendimento</li><li>Relatório em PDF</li></ol>
-            <div class="ch-cta"><a class="button primary" data-wa href="https://wa.me/5511993287070?text=Ol%C3%A1!%20Quero%20falar%20sobre%20field%20service%20para%20Varejo." aria-disabled="true">Enviar este chamado pelo WhatsApp</a><a class="st-link" href="/diagnostico">Detalhar no diagnóstico <span aria-hidden="true">→</span></a></div>
+            <div class="ch-cta"><a class="button primary" data-wa href="https://wa.me/5511993287070?text=Ol%C3%A1!%20Quero%20falar%20sobre%20field%20service%20para%20Varejo." aria-disabled="true">Enviar este chamado pelo WhatsApp</a><a class="fio" href="/diagnostico">Detalhar no diagnóstico <span aria-hidden="true">→</span></a></div>
           </article>
         </section>
 
-        <section class="st-ex" aria-labelledby="ex-title">
-          <p class="st-tag">Exemplo de aplicação</p>
-          <h2 id="ex-title">Troca de equipamentos em uma rede de lojas</h2>
-          <p>Uma rede precisa substituir os computadores dos caixas em diferentes unidades. O planejamento reúne a relação de lojas, os equipamentos, os horários permitidos e os testes de funcionamento. Cada visita registra o resultado e eventuais pendências para a coordenação acompanhar a implantação.</p>
-          <small>Cenário ilustrativo para explicar o planejamento do serviço.</small>
+        <section class="st-ex duas" aria-labelledby="ex-title">
+          <div><p class="st-tag">Exemplo de aplicação</p><h2 id="ex-title">Troca de equipamentos em uma rede de lojas</h2></div>
+          <div><p>Uma rede precisa substituir os computadores dos caixas em diferentes unidades. O planejamento reúne a relação de lojas, os equipamentos, os horários permitidos e os testes de funcionamento. Cada visita registra o resultado e eventuais pendências para a coordenação acompanhar a implantação.</p><small>Cenário ilustrativo para explicar o planejamento do serviço.</small></div>
         </section>
 
         <section class="st-do" aria-label="O que a NovaSync faz em Varejo">
-          <div class="grp"><h2>Quando um ativo para, a experiência da loja sente.</h2><dl><div><dt>PDV e periféricos</dt><dd>Apoio a caixas, impressoras, leitores e equipamentos que sustentam a venda.</dd></div><div><dt>Unidades distribuídas</dt><dd>Coordenação de visitas em lojas, quiosques e pontos de atendimento.</dd></div><div><dt>Rollouts controlados</dt><dd>Ativação, troca e desativação com roteiro e registro por unidade.</dd></div></dl></div>
-          <div class="grp"><h2>Field Service para o ritmo do varejo.</h2><dl><div><dt>Microinformática</dt><dd>Instalação, substituição e manutenção de estações e periféricos.</dd></div><div><dt>Coletores e quiosques</dt><dd>Suporte a dispositivos móveis, autoatendimento e equipamentos de loja.</dd></div><div><dt>Infraestrutura local</dt><dd>Redes, conectividade e organização técnica para pontos de venda.</dd></div></dl></div>
+          <div class="duas"><h2>Quando um ativo para, a experiência da loja sente.</h2><dl class="linhas"><div><dt>PDV e periféricos</dt><dd>Apoio a caixas, impressoras, leitores e equipamentos que sustentam a venda.</dd></div><div><dt>Unidades distribuídas</dt><dd>Coordenação de visitas em lojas, quiosques e pontos de atendimento.</dd></div><div><dt>Rollouts controlados</dt><dd>Ativação, troca e desativação com roteiro e registro por unidade.</dd></div></dl></div>
+          <div class="duas"><h2>Field Service para o ritmo do varejo.</h2><dl class="linhas"><div><dt>Microinformática</dt><dd>Instalação, substituição e manutenção de estações e periféricos.</dd></div><div><dt>Coletores e quiosques</dt><dd>Suporte a dispositivos móveis, autoatendimento e equipamentos de loja.</dd></div><div><dt>Infraestrutura local</dt><dd>Redes, conectividade e organização técnica para pontos de venda.</dd></div></dl></div>
         </section>
 
         <section class="st-seq" aria-labelledby="seq-title">
@@ -226,54 +201,55 @@
         </section>
 
         <section id="faq" class="faq" aria-labelledby="faq-title">
-          <div><div class="eyebrow">Varejo / Antes de solicitar</div><h2 id="faq-title">Dúvidas sobre o atendimento.</h2></div>
+          <div><p class="eyebrow">Varejo / Antes de solicitar</p><h2 id="faq-title">Dúvidas sobre o atendimento.</h2></div>
           <div><details><summary><h3 class="faq-q">O que informar para um atendimento no PDV?</h3></summary><p>Informe a unidade, o equipamento, o problema observado, o horário permitido para a visita e o contato que receberá o técnico. Se houver troca de peças, indique o que já está disponível no local.</p></details><details><summary><h3 class="faq-q">É possível planejar visitas em várias lojas?</h3></summary><p>Apresente a lista de unidades e as janelas de atendimento. A equipe avalia cobertura, disponibilidade técnica e sequência das visitas para alinhar o cronograma com a operação.</p></details></div>
         </section>
-
-        <div class="wow-mq st-mq rev" aria-hidden="true"><div class="wow-mq-track"><span>Varejo</span><span>Bancos</span><span>Saúde</span><span>Indústria</span><span>Telecom</span><span>Transporte</span><span>Eventos</span><span>Varejo</span><span>Bancos</span><span>Saúde</span><span>Indústria</span><span>Telecom</span><span>Transporte</span><span>Eventos</span></div></div>
         <section class="st-more" aria-labelledby="more-title">
-          <p class="st-tag" id="more-title">Outros setores</p>
+          <h2 class="st-tag" id="more-title">Outros setores</h2>
           <ul><li><a href="/field-service-varejo" aria-current="page">Varejo</a></li><li><a href="/field-service-bancos">Bancos</a></li><li><a href="/field-service-saude">Saúde</a></li><li><a href="/field-service-industria">Indústria</a></li><li><a href="/field-service-telecom">Telecom</a></li><li><a href="/field-service-transporte">Transporte</a></li><li><a href="/field-service-eventos">Eventos</a></li></ul>
         </section>
 
-        <section id="contato" class="st-end">
-          <h2>Vamos colocar a sua<br /><em>demanda em campo.</em></h2>
-          <p>Conte o que a operação precisa. A equipe confirma cobertura, prazo e condições e alinha o atendimento.</p>
-          <div class="st-actions"><a class="button primary" href="/diagnostico">Fazer o diagnóstico</a></div>
+        <section id="contato" class="contact">
+          <div class="wrap">
+          <div><h2>Vamos colocar a sua<br /><em>demanda em campo.</em></h2><div><p>Conte o que a operação precisa. A equipe confirma cobertura, prazo e condições e alinha o atendimento.</p><a class="button primary" href="/diagnostico">Fazer o diagnóstico</a></div></div>
           <div class="contact-links">
-            <div><span>WHATSAPP</span><a href="https://wa.me/5511993287070?text=Ol%C3%A1!%20Quero%20falar%20sobre%20field%20service%20para%20Varejo.">(11) 99328-7070 </a></div>
-            <div><span>COMERCIAL</span><!--email_off--><a href="mailto:comercial@nova-sync.net">comercial@nova-sync.net </a><!--/email_off--></div>
-            <div><span>JÁ É CLIENTE</span><a href="https://app.nova-sync.net">Acessar o Horus </a></div>
+            <div><span>WhatsApp</span><a href="https://wa.me/5511993287070?text=Ol%C3%A1!%20Quero%20falar%20sobre%20field%20service%20para%20Varejo.">(11) 99328-7070 </a></div>
+            <div><span>Comercial</span><!--email_off--><a href="mailto:comercial@nova-sync.net">comercial@nova-sync.net </a><!--/email_off--></div>
+            <div><span>Já é cliente</span><a href="https://app.nova-sync.net">Acessar o Horus </a></div>
+          </div>
           </div>
         </section>
-      </div>
     </main>
-    <footer class="footer" role="contentinfo">
-      <div class="wrap">
-        <span>© 2026 NovaSync · Operação em campo. Em sincronia.</span>
-        <nav class="footer-links" aria-label="Institucional"><a href="/konso-precos">Preços do Konso</a><a href="/perguntas-frequentes">Perguntas frequentes</a><a href="/blog">Blog</a><a href="/empresas-de-field-service">Guia de field service</a
-        ><a href="/pos-venda">Pós-venda para empresas</a
-        ><a href="/sobre">Quem somos</a
-        ><a href="https://www.linkedin.com/company/novasyncbr/" rel="me noopener">LinkedIn</a
-        ><a href="/politica-de-privacidade">Política de Privacidade</a
-        ><a href="/#cadastro">Quero ser técnico parceiro</a
-        ><a href="/">Voltar ao início</a></nav>
-        <nav class="footer-setores" aria-label="Field service por setor"><a href="/field-service-varejo">Varejo</a><a href="/field-service-bancos">Bancos</a><a href="/field-service-saude">Saúde</a><a href="/field-service-industria">Indústria</a><a href="/field-service-telecom">Telecom</a><a href="/field-service-transporte">Transporte</a><a href="/field-service-eventos">Eventos</a></nav>
-        <form class="blog-inscricao" data-blog-inscricao="rodape" method="post" aria-labelledby="blog-inscricao-rodape-titulo">
-          <h3 class="blog-inscricao-titulo" id="blog-inscricao-rodape-titulo">Receba os próximos textos por e-mail</h3>
-          <label for="blog-inscricao-rodape-email">E-mail</label>
-          <div class="blog-inscricao-campos">
-            <input id="blog-inscricao-rodape-email" name="email" type="email" autocomplete="email" aria-describedby="blog-inscricao-rodape-nota blog-inscricao-rodape-status" required>
-            <button class="button primary" type="submit">Quero receber</button>
-          </div>
-          <div class="blog-inscricao-armadilha" aria-hidden="true">
-            <input name="website" type="text" tabindex="-1" autocomplete="off" aria-label="Deixe este campo vazio">
-          </div>
-          <div class="cf-turnstile" data-sitekey="0x4AAAAAAFIkrBOaTVIOkEY6" data-appearance="interaction-only" data-language="pt-br" data-size="compact"></div>
-          <p class="blog-inscricao-status" id="blog-inscricao-rodape-status" aria-live="polite" aria-atomic="true"></p>
-          <p class="blog-inscricao-nota" id="blog-inscricao-rodape-nota">Você recebe um e-mail para confirmar. Sai quando quiser, com um clique. <a href="/politica-de-privacidade">Política de Privacidade</a></p>
-        </form>
-      </div>
-    </footer>
+    <footer class="rodape">
+  <p class="por"><img src="/midia/estrela.png" alt="" width="30" height="30"><strong>NovaSync</strong><br>Assistência técnica para todo negócio, em todo o Brasil.</p>
+  <p><a href="https://wa.me/5511993287070">(11) 99328-7070</a><br><a href="mailto:comercial@nova-sync.net">comercial@nova-sync.net</a></p>
+  <ul>
+    <li><a href="https://konso.nova-sync.net/konso/console/">Entrar no Konso</a></li>
+    <li><a href="https://konso.nova-sync.net/konso/console/cadastro">Criar conta grátis</a></li>
+    <li><a href="/konso-precos">Tabela de preços</a></li>
+    <li><a href="/termos-plano-aberto">Regras do plano</a></li>
+    <li><a href="/perguntas-frequentes">Perguntas frequentes</a></li>
+  </ul>
+  <ul>
+    <li><a href="/sobre">Quem somos</a></li>
+    <li><a href="/pos-venda">Pós-venda para empresas</a></li>
+    <li><a href="https://app.nova-sync.net/">Entrar no Horus</a></li>
+    <li><a href="/#cadastro">Sou técnico</a></li>
+    <li><a href="/horus">Conheça o Horus</a></li>
+    <li><a href="/empresas-de-field-service">Guia de field service</a></li>
+    <li><a href="/blog">Blog</a></li>
+    <li><a href="https://www.linkedin.com/company/novasyncbr/">LinkedIn</a></li>
+  </ul>
+  <ul aria-label="Setores que atendemos">
+    <li><a href="/field-service-varejo">Varejo</a></li>
+    <li><a href="/field-service-bancos">Bancos</a></li>
+    <li><a href="/field-service-saude">Saúde</a></li>
+    <li><a href="/field-service-industria">Indústria</a></li>
+    <li><a href="/field-service-telecom">Telecom</a></li>
+    <li><a href="/field-service-transporte">Transporte</a></li>
+    <li><a href="/field-service-eventos">Eventos</a></li>
+  </ul>
+  <p class="fim">© 2026 NovaSync · CNPJ 69.773.878/0001-66 · <a href="/politica-de-privacidade">Política de Privacidade</a></p>
+</footer>
   </body>
 </html>

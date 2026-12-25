@@ -3,7 +3,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const $ = s => document.querySelector(s);
   const scenes = [...document.querySelectorAll('[data-scene]')];
-  const parts = scenes.map(el => ['.kx-layers > *', '.pv-falas article', '.pv-passos li'].map(s => [...el.querySelectorAll(s)]));
+  const parts = scenes.map(el => ['.pv-fotos > *', '.pv-falas article', '.pv-passos li'].map(s => [...el.querySelectorAll(s)]));
   let queued = false;
   function frame() {
     queued = false;
@@ -27,7 +27,7 @@
     const top = el => el.getBoundingClientRect().top + scrollY;
     const holds = scenes.map(el => [top(el), top(el) + el.offsetHeight - h]);
     const beats = scenes.flatMap((el, i) => el.dataset.stops.split(' ').map(p => fit(holds[i][0] + p * (holds[i][1] - holds[i][0]))));
-    const navH = innerWidth <= 900 ? $('.nav').offsetHeight + 16 : 0;
+    const navH = innerWidth <= 900 ? $('.topo').offsetHeight + 16 : 0;
     const pins = new Set([0, end, ...blocks.flatMap(s => {
       const t = top(s) - navH, extra = s.offsetHeight - (h - navH);
       return extra > h * .3 ? [fit(t), fit(t + extra)] : [fit(navH ? t + extra / 2 : t + Math.max(0, extra) / 2)];

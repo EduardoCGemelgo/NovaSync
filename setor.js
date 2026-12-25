@@ -1,18 +1,8 @@
-/* Páginas de setor: o simulador "abra um chamado" e o leve deslize da foto. Tudo no navegador; nada é enviado
+/* Páginas de setor: o simulador "abra um chamado". Tudo no navegador; nada é enviado
    até a pessoa clicar no botão do WhatsApp. */
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const $ = s => document.querySelector(s);
-
-  // A foto desliza mais devagar que o texto.
-  const imgs = [...document.querySelectorAll('.st-photo img')];
-  if (imgs.length && !reduce.matches) {
-    let q = false;
-    addEventListener('scroll', () => {
-      if (q) return; q = true;
-      requestAnimationFrame(() => { q = false; imgs.forEach(img => { img.style.transform = `translateY(${Math.min(scrollY, 1600) * -.04}px)`; }); });
-    }, { passive: true });
-  }
 
   const form = $('#sim');
   if (!form) return;

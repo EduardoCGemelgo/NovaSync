@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="solido">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,13 +7,10 @@
 <meta name="google-site-verification" content="MnqBIFDmxXtR1ftUqHm-EqZQVk6Md9OFMd__nM3XZEA">
   <title>Cadastro enviado | NovaSync</title>
 <meta name="description" content="Confira os próximos passos após enviar seu cadastro de técnico parceiro à NovaSync.">
-<link rel="stylesheet" href="novasync.css?v=68100c07">
-<link rel="stylesheet" href="utility-pages.css?v=d00a7790">
-<script src="novasync.js?v=a937d798" defer></script>
-    <script defer src="sidenav.js?v=c56e08e9"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<link rel="preload" href="/midia/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/modelo.css?v=df38044f">
+<link rel="stylesheet" href="/paginas.css?v=3ce05209">
+<script src="novasync.js?v=ceac73c8" defer></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NovaSync">
 <meta property="og:locale" content="pt_BR">
@@ -30,44 +27,28 @@
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script src="blog-inscricao.js?v=98d59cd3" defer></script>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   </head>
-<body class="landing-art utility-page">
-<a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<header class="nav">
-      <div class="wrap">
-        <a href="/" class="brand" aria-label="NovaSync — início"
-          ><img src="logo-star.png" alt="" width="36" height="36" />NovaSync</a
-        >
-        <nav class="nav-links" aria-label="Navegação principal">
-          <a href="/#custo">Custo</a><a href="/#como-funciona">Como funciona</a><a href="/#horus">Konso e Horus</a><a href="/konso-precos">Preços</a><a href="/#cobertura">Cobertura</a><a href="/#parceiros">Marcas</a><a href="/perguntas-frequentes">FAQ</a><a href="/blog">Blog</a><a href="/#contato">Contato</a>
-        </nav>
-        <div class="nav-actions">
-          <a href="/#cadastro" class="nav-tecnico" aria-label="Sou técnico: cadastro de técnico parceiro">Sou técnico</a
-          ><a href="https://konso.nova-sync.net/konso/console/">Área do cliente </a
-          ><a href="/diagnostico" class="button primary">Fazer o diagnóstico </a>
-        </div>
-        <button
-          class="menu-toggle"
-          type="button"
-          aria-label="Abrir menu"
-          aria-expanded="false"
-          aria-controls="mobile-menu"
-        >
-          ☰
-        </button>
-      </div>
-      <nav
-        id="mobile-menu"
-        class="mobile-menu"
-        aria-label="Navegação mobile"
-        hidden
-      >
-        <a href="/#custo">Custo</a><a href="/#como-funciona">Como funciona</a><a href="/#horus">Konso e Horus</a><a href="/konso-precos">Preços</a><a href="/#cobertura">Cobertura</a><a href="/#parceiros">Marcas</a><a href="/perguntas-frequentes">FAQ</a><a href="/blog">Blog</a><a href="/#contato">Contato</a><a href="https://konso.nova-sync.net/konso/console/">Área do cliente </a
-        ><a href="/diagnostico">Fazer o diagnóstico </a>
-      </nav>
-    </header>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <a class="marca" href="/" aria-label="NovaSync, início"><img src="/midia/estrela.png" alt="" width="30" height="30"><span>NovaSync</span></a>
+  <nav aria-label="Principal">
+    <a href="/#servicos">Serviços</a>
+    <a href="/#konso">Konso</a>
+    <a href="/#precos">Preços</a>
+    <a href="/#comecar">Como começar</a>
+    <a href="/#duvidas">Dúvidas</a>
+    <a href="/#cadastro">Sou técnico</a>
+  </nav>
+  <details class="entrar"><summary>Entrar</summary>
+    <ul>
+      <li><a href="https://konso.nova-sync.net/konso/console/"><b>Konso</b> Ver as minhas máquinas</a></li>
+      <li><a href="https://app.nova-sync.net/"><b>Horus</b> Acompanhar chamados e atendimentos</a></li>
+      <li class="no-celular"><a href="/#cadastro"><b>Sou técnico</b> Fazer o cadastro</a></li>
+    </ul>
+  </details>
+  <a class="botao" href="https://konso.nova-sync.net/konso/console/cadastro">Konso grátis</a>
+</header>
 <main id="conteudo" class="wrap error-page registration-confirmation">
   <p class="eyebrow">Rede de técnicos NovaSync</p>
   <h1>Cadastro enviado.</h1>
@@ -83,32 +64,36 @@
     <a class="button" href="/#contato">Falar com a NovaSync</a>
   </div>
 </main>
-<footer class="footer" role="contentinfo">
-      <div class="wrap">
-        <span>© 2026 NovaSync · Operação em campo. Em sincronia.</span>
-        <nav class="footer-links" aria-label="Institucional"><a href="/konso-precos">Preços do Konso</a><a href="/perguntas-frequentes">Perguntas frequentes</a><a href="/blog">Blog</a><a href="/empresas-de-field-service">Guia de field service</a
-        ><a href="/pos-venda">Pós-venda para empresas</a
-        ><a href="/sobre">Quem somos</a
-        ><a href="https://www.linkedin.com/company/novasyncbr/" rel="me noopener">LinkedIn</a
-        ><a href="/politica-de-privacidade">Política de Privacidade</a
-        ><a href="/#cadastro">Quero ser técnico parceiro</a
-        ><a href="/">Voltar ao início</a></nav>
-        <nav class="footer-setores" aria-label="Field service por setor"><a href="/field-service-varejo">Varejo</a><a href="/field-service-bancos">Bancos</a><a href="/field-service-saude">Saúde</a><a href="/field-service-industria">Indústria</a><a href="/field-service-telecom">Telecom</a><a href="/field-service-transporte">Transporte</a><a href="/field-service-eventos">Eventos</a></nav>
-        <form class="blog-inscricao" data-blog-inscricao="rodape" method="post" aria-labelledby="blog-inscricao-rodape-titulo">
-          <h3 class="blog-inscricao-titulo" id="blog-inscricao-rodape-titulo">Receba os próximos textos por e-mail</h3>
-          <label for="blog-inscricao-rodape-email">E-mail</label>
-          <div class="blog-inscricao-campos">
-            <input id="blog-inscricao-rodape-email" name="email" type="email" autocomplete="email" aria-describedby="blog-inscricao-rodape-nota blog-inscricao-rodape-status" required>
-            <button class="button primary" type="submit">Quero receber</button>
-          </div>
-          <div class="blog-inscricao-armadilha" aria-hidden="true">
-            <input name="website" type="text" tabindex="-1" autocomplete="off" aria-label="Deixe este campo vazio">
-          </div>
-          <div class="cf-turnstile" data-sitekey="0x4AAAAAAFIkrBOaTVIOkEY6" data-appearance="interaction-only" data-language="pt-br" data-size="compact"></div>
-          <p class="blog-inscricao-status" id="blog-inscricao-rodape-status" aria-live="polite" aria-atomic="true"></p>
-          <p class="blog-inscricao-nota" id="blog-inscricao-rodape-nota">Você recebe um e-mail para confirmar. Sai quando quiser, com um clique. <a href="/politica-de-privacidade">Política de Privacidade</a></p>
-        </form>
-      </div>
-    </footer>
+<footer class="rodape">
+  <p class="por"><img src="/midia/estrela.png" alt="" width="30" height="30"><strong>NovaSync</strong><br>Assistência técnica para todo negócio, em todo o Brasil.</p>
+  <p><a href="https://wa.me/5511993287070">(11) 99328-7070</a><br><a href="mailto:comercial@nova-sync.net">comercial@nova-sync.net</a></p>
+  <ul>
+    <li><a href="https://konso.nova-sync.net/konso/console/">Entrar no Konso</a></li>
+    <li><a href="https://konso.nova-sync.net/konso/console/cadastro">Criar conta grátis</a></li>
+    <li><a href="/konso-precos">Tabela de preços</a></li>
+    <li><a href="/termos-plano-aberto">Regras do plano</a></li>
+    <li><a href="/perguntas-frequentes">Perguntas frequentes</a></li>
+  </ul>
+  <ul>
+    <li><a href="/sobre">Quem somos</a></li>
+    <li><a href="/pos-venda">Pós-venda para empresas</a></li>
+    <li><a href="https://app.nova-sync.net/">Entrar no Horus</a></li>
+    <li><a href="/#cadastro">Sou técnico</a></li>
+    <li><a href="/horus">Conheça o Horus</a></li>
+    <li><a href="/empresas-de-field-service">Guia de field service</a></li>
+    <li><a href="/blog">Blog</a></li>
+    <li><a href="https://www.linkedin.com/company/novasyncbr/">LinkedIn</a></li>
+  </ul>
+  <ul aria-label="Setores que atendemos">
+    <li><a href="/field-service-varejo">Varejo</a></li>
+    <li><a href="/field-service-bancos">Bancos</a></li>
+    <li><a href="/field-service-saude">Saúde</a></li>
+    <li><a href="/field-service-industria">Indústria</a></li>
+    <li><a href="/field-service-telecom">Telecom</a></li>
+    <li><a href="/field-service-transporte">Transporte</a></li>
+    <li><a href="/field-service-eventos">Eventos</a></li>
+  </ul>
+  <p class="fim">© 2026 NovaSync · CNPJ 69.773.878/0001-66 · <a href="/politica-de-privacidade">Política de Privacidade</a></p>
+</footer>
 </body>
 </html>
