@@ -35,9 +35,9 @@ Fonte: https://nova-sync.net/sobre#numeros
 
 ## Páginas
 
-- [Início](https://nova-sync.net/): visão geral, setores atendidos e cobertura no Brasil.
+- [Início](https://nova-sync.net/): assistência técnica para todo negócio, preços do Konso, como começar, pós-venda para empresas e cobertura no Brasil.
 - [Horus](https://nova-sync.net/horus): a plataforma de gestão de chamados, com perguntas frequentes.
-- [Konso](https://nova-sync.net/#konso): assistência técnica para todo negócio, com downloads para Windows, Linux e Android na primeira tela; grátis para até 3 máquinas, lê a máquina a cada 10 minutos, aponta o suspeito da falha, resolve à distância o que tem solução conhecida e aciona técnico da região quando precisa.
+- [Konso](https://nova-sync.net/#konso): programa que acompanha os computadores da loja, para Windows, Linux e Android; grátis para até 3 máquinas, lê a máquina a cada 10 minutos, aponta o suspeito da falha, resolve à distância o que tem solução conhecida e aciona técnico da região quando precisa.
 - [Preços do Konso](https://nova-sync.net/konso-precos) — simulador mensal e anual, comparação dos planos e pacotes de créditos.
 - [Perguntas frequentes](https://nova-sync.net/perguntas-frequentes) — Konso, preços e créditos, atendimento e técnicos.
 - [Pós-venda para empresas](https://nova-sync.net/pos-venda): pós-venda completo para fabricantes, integradores e redes com parque espalhado, com o Konso e o atendimento da NovaSync em um contrato só.
