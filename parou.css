@@ -105,7 +105,7 @@ html:not(.js) :is(.t2,.t3,.t4,.cena){display:none}
 
 /* quanto custa: a conta de um lado, o cupom do outro */
 .precos{display:grid;grid-template-columns:1fr minmax(380px,34%);gap:8vh 9vw;padding:clamp(96px,14vh,190px) var(--m) 14vh;align-items:start}
-.conta{display:grid;gap:clamp(20px,3.2vh,44px)}
+.conta{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3.2vh,44px)}
 .conta>p{max-width:32em}
 .quantas>label,legend{font-weight:700}
 .numero{display:flex;align-items:center;gap:clamp(4px,1.6vw,40px);margin:.6em 0}
@@ -248,8 +248,8 @@ blockquote footer{margin-top:14px;color:var(--cinza)}
 .papel dd{margin:0;font-weight:800;white-space:nowrap}
 .papel .nota{font-size:.86em;color:#4a4a46}
 .total{align-items:flex-end;margin:20px 0 18px;font-weight:800;line-height:1.2}
-.total b{white-space:nowrap;font-size:4.9em;letter-spacing:-.06em;line-height:.8;font-weight:800}
-.total b.longo{font-size:3em;line-height:.9}
+.total b{white-space:nowrap;font-size:min(4.9em,calc((100vw - 160px)/3.2));letter-spacing:-.06em;line-height:.8;font-weight:800}
+.total b.longo{font-size:min(3em,calc((100vw - 160px)/5.2));line-height:.9}
 .papel a{text-decoration-color:#0006}
 .marcas{grid-column:1/-1;border-top:1px solid var(--linha);padding-top:26px}
 .marcas h3{font-size:1em;letter-spacing:-.01em;font-weight:600;color:var(--cinza);margin-bottom:22px}
