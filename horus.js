@@ -33,11 +33,9 @@
 
   // "O técnico já foi?": a conversa cresce com a rolagem; no fim o Horus responde (--h = 0 a 1).
   const chat = document.querySelector('.hx-chat');
-  const chatN = document.getElementById('chat-n');
   function setChat() {
     const p = Number(chat.style.getPropertyValue('--p'));
     chat.style.setProperty('--h', clamp((p - .82) / .16).toFixed(3));
-    chatN.textContent = Math.min(7, Math.max(0, Math.floor(p * 8.6)));
   }
 
   // "Dois lados, um chamado": a etapa decide o que aparece na tela da empresa, no celular e na legenda.

@@ -1,4 +1,4 @@
-/* Página do anúncio para o comércio pequeno (/caixa-parado). Letra maior que a do resto do site, um botão só no topo.
+/* Página do anúncio para o comércio pequeno (/caixa-parado). Letra maior que a do resto do site.
    Carrega depois de modelo.css e paginas.css. */
 .cxp{font-size:clamp(18px,1.15vw + 2px,27px)}
 .cxp h2{max-width:8em}
@@ -37,6 +37,6 @@
   .cx-cta .button{width:100%}
   .cxp .topo .botao{display:none}
   .cx-foot{padding-bottom:7.5rem}
-  .cx-fix{display:block;position:fixed;z-index:9;inset:auto 0 0;padding:10px var(--m) calc(10px + env(safe-area-inset-bottom));background:#0b0b0bf2;border-top:1px solid var(--linha)}
+  .cx-fix{display:block;position:fixed;z-index:9;inset:auto 0 var(--aviso,0px);padding:10px var(--m) calc(10px + env(safe-area-inset-bottom));background:#0b0b0bf2;border-top:1px solid var(--linha)}
   .cx-fix .button{width:100%}
 }

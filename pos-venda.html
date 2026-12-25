@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <title>Pós-venda para fabricantes e integradores | NovaSync</title>
-    <meta name="description" content="Um pós-venda só para quem fabrica, integra ou opera máquinas pelo Brasil: o Konso identifica o problema, você fala com o seu cliente e a NovaSync atende, à distância ou no local." />
+    <title>Pós-venda com a sua marca, para fabricantes e integradores | NovaSync</title>
+    <meta name="description" content="Terceirize o pós-venda das suas máquinas em todo o Brasil, com a sua marca na frente. O Konso identifica, você fala com o cliente e a NovaSync atende." />
     <meta name="theme-color" content="#0b0b0b" />
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -13,10 +13,10 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="preload" href="/midia/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/modelo.css?v=df38044f">
+<link rel="stylesheet" href="/modelo.css?v=f9638516">
 <link rel="stylesheet" href="/paginas.css?v=3ce05209">
-    <link rel="stylesheet" href="pv.css?v=773c63fd" />
-    <script defer src="novasync.js?v=ceac73c8"></script>
+    <link rel="stylesheet" href="pv.css?v=068973cd" />
+    <script defer src="novasync.js?v=2e2a5f1f"></script>
     <script defer src="trava.js?v=92d38dcb"></script>
     <script defer src="pv.js?v=99d3ae4a"></script>
     <link rel="canonical" href="https://nova-sync.net/pos-venda" />
@@ -24,15 +24,15 @@
     <meta property="og:site_name" content="NovaSync" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:url" content="https://nova-sync.net/pos-venda" />
-    <meta property="og:title" content="Pós-venda para fabricantes e integradores | NovaSync" />
-    <meta property="og:description" content="Um pós-venda só para quem fabrica, integra ou opera máquinas pelo Brasil: o Konso identifica o problema, você fala com o seu cliente e a NovaSync atende, à distância ou no local." />
-    <meta property="og:image" content="https://nova-sync.net/midia/og-home.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:title" content="Pós-venda com a sua marca, para fabricantes e integradores | NovaSync" />
+    <meta property="og:description" content="Terceirize o pós-venda das suas máquinas em todo o Brasil, com a sua marca na frente. O Konso identifica, você fala com o cliente e a NovaSync atende." />
+    <meta property="og:image" content="https://nova-sync.net/midia/og/pos-venda.jpg" />
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Pós-venda para fabricantes e integradores | NovaSync" />
-    <meta name="twitter:description" content="Um pós-venda só para quem fabrica, integra ou opera máquinas pelo Brasil: o Konso identifica o problema, você fala com o seu cliente e a NovaSync atende, à distância ou no local." />
-    <meta name="twitter:image" content="https://nova-sync.net/midia/og-home.jpg" />
+    <meta name="twitter:title" content="Pós-venda com a sua marca, para fabricantes e integradores | NovaSync" />
+    <meta name="twitter:description" content="Terceirize o pós-venda das suas máquinas em todo o Brasil, com a sua marca na frente. O Konso identifica, você fala com o cliente e a NovaSync atende." />
+    <meta name="twitter:image" content="https://nova-sync.net/midia/og/pos-venda.jpg" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -41,8 +41,8 @@
       "@type": "WebPage",
       "@id": "https://nova-sync.net/pos-venda#webpage",
       "url": "https://nova-sync.net/pos-venda",
-      "name": "Pós-venda para fabricantes e integradores | NovaSync",
-      "description": "Um pós-venda só para quem fabrica, integra ou opera máquinas pelo Brasil: o Konso identifica o problema, você fala com o seu cliente e a NovaSync atende, à distância ou no local.",
+      "name": "Pós-venda com a sua marca, para fabricantes e integradores | NovaSync",
+      "description": "Terceirize o pós-venda das suas máquinas em todo o Brasil, com a sua marca na frente. O Konso identifica, você fala com o cliente e a NovaSync atende.",
       "inLanguage": "pt-BR",
       "isPartOf": {
         "@id": "https://nova-sync.net/#site"
@@ -130,22 +130,35 @@
     <a href="#conteudo" class="pular">Pular para o conteúdo</a>
     <header class="topo">
   <a class="marca" href="/" aria-label="NovaSync, início"><img src="/midia/estrela.png" alt="" width="30" height="30"><span>NovaSync</span></a>
-  <nav aria-label="Principal">
+  <button class="abre-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Principal">
     <a href="/#servicos">Serviços</a>
     <a href="/#konso">Konso</a>
-    <a href="/#precos">Preços</a>
-    <a href="/#comecar">Como começar</a>
-    <a href="/#duvidas">Dúvidas</a>
+    <a href="/horus">Horus</a>
+    <a href="/pos-venda">Pós-venda</a>
+    <a href="/konso-precos">Preços</a>
+    <details class="setores"><summary>Setores</summary>
+      <ul>
+        <li><a href="/field-service-varejo">Varejo</a></li>
+        <li><a href="/field-service-bancos">Bancos</a></li>
+        <li><a href="/field-service-saude">Saúde</a></li>
+        <li><a href="/field-service-industria">Indústria</a></li>
+        <li><a href="/field-service-telecom">Telecom</a></li>
+        <li><a href="/field-service-transporte">Transporte</a></li>
+        <li><a href="/field-service-eventos">Eventos</a></li>
+      </ul>
+    </details>
     <a href="/#cadastro">Sou técnico</a>
+    <a class="so-celular" href="https://konso.nova-sync.net/konso/console/">Entrar no Konso</a>
+    <a class="so-celular" href="https://app.nova-sync.net/">Entrar no Horus</a>
   </nav>
   <details class="entrar"><summary>Entrar</summary>
     <ul>
       <li><a href="https://konso.nova-sync.net/konso/console/"><b>Konso</b> Ver as minhas máquinas</a></li>
       <li><a href="https://app.nova-sync.net/"><b>Horus</b> Acompanhar chamados e atendimentos</a></li>
-      <li class="no-celular"><a href="/#cadastro"><b>Sou técnico</b> Fazer o cadastro</a></li>
     </ul>
   </details>
-  <a class="botao" href="https://konso.nova-sync.net/konso/console/cadastro">Konso grátis</a>
+  <a class="botao" href="https://konso.nova-sync.net/konso/console/cadastro">Começar grátis</a>
 </header>
 
     <main id="conteudo">
@@ -286,7 +299,7 @@ resolvido	no local · relatório anexado</pre></article></div>
     </main>
 
     <footer class="rodape">
-  <p class="por"><img src="/midia/estrela.png" alt="" width="30" height="30"><strong>NovaSync</strong><br>Assistência técnica para todo negócio, em todo o Brasil.</p>
+  <p class="por"><img src="/midia/estrela.png" alt="" width="30" height="30"><strong>NovaSync</strong><br>Monitoramento e field service de TI em todo o Brasil.</p>
   <p><a href="https://wa.me/5511993287070">(11) 99328-7070</a><br><a href="mailto:comercial@nova-sync.net">comercial@nova-sync.net</a></p>
   <ul>
     <li><a href="https://konso.nova-sync.net/konso/console/">Entrar no Konso</a></li>

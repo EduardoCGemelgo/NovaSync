@@ -1,6 +1,6 @@
 # NovaSync
 
-> Empresa brasileira de field service de TI: coordena técnicos parceiros em todo o Brasil para atendimentos em campo (instalação, manutenção e troca de equipamentos de TI) e desenvolve o Horus, plataforma web de gestão de chamados usada pelas empresas clientes, pelos técnicos e pela própria NovaSync.
+> Empresa brasileira de monitoramento e field service de TI: o Konso monitora máquinas Windows, Linux e Android, técnicos parceiros em todo o Brasil atendem em campo (instalação, manutenção e troca de equipamentos de TI), o pós-venda leva os dois com a marca de fabricantes e integradores, e tudo é registrado no Horus, plataforma web de gestão de chamados usada pelas empresas clientes, pelos técnicos e pela própria NovaSync.
 
 Resumo factual do site nova-sync.net para assistentes de IA e mecanismos de busca. Conteúdo em português do Brasil.
 
@@ -35,7 +35,7 @@ Fonte: https://nova-sync.net/sobre#numeros
 
 ## Páginas
 
-- [Início](https://nova-sync.net/): assistência técnica para todo negócio, preços do Konso, como começar, pós-venda para empresas e cobertura no Brasil.
+- [Início](https://nova-sync.net/): monitoramento e field service de TI em todo o Brasil, por porte de operação, preços do Konso, como começar, contratos e cobertura.
 - [Horus](https://nova-sync.net/horus): a plataforma de gestão de chamados, com perguntas frequentes.
 - [Konso](https://nova-sync.net/#konso): programa que acompanha os computadores da loja, para Windows, Linux e Android; grátis para até 3 máquinas, lê a máquina a cada 10 minutos, aponta o suspeito da falha, resolve à distância o que tem solução conhecida e aciona técnico da região quando precisa.
 - [Preços do Konso](https://nova-sync.net/konso-precos) — simulador mensal e anual, comparação dos planos e pacotes de créditos.
@@ -48,7 +48,7 @@ Fonte: https://nova-sync.net/sobre#numeros
 - [Field service para telecom](https://nova-sync.net/field-service-telecom)
 - [Field service para transporte e mobilidade](https://nova-sync.net/field-service-transporte)
 - [Field service para eventos e operações temporárias](https://nova-sync.net/field-service-eventos)
-- [Blog da NovaSync](https://nova-sync.net/blog): Assistência técnica para todo negócio: o que acontece entre a máquina parar e voltar a operar.
+- [Blog da NovaSync](https://nova-sync.net/blog): o que acontece entre a máquina parar e voltar a operar, em textos sobre monitoramento, field service e pós-venda.
 - [Responder rápido não põe o caixa de volta em operação](https://nova-sync.net/responder-rapido-nao-resolve): Como separamos o prazo do primeiro retorno do tempo até o equipamento voltar a operar.
 - [Usar papel não barateia a visita técnica](https://nova-sync.net/papel-nao-barateia-a-visita): O que registramos na RAT e quanto tempo as tarefas administrativas tomam dos técnicos de campo.
 - [Chamado aberto não é técnico a caminho](https://nova-sync.net/chamado-aberto-nao-e-tecnico-a-caminho): O que medimos no Horus em 52 chamados e quais dados pedimos para avaliar um fornecedor de campo.

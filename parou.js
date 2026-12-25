@@ -1,6 +1,6 @@
 'use strict';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const calmo = matchMedia('(prefers-reduced-motion: reduce)'), emPe = matchMedia('(max-aspect-ratio: 4/5)');
+const calmo = matchMedia('(prefers-reduced-motion: reduce)'), emPe = matchMedia('(max-aspect-ratio: 4/5)'), apertado = matchMedia('(max-aspect-ratio: 4/5), (max-height: 560px)');
 const semFilme = () => calmo.matches || navigator.connection?.saveData;
 const lim = (x, a, b) => Math.min(1, Math.max(0, (x - a) / (b - a)));
 const suave = x => x * x * (3 - 2 * x);
@@ -8,13 +8,13 @@ const suave = x => x * x * (3 - 2 * x);
 /* ---------- Palco: a rolagem conta PAROU, CHEGOU, VOLTOU ---------- */
 // Cada momento em "passos" de rolagem. [começa, termina]
 const T = {
-  desce1: [.22, .62], texto1: [.08, .42], entra2: [.5, .66], filme1: [.58, 2.5],
+  desce1: [.22, .62], texto1: [.08, .42], entraFaixa: [.45, .62], saiFaixa: [2, 2.25], entra2: [.5, .66], filme1: [.58, 2.5],
   sobe2: [2.2, 2.6], texto2: [2.4, 2.65], desce2: [3, 3.25], entraVerde: [2.95, 3.05], filme2: [3, 3.95],
   texto3: [3.5, 3.7], fimTexto3: [4.15, 4.3], sai2: [4.28, 4.42],
   entra3: [4.6, 5], sobe3: [4.75, 5.15], desce3: [5.6, 5.85], entraLoja: [5.75, 5.87], filme3: [5.82, 6.9], texto4: [6.6, 6.85], fim: 7.3
 };
 const palco = $('.palco'), fixo = $('.fixo'), cena2 = $('#cena2'), cena3 = $('#cena3');
-const [p1, p2, p3, e1, e3, t1, t2, t3, t4, luz] = ['p1', 'p2', 'p3', 'e1', 'e3', 't1', 't2', 't3', 't4', 'luz'].map(i => document.getElementById(i));
+const [p1, p2, p3, e1, e3, t1, t2, t3, t4, luz, feitos] = ['p1', 'p2', 'p3', 'e1', 'e3', 't1', 't2', 't3', 't4', 'luz', 'feitos'].map(i => document.getElementById(i));
 const brilho = $('.brilho'), filme = n => $(`video[data-filme=${n}]`), foto = n => $(`img[data-foto=${n}]`);
 const filmes = { chegou: filme('chegou'), verde: filme('verde'), voltou: filme('voltou') };
 let passo = 1, meta = 0, agora = -1, rodando = 0, antes = 0;
@@ -62,6 +62,8 @@ function desenhar(s) {
   let parado = true;
   p1.style.transform = e1.style.transform = `translateY(${f('desce1') * 104}%)`;
   opaco(t1, 1 - f('texto1')); t1.inert = s > T.texto1[1];
+  // Números e marcas: já na abertura; onde o texto ocupa a tela toda, entram no primeiro movimento.
+  opaco(feitos, (apertado.matches ? f('entraFaixa') : 1) * (1 - f('saiFaixa')));
   opaco(cena2, s < T.sai2[0] ? f('entra2') : 1 - f('sai2'));
   opaco(cena3, f('entra3'));
   luz.style.opacity = s > 3 ? 1 : 0; brilho.style.visibility = s > T.entra2[1] ? 'hidden' : '';
@@ -196,7 +198,7 @@ function conta(n, plano, ciclo) {
   };
   if (plano === 'gratis' && n < 4) return {
     plano: 'Plano grátis', linhas: [[maqs(n) + ' ao vivo', real(0)], ['Conferidas a cada 10 minutos', 'incluso'], ['Pedir técnico quando precisar', 'à parte']],
-    quando: ['Total', 'por mês'], total: real(0, 0), nota: 'Não pede cartão. Precisa de CNPJ, e MEI também vale.', ir: 'Criar conta grátis', url: CADASTRO
+    quando: ['Total', 'por mês'], total: real(0, 0), nota: 'Não pede cartão. Só precisa de CNPJ.', ir: 'Criar conta grátis', url: CADASTRO
   };
   const por = PRECO[n - 1] * 100, anual = ciclo === 'anual', cheio = por * n * (anual ? 12 : 1), total = anual ? cheio * 9 / 10 : cheio;
   return {

@@ -6,7 +6,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="google-site-verification" content="MnqBIFDmxXtR1ftUqHm-EqZQVk6Md9OFMd__nM3XZEA">
     <title>Horus: gestão de chamados de field service | NovaSync</title>
-    <meta name="description" content="Horus é a plataforma de gestão de chamados da NovaSync: abertura, prazo, técnico no celular e relatório digital em um só lugar." />
+    <meta name="description" content="Horus é a plataforma da NovaSync para chamados de field service em todo o Brasil: abertura, prazo, técnico no celular e relatório em PDF, em um só lugar." />
     <meta name="theme-color" content="#0b0b0b" />
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -14,29 +14,29 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="preload" href="/midia/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/modelo.css?v=df38044f">
+<link rel="stylesheet" href="/modelo.css?v=f9638516">
 <link rel="stylesheet" href="/paginas.css?v=3ce05209">
-    <link rel="stylesheet" href="horus.css?v=bc51b8a1" />
+    <link rel="stylesheet" href="horus.css?v=385e0c82" />
     <link rel="stylesheet" href="horus2.css?v=9057e7d1" />
-    <script defer src="novasync.js?v=ceac73c8"></script>
+    <script defer src="novasync.js?v=2e2a5f1f"></script>
     <script defer src="trava.js?v=92d38dcb"></script>
-    <script defer src="horus.js?v=bfa7289e"></script>
-    <script defer src="horus2.js?v=57a17515"></script>
+    <script defer src="horus.js?v=57ab1082"></script>
+    <script defer src="horus2.js?v=29d23bb6"></script>
     <link rel="canonical" href="https://nova-sync.net/horus" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="NovaSync" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:url" content="https://nova-sync.net/horus" />
     <meta property="og:title" content="Horus: gestão de chamados de field service | NovaSync" />
-    <meta property="og:description" content="Horus é a plataforma de gestão de chamados da NovaSync: abertura, prazo, técnico no celular e relatório digital em um só lugar." />
-    <meta property="og:image" content="https://nova-sync.net/midia/og-horus.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:description" content="Horus é a plataforma da NovaSync para chamados de field service em todo o Brasil: abertura, prazo, técnico no celular e relatório em PDF, em um só lugar." />
+    <meta property="og:image" content="https://nova-sync.net/midia/og/horus.jpg" />
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Horus — Cada chamado. Em um só lugar." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Horus: gestão de chamados de field service | NovaSync" />
-    <meta name="twitter:description" content="Horus é a plataforma de gestão de chamados da NovaSync: abertura, prazo, técnico no celular e relatório digital em um só lugar." />
-    <meta name="twitter:image" content="https://nova-sync.net/midia/og-horus.jpg" />
+    <meta name="twitter:description" content="Horus é a plataforma da NovaSync para chamados de field service em todo o Brasil: abertura, prazo, técnico no celular e relatório em PDF, em um só lugar." />
+    <meta name="twitter:image" content="https://nova-sync.net/midia/og/horus.jpg" />
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -65,7 +65,7 @@
             "Histórico consultável de chamados, relatórios e peças",
             "Login individual com verificação em duas etapas"
           ],
-          "image": "https://nova-sync.net/midia/og-horus.jpg",
+          "image": "https://nova-sync.net/midia/og/horus.jpg",
           "author": {
             "@type": "Organization",
             "name": "NovaSync",
@@ -152,7 +152,7 @@
       "@id": "https://nova-sync.net/horus#webpage",
       "url": "https://nova-sync.net/horus",
       "name": "Horus: gestão de chamados de field service | NovaSync",
-      "description": "Horus é a plataforma de gestão de chamados da NovaSync: abertura, prazo, técnico no celular e relatório digital em um só lugar.",
+      "description": "Horus é a plataforma da NovaSync para chamados de field service em todo o Brasil: abertura, prazo, técnico no celular e relatório em PDF, em um só lugar.",
       "inLanguage": "pt-BR",
       "isPartOf": {
         "@id": "https://nova-sync.net/#site"
@@ -187,22 +187,35 @@
     <a href="#conteudo" class="pular">Pular para o conteúdo</a>
     <header class="topo">
   <a class="marca" href="/" aria-label="NovaSync, início"><img src="/midia/estrela.png" alt="" width="30" height="30"><span>NovaSync</span></a>
-  <nav aria-label="Principal">
+  <button class="abre-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Principal">
     <a href="/#servicos">Serviços</a>
     <a href="/#konso">Konso</a>
-    <a href="/#precos">Preços</a>
-    <a href="/#comecar">Como começar</a>
-    <a href="/#duvidas">Dúvidas</a>
+    <a href="/horus">Horus</a>
+    <a href="/pos-venda">Pós-venda</a>
+    <a href="/konso-precos">Preços</a>
+    <details class="setores"><summary>Setores</summary>
+      <ul>
+        <li><a href="/field-service-varejo">Varejo</a></li>
+        <li><a href="/field-service-bancos">Bancos</a></li>
+        <li><a href="/field-service-saude">Saúde</a></li>
+        <li><a href="/field-service-industria">Indústria</a></li>
+        <li><a href="/field-service-telecom">Telecom</a></li>
+        <li><a href="/field-service-transporte">Transporte</a></li>
+        <li><a href="/field-service-eventos">Eventos</a></li>
+      </ul>
+    </details>
     <a href="/#cadastro">Sou técnico</a>
+    <a class="so-celular" href="https://konso.nova-sync.net/konso/console/">Entrar no Konso</a>
+    <a class="so-celular" href="https://app.nova-sync.net/">Entrar no Horus</a>
   </nav>
   <details class="entrar"><summary>Entrar</summary>
     <ul>
       <li><a href="https://konso.nova-sync.net/konso/console/"><b>Konso</b> Ver as minhas máquinas</a></li>
       <li><a href="https://app.nova-sync.net/"><b>Horus</b> Acompanhar chamados e atendimentos</a></li>
-      <li class="no-celular"><a href="/#cadastro"><b>Sou técnico</b> Fazer o cadastro</a></li>
     </ul>
   </details>
-  <a class="botao" href="https://konso.nova-sync.net/konso/console/cadastro">Konso grátis</a>
+  <a class="botao" href="https://konso.nova-sync.net/konso/console/cadastro">Começar grátis</a>
 </header>
 
     <main id="conteudo">
@@ -272,7 +285,7 @@
               <p class="eyebrow">Sem um lugar só</p>
               <h2 id="chat-title">O técnico<br /><span class="hx-grad">já foi?</span></h2>
               <p>Grupo, planilha, print e ligação. Toda operação com chamado espalhado já fez essa pergunta.</p>
-              <div class="chat-count"><b id="chat-n">0</b><span>mensagens para saber uma coisa</span></div>
+              <div class="chat-count"><b>7</b><span>mensagens para saber uma coisa</span></div>
             </div>
             <div class="chat-a" aria-hidden="true">
               <p class="eyebrow">Com o Horus</p>
@@ -472,7 +485,7 @@
           <div class="wh-track">
             <div class="wh-intro">
               <h2 id="places-title" class="hx-rise">Onde tiver TI,<br /><span class="hx-grad">tem chamado.</span></h2>
-              <ul class="wh-nums"><li><b data-count="64">0</b><span>cidades atendidas</span></li><li><b data-count="19">0</b><span>estados</span></li></ul>
+              <ul class="wh-nums"><li><b>64</b><span>cidades atendidas</span></li><li><b>19</b><span>estados</span></li></ul>
             </div>
             <figure class="wh-card"><img src="midia/home-hero.webp" alt="Técnico com maleta caminhando por uma rua ao entardecer, em direção a uma loja iluminada" width="2048" height="1144" loading="lazy" decoding="async" style="object-position:30% 50%" /><figcaption><strong>Visita em loja</strong>O técnico da região, no horário combinado.</figcaption></figure>
             <figure class="wh-card"><img src="midia/rack-2048.webp" alt="Rack de rede com switches e cabos organizados" width="2048" height="1152" loading="lazy" decoding="async" /><figcaption><strong>Rede e infraestrutura</strong>Rack, switches e cabeamento.</figcaption></figure>
@@ -557,7 +570,7 @@
     </main>
 
     <footer class="rodape">
-  <p class="por"><img src="/midia/estrela.png" alt="" width="30" height="30"><strong>NovaSync</strong><br>Assistência técnica para todo negócio, em todo o Brasil.</p>
+  <p class="por"><img src="/midia/estrela.png" alt="" width="30" height="30"><strong>NovaSync</strong><br>Monitoramento e field service de TI em todo o Brasil.</p>
   <p><a href="https://wa.me/5511993287070">(11) 99328-7070</a><br><a href="mailto:comercial@nova-sync.net">comercial@nova-sync.net</a></p>
   <ul>
     <li><a href="https://konso.nova-sync.net/konso/console/">Entrar no Konso</a></li>

@@ -1,5 +1,5 @@
 /* Horus / cenas novas. Carrega depois de horus.js (que mantém --p em cada [data-scene] e a trava de rolagem).
-   Aqui: palavras que sobem, paradas por cena (data-beats), galeria horizontal, contadores, vídeos que só rodam na tela, brilho nos cartões. */
+   Aqui: palavras que sobem, paradas por cena (data-beats), galeria horizontal, vídeos que só rodam na tela, brilho nos cartões. */
 (() => {
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -85,20 +85,7 @@
     }
   }
 
-  // 4. Contadores e vídeos/faixas que só andam com a cena na tela.
-  const count = el => {
-    const to = +el.dataset.count, t0 = performance.now();
-    if (still()) { el.textContent = to; return; }
-    requestAnimationFrame(function tick(now) {
-      const t = Math.min(1, (now - t0) / 1600);
-      el.textContent = Math.round(to * (1 - (1 - t) ** 3));
-      if (t < 1) requestAnimationFrame(tick);
-    });
-  };
-  const cio = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { count(e.target); cio.unobserve(e.target); }
-  }), { threshold: .6 });
-  $$('[data-count]').forEach(e => cio.observe(e));
+  // 4. Vídeos/faixas que só andam com a cena na tela.
   const vio = new IntersectionObserver(es => es.forEach(e => {
     const v = e.target;
     if (e.isIntersecting && !still()) v.play().catch(() => {}); else v.pause();
