@@ -282,7 +282,7 @@ const MEDICAO_CONVERSAO_KONSO = "AW-18610338625/P-RXCP7gzsQdEMH2jKpF"; // ex.: "
     aviso.setAttribute("aria-label", "Aviso de cookies");
     aviso.innerHTML =
       '<p>Usamos cookies do Google, da Microsoft e da Meta para medir visitas, o uso das páginas e o resultado dos nossos anúncios. <a href="/politica-de-privacidade#cookies-tecnologias">Saiba mais</a></p>' +
-      '<div><button type="button" class="button" data-cookie="nao">Recusar</button><button type="button" class="button primary" data-cookie="sim">Aceitar</button></div>';
+      '<div><button type="button" class="button primary" data-cookie="sim">Aceitar</button><button type="button" class="button" data-cookie="nao">Recusar</button></div>';
     aviso.addEventListener("click", (e) => {
       const escolha = e.target.closest("[data-cookie]")?.dataset.cookie;
       if (!escolha) return;
