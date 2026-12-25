@@ -277,7 +277,7 @@ summary::-webkit-details-marker{display:none}
 .duvidas [open] summary::after{transform:rotate(45deg)}
 .duvidas details p{max-width:36em;padding:0 0 24px}
 .ultima{grid-column:1/-1;padding:9vh 0 15vh;display:grid;gap:34px}
-.ultima>p:first-child{font-size:clamp(42px,8.4vw,250px);font-weight:800;letter-spacing:-.05em;line-height:.95;text-wrap:balance}
+.ultima>p:first-child{font-size:clamp(42px,8.4vw,250px);font-weight:800;letter-spacing:-.05em;line-height:.95;padding-bottom:.1em;text-wrap:balance}
 
 blockquote{max-width:34em;margin:0}
 blockquote p{font-size:clamp(20px,1.55vw,38px);line-height:1.32;letter-spacing:-.02em;font-weight:600}
@@ -329,6 +329,7 @@ blockquote footer{margin-top:14px;color:var(--cinza)}
 .cookie-aviso{position:fixed;left:var(--m);bottom:18px;z-index:12;width:min(27em,100vw - var(--m)*2);background:var(--grafite);border:1px solid var(--linha);border-radius:3px;padding:16px 18px;display:grid;gap:12px;font-size:15px;line-height:1.45}
 .cookie-aviso div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cookie-aviso .button{min-height:44px;border:0;border-radius:3px;background:var(--claro);color:#0b0b0b;font-weight:700;cursor:pointer}
+@media (max-width:700px){.cookie-aviso{bottom:10px;padding:12px 14px;gap:10px;font-size:13px;line-height:1.4}}
 
 @media (max-width:1000px){.topo nav{display:none}}
 
