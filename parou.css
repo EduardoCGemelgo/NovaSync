@@ -229,10 +229,7 @@ legend{padding:0;margin-bottom:8px}
 #mapa path.ativo{fill:var(--claro);stroke:var(--claro)}
 select{appearance:none;width:min(100%,24em);min-height:52px;padding:0 44px 0 16px;border:1px solid #ffffff80;border-radius:3px;color:var(--claro);background:#121212 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23eeeeea' stroke-width='1.6'/%3E%3C/svg%3E") right 16px center/12px no-repeat}
 
-/* técnico parceiro e o cadastro dele */
-.parceiro{border-top:1px solid var(--linha);display:grid;grid-template-columns:1.25fr 1fr;gap:5vh 7vw;padding:max(12vh,80px) var(--m);align-items:end}
-.parceiro h2{max-width:7.4em}
-.parceiro div{display:grid;gap:24px;max-width:34em}
+/* Sou técnico: o cadastro */
 #cadastro{margin:auto;width:min(47rem,100% - 20px);max-height:calc(100dvh - 20px);padding:0 clamp(18px,3vw,44px) 30px;background:#121212;color:var(--claro);border:1px solid #ffffff33;border-radius:8px;font-size:16px;line-height:1.45;overscroll-behavior:contain;scroll-padding-block:96px 24px}
 #cadastro::backdrop{background:#000000d0}
 html:not(.js) #cadastro:target{display:block}
@@ -332,6 +329,7 @@ blockquote footer{margin-top:14px;color:var(--cinza)}
 @media (max-width:700px){.cookie-aviso{bottom:10px;padding:12px 14px;gap:10px;font-size:13px;line-height:1.4}}
 
 @media (max-width:1000px){.topo nav{display:none}}
+@media (min-width:1001px){.no-celular{display:none}}
 
 /* deitado e baixo (celular na horizontal) */
 @media (max-height:560px) and (min-aspect-ratio:4/5){
@@ -382,7 +380,7 @@ blockquote footer{margin-top:14px;color:var(--cinza)}
   .escolha{grid-template-columns:1fr;gap:22px}
   .lista{flex-direction:row;flex-wrap:wrap;gap:0 22px}
   .lista button{min-height:48px}
-  .precos,.prova,.duvidas,.contratos,.cobertura,.parceiro{grid-template-columns:minmax(0,1fr)}
+  .precos,.prova,.duvidas,.contratos,.cobertura{grid-template-columns:minmax(0,1fr)}
   #mapa{justify-self:center}
   .servicos h2{padding-bottom:6vh}
   .servicos li{height:auto;display:block;padding-bottom:30px}

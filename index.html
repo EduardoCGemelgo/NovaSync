@@ -25,7 +25,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="midia/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="parou.css?v=63c49eb4">
+<link rel="stylesheet" href="parou.css?v=86fb6ae9">
 <script>document.documentElement.classList.add('js')</script>
 <!-- Cookies, medição e origem da visita: o mesmo arquivo das outras páginas -->
 <script src="novasync.js?v=7e22e09d" defer></script>
@@ -41,14 +41,13 @@
     <a href="#precos">Preços</a>
     <a href="#comecar">Como começar</a>
     <a href="#duvidas">Dúvidas</a>
-    <a href="#parceiro">Sou técnico</a>
+    <a href="#cadastro">Sou técnico</a>
   </nav>
   <details class="entrar"><summary>Entrar</summary>
     <ul>
       <li><a href="https://konso.nova-sync.net/konso/console/"><b>Konso</b> Ver as minhas máquinas</a></li>
-      <li><a href="https://app.nova-sync.net/"><b>Horus</b> Acompanhar os chamados do meu contrato</a></li>
-      <li><a href="https://app.nova-sync.net/"><b>Técnico parceiro</b> Ver os meus atendimentos</a></li>
-      <li><a href="#cadastro"><b>Quero ser técnico</b> Fazer o cadastro</a></li>
+      <li><a href="https://app.nova-sync.net/"><b>Horus</b> Acompanhar chamados e atendimentos</a></li>
+      <li class="no-celular"><a href="#cadastro"><b>Sou técnico</b> Fazer o cadastro</a></li>
     </ul>
   </details>
   <a class="botao" href="https://konso.nova-sync.net/konso/console/cadastro">Konso grátis</a>
@@ -326,14 +325,6 @@
   </div>
 </section>
 
-<section class="parceiro" id="parceiro" aria-labelledby="pa-titulo">
-  <h2 id="pa-titulo">É técnico? Atenda com a gente.</h2>
-  <div>
-    <p>O cadastro tem duas etapas: os seus dados e a sua senha. A nossa equipe analisa e, com a aprovação, você entra no Horus e acompanha os seus atendimentos por lá.</p>
-    <p class="acoes"><a class="botao" href="#cadastro">Fazer o cadastro</a> <a class="fio" href="https://app.nova-sync.net/">Já sou parceiro, quero entrar</a></p>
-  </div>
-</section>
-
 <section class="duvidas" id="duvidas" aria-labelledby="du-titulo">
   <h2 id="du-titulo">Dúvidas de quem está chegando.</h2>
   <div>
@@ -370,7 +361,7 @@
     <li><a href="/sobre">Quem somos</a></li>
     <li><a href="/pos-venda">Pós-venda para empresas</a></li>
     <li><a href="https://app.nova-sync.net/">Entrar no Horus</a></li>
-    <li><a href="#cadastro">Quero ser técnico parceiro</a></li>
+    <li><a href="#cadastro">Sou técnico</a></li>
     <li><a href="/horus">Conheça o Horus</a></li>
     <li><a href="/empresas-de-field-service">Guia de field service</a></li>
     <li><a href="/blog">Blog</a></li>
@@ -390,7 +381,7 @@
 
 <dialog id="cadastro" aria-labelledby="ca-titulo">
 <header><h2 id="ca-titulo" tabindex="-1">Cadastro de técnico parceiro</h2><button type="button" id="ca-fechar" aria-label="Fechar o cadastro">✕</button></header>
-<p>São duas etapas: os seus dados e a senha de acesso. Depois da aprovação da nossa equipe, você já entra na plataforma. Os campos com * são obrigatórios.</p>
+<p>São duas etapas: os seus dados e a senha de acesso. Depois da aprovação da nossa equipe, você já entra no Horus. Os campos com * são obrigatórios.</p>
 <form class="technical-form" id="technician-form" action="https://app.nova-sync.net/api/inscricoes" method="post">
 <p class="technical-step-label" id="technical-step-label" hidden></p>
 <div class="technical-step" data-step="1">
