@@ -62,6 +62,14 @@ em{font-style:normal}
 :is(.policy-grid ol,.confirmation-steps)>li{position:relative;counter-increment:n;padding-left:2.2em}
 :is(.policy-grid ol,.confirmation-steps)>li::before{content:counter(n);position:absolute;left:0;color:var(--claro);font-weight:700}
 
+/* blocos: título à esquerda, lista com linhas à direita */
+.bloco{padding:max(13vh,88px) var(--m);border-top:1px solid var(--linha)}
+.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:6vh 7vw;align-items:start}
+.linhas>*{border-top:1px solid var(--linha);padding:clamp(18px,3.2vh,42px) 0}
+.linhas>:last-child{border-bottom:1px solid var(--linha)}
+.linhas :is(h3,dt){font-size:clamp(25px,2.4vw,62px);font-weight:700;letter-spacing:-.04em;line-height:1.05;text-wrap:balance}
+.linhas :is(p,dd){margin:0;max-width:27em}
+
 /* dúvidas */
 .faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:6vh 7vw;align-items:start}
 .faq details{border-top:1px solid var(--linha)}
@@ -116,7 +124,7 @@ em{font-style:normal}
 .policy-page>.blog-inscricao>.blog-inscricao-titulo{grid-column:1;grid-row:1/span 7;font-size:clamp(26px,2.5vw,66px)}
 
 @media (max-width:820px){
-  .policy-toc,.policy-grid>section,.faq,.policy-page>.blog-inscricao{grid-template-columns:minmax(0,1fr)}
+  .duas,.policy-toc,.policy-grid>section,.faq,.policy-page>.blog-inscricao{grid-template-columns:minmax(0,1fr)}
   .policy-grid>section>*,.policy-page>.blog-inscricao>*,.policy-page>.blog-inscricao>.blog-inscricao-titulo{grid-column:1;grid-row:auto}
   .policy-grid>section>h2{grid-column:1;grid-row:auto;position:static;margin-bottom:.8em}
   .site-faq-group h2{position:static}

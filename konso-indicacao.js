@@ -240,7 +240,7 @@
   const mobCta = $('ki-mob-cta');
   const heroEl = $('ki-hero');
   const closeEl = $('quero-indicar');
-  const footerEl = document.querySelector('footer.footer');
+  const footerEl = document.querySelector('footer.rodape');
 
   if (mobBar && heroEl && 'IntersectionObserver' in window) {
     const visible = { hero: true, close: false, footer: false };

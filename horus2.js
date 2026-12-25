@@ -109,7 +109,7 @@
 
   // 5. Brilho que segue o cursor e leve inclinação (só mouse).
   if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
-    $$('.dt, .lv-dash, .im-card').forEach(el => {
+    $$('.lv-dash, .im-card').forEach(el => {
       el.addEventListener('pointermove', e => {
         if (still()) return;
         const r = el.getBoundingClientRect();

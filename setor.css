@@ -3,11 +3,6 @@
 .setor main>section{padding:max(13vh,88px) var(--m);border-top:1px solid var(--linha)}
 .setor h2{max-width:9em}
 .setor h2 em{display:block}
-.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:6vh 7vw;align-items:start}
-.linhas>*{border-top:1px solid var(--linha);padding:clamp(18px,3.2vh,42px) 0}
-.linhas>:last-child{border-bottom:1px solid var(--linha)}
-.linhas :is(h3,dt){font-size:clamp(25px,2.4vw,62px);font-weight:700;letter-spacing:-.04em;line-height:1.05;text-wrap:balance}
-.linhas :is(p,dd){margin:0;max-width:27em}
 
 /* abertura */
 .st-topo{position:relative;display:grid;grid-template-columns:min(46%,13em) min(33%,27em);justify-content:space-between;align-content:start;min-height:max(calc(100*var(--vh)),620px);padding:clamp(92px,13vh,190px) var(--m) 0;font-size:inherit;overflow:hidden}
