@@ -155,13 +155,11 @@ const chegar = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersec
 [$('#impressao'), ...$$('.passo')].forEach(e => chegar.observe(e));
 
 /* ---------- Cobertura: o mapa e a lista escolhem o mesmo estado ---------- */
-const uf = $('#uf'), estados = $$('#mapa path');
+const uf = $('#uf');
 function escolherEstado() {
-  estados.forEach(p => p.classList.toggle('ativo', p.dataset.uf === uf.value));
   $('#uf-ir').href = 'https://wa.me/5511993287070?text=' + encodeURIComponent(`Olá! Gostaria de consultar a cobertura de atendimento${uf.value ? ' em ' + uf.selectedOptions[0].text : ''}.`);
 }
 uf.onchange = escolherEstado;
-estados.forEach(p => { p.onclick = () => { uf.value = p.dataset.uf; escolherEstado(); }; });
 escolherEstado(); // o navegador pode devolver a lista preenchida ao voltar
 
 /* ---------- Endereços da home antiga, usados no menu das outras páginas (/#contato) e pelo servidor (/contato) ---------- */
